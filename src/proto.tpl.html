@@ -468,7 +468,7 @@ body[data-v=kitchen] #cust{display:none}
 .shelfview .cases{padding-left:0!important}
 .map.street #meWalk{width:70px!important;height:122px!important;flex:0 0 70px!important;left:calc(50% - 35px)!important;margin-right:-86px!important;margin-bottom:-104px!important}
 
-/* v0.16 */
+/* v0.17 */
 .map.street{padding-top:30px!important;padding-bottom:132px!important;background:linear-gradient(#fbf3e6,#fbf3e6) top/100% calc(100% - 132px) no-repeat,linear-gradient(#cdbfa8,#cdbfa8) 0 calc(100% - 130px)/100% 4px no-repeat,repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 64px) bottom/100% 128px no-repeat local,linear-gradient(#eee6d8,#ddd2c0) bottom/100% 128px no-repeat!important;background-attachment:scroll,scroll,local,scroll!important}
 .map.street:before{content:"";position:sticky;left:0;flex:0 0 100%;margin-right:-100%;align-self:flex-end;height:128px;margin-bottom:-132px;background:linear-gradient(90deg,rgba(255,255,255,.0),rgba(255,255,255,.25) 50%,rgba(255,255,255,0)),repeating-linear-gradient(0deg,transparent 0 30px,rgba(0,0,0,.05) 30px 32px);pointer-events:none;order:-2}
 .map.street #meWalk{height:112px!important;width:64px!important;flex:0 0 64px!important;left:calc(50% - 32px)!important;margin-right:-80px!important;margin-bottom:0!important;translate:0 118px}
@@ -481,6 +481,60 @@ body[data-v=kitchen] .tok{touch-action:pan-x!important}
 #upsell .bubble.ob{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center}#upsell .bubble.ob>div{font-size:14px;line-height:1.4;word-break:keep-all}#upsell .bubble.ob>button{grid-column:1/-1;width:100%;min-height:44px}#upsell .bubble.ob svg{width:44px!important;height:80px!important}
 .kitchen .bowlwrap .rx{width:70px!important;top:0!important}.kitchen .rx .ch{width:56px!important;height:100px!important}.kitchen .rx .bb{font-size:13px!important;white-space:nowrap;margin-left:-30px}
 .rx:not(.on){opacity:0;visibility:hidden}.rx{transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .25s}
+
+/* v0.17 입구 배너: 캐릭터 가리지 않게 양옆 */
+.entrance .banners{top:26%!important;bottom:auto!important;left:1%!important;width:98%!important;justify-content:space-between!important;flex-wrap:nowrap!important}
+.entrance .poster,.entrance .poster:nth-child(2){width:27%!important;grid-template-columns:1fr!important;justify-items:center;text-align:center;padding:4px 4px 6px!important;gap:0!important;transform:rotate(-3deg)!important;border-width:3px!important}
+.entrance .poster:nth-child(2){transform:rotate(3deg)!important}
+.entrance .poster svg{width:38px!important;height:38px!important}.entrance .poster .ev{font-size:22px!important}.entrance .poster .nm{font-size:11px!important;line-height:1.2}.entrance .poster .pr{font-size:15px!important}
+/* v0.17 계산대 장면 */
+.reg2{position:relative;height:262px;border-radius:18px;overflow:hidden;background:linear-gradient(#fdf3e4,#f6e6cf 60%,#efdcc0);margin-bottom:6px}
+.reg2:before{content:"";position:absolute;inset:0 0 64px;background:repeating-linear-gradient(90deg,transparent 0 58px,rgba(255,255,255,.35) 58px 62px);opacity:.7}
+.reg2 .rit{position:absolute;right:-6px;bottom:54px;width:186px;height:214px;border-radius:50% 50% 44% 44%;overflow:hidden;border:4px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.18);background:#fff3e6;z-index:1}
+.reg2 .rit img{width:100%;height:100%;object-fit:cover;object-position:50% 8%;display:block;transform-origin:50% 100%;animation:ritIdle 2.6s ease-in-out infinite}
+@keyframes ritIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.2deg) scale(1.01)}}
+.reg2.beep .rit img{animation:ritScan .38s ease-out}
+@keyframes ritScan{0%{transform:none}35%{transform:translate(-8px,-8px) rotate(-5deg) scale(1.05)}100%{transform:none}}
+.reg2 .spark{position:absolute;right:120px;top:30px;z-index:5;font-size:22px;color:#ffd23f;opacity:0;text-shadow:0 0 6px #fff}
+.reg2.beep .spark{animation:spark .5s ease-out}@keyframes spark{0%{opacity:0;transform:scale(.4)}40%{opacity:1;transform:scale(1.2) rotate(20deg)}100%{opacity:0;transform:scale(.8) translateY(-14px)}}
+.reg2 .pos{position:absolute;left:116px;bottom:56px;width:112px;z-index:3;background:#3a3550;border-radius:12px;padding:6px;box-shadow:0 6px 0 #26223a,0 10px 16px rgba(0,0,0,.2)}
+.reg2 .pos .sc{background:linear-gradient(#f3fff9,#dcf6ea);border-radius:7px;height:118px;display:grid;grid-template-rows:1fr auto;overflow:hidden}
+.reg2 .pos .pi{display:grid;place-items:center;border-bottom:3px solid #3a3550}.reg2 .pos .pi svg{width:62px;height:62px}
+.reg2 .pos .pi .wl{font-family:Jua;font-size:15px;color:#1fa59a;text-align:center;line-height:1.2}
+.reg2 .pos .pn{font-family:Gaegu,Jua;font-weight:700;font-size:14px;line-height:1.15;text-align:center;padding:3px 4px;min-height:34px;display:grid;place-items:center;color:#2a2440}
+.reg2 .pos .pn small{display:block;font-family:Jua;font-weight:400;color:#e0453a;font-size:13px}
+.reg2 .pos .lz{position:absolute;left:6px;right:6px;top:-10px;height:8px;border-radius:4px;background:#26223a}
+.reg2 .pos .lz:after{content:"";position:absolute;left:10%;right:10%;top:3px;height:2px;background:#ff3b3b;opacity:0;box-shadow:0 0 6px #ff3b3b}
+.reg2.beep .pos .lz:after{animation:lz .3s}@keyframes lz{0%,100%{opacity:0}30%{opacity:1}}
+.reg2.beep .pos .sc{animation:scf .3s}@keyframes scf{30%{background:#fffbd0}}
+.reg2 .onc{position:absolute;left:6px;bottom:44px;width:104px;height:70px;z-index:3;display:grid;place-items:center}
+.reg2 .onc:before{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;border-radius:50%;background:rgba(101,45,144,.16);border:3px solid rgba(101,45,144,.35)}
+.reg2 .onc .it{position:relative;width:66px;height:66px;margin-bottom:12px}.reg2 .onc .it svg{width:100%;height:100%}
+.reg2 .onc .lb{position:absolute;bottom:-18px;font-size:11px;color:var(--mut);white-space:nowrap}
+.reg2 .desk{position:absolute;left:0;right:0;bottom:0;height:64px;z-index:2;background:linear-gradient(#f7f5fb 0 12px,#652d90 12px 18px,#ddd6ea 18px);display:flex;align-items:center;justify-content:center;padding-top:16px}
+.reg2 .desk b{font-family:Jua;font-weight:400;font-size:22px;letter-spacing:2px;color:#fff;background:#652d90;border-radius:8px;padding:0 10px;line-height:1.4}.reg2 .desk b i{color:#a6ce39;font-style:normal}
+.rhythm{height:40px!important;border-width:3px!important}
+/* v0.17 튜토리얼 */
+#tut{position:fixed;inset:0;z-index:9000;pointer-events:none}
+#tut .tb{position:fixed;pointer-events:auto}
+#tut.wait .tb{pointer-events:none}
+#tut .tring{position:fixed;border-radius:16px;box-shadow:0 0 0 3px #ffd23f,0 0 0 9999px rgba(14,10,34,.6);transition:left .25s,top .25s,width .25s,height .25s;animation:tpulse 1.2s ease-in-out infinite}
+#tut.wait .tring{animation:none;box-shadow:0 0 0 9999px rgba(14,10,34,.3)}
+@keyframes tpulse{50%{box-shadow:0 0 0 8px rgba(255,210,63,.55),0 0 0 9999px rgba(14,10,34,.6)}}
+#tut .tarr{position:fixed;width:40px;height:50px;transition:left .25s,top .25s;animation:tbd .6s ease-in-out infinite alternate;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}
+#tut .tarr.up{animation-name:tbu}#tut .tarr.up svg{transform:rotate(180deg)}#tut.wait .tarr{display:none}
+@keyframes tbd{to{translate:0 9px}}@keyframes tbu{to{translate:0 -9px}}
+#tut .tbub{position:fixed;left:50%;transform:translateX(-50%);width:min(400px,calc(100vw - 20px));background:#fff;border-radius:18px;border:3px solid #ffd23f;padding:10px 12px 6px;display:grid;grid-template-columns:52px 1fr;gap:4px 10px;align-items:center;box-shadow:0 10px 24px rgba(0,0,0,.3);pointer-events:auto;transition:top .25s}
+#tut .tface{width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid #f08a24}#tut .tface img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+#tut .ttx{font-size:16px;line-height:1.4}#tut .ttx b{color:var(--or)}#tut .ttx b.j{color:var(--ink)}#tut .tno{font-size:12px;color:var(--mut);margin-left:6px}
+#tut .tft{grid-column:1/-1;display:flex;justify-content:flex-end;gap:8px}
+.tutb{background:#fff;border:3px solid var(--mi);color:var(--mi);font-family:Jua;font-size:18px;border-radius:99px;padding:0 22px;height:48px;cursor:pointer;box-shadow:0 4px 0 #b9e6e1}
+.reg2{height:206px!important}.reg2 .rit{width:158px!important;height:172px!important;bottom:48px!important}.reg2 .pos{left:108px!important;bottom:48px!important;width:104px!important}.reg2 .pos .sc{height:98px!important}.reg2 .pos .pi svg{width:48px!important;height:48px!important}.reg2 .pos .pn{min-height:30px!important;font-size:13px!important}
+.reg2 .desk{height:54px!important;padding-top:14px!important}.reg2 .desk b{font-size:18px!important}.reg2 .onc{bottom:36px!important;width:98px!important}.reg2 .onc .it{width:56px!important;height:56px!important}
+body[data-v=counter] .guide{font-size:15px!important;padding:4px 8px!important;margin:0!important}body[data-v=counter] .rhythm{margin:4px 0!important}body[data-v=counter] .judg{min-height:24px!important;font-size:20px!important;margin:0!important}
+body[data-v=counter] .posw{padding:6px 10px!important}body[data-v=counter] .posw .total{font-size:24px!important}
+body[data-v=counter] #cust{display:none!important}body[data-v=counter] .guide{display:none!important}
+/* 튜토리얼 끝 */
 </style></head><body><div class="wrap">
 <div class="hud"><h1 style="display:flex;align-items:center;gap:8px"><span style="background:#fff;border:3px solid #652d90;border-radius:10px;padding:0 10px;font-family:Arial Black,Arial,sans-serif;font-weight:900;font-size:26px;letter-spacing:1px;box-shadow:inset 0 -5px 0 #a6ce39"><span style="color:#652d90">G</span><span style="color:#8cb82b">U</span></span>꿀조합 편의점</h1>
 <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" id="hBudget">예산 -</span><span class="chip" id="hTime">0:00</span><button class="hbtn" id="boardBtn"><svg viewBox="0 0 24 24"><path d="M6 3h12v4a6 6 0 0 1-12 0z" fill="#fff"/><path d="M6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3" stroke="#fff" stroke-width="2" fill="none"/><rect x="10" y="13" width="4" height="4" fill="#fff"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#fff"/></svg>기록 보드</button><button class="todbtn" id="todBtn" aria-label="시간대 바꾸기"></button><button class="todbtn" id="seaBtn" aria-label="계절 바꾸기"></button><button id="snd" aria-pressed="true">소리 켜짐</button></div></div>
@@ -493,7 +547,7 @@ body[data-v=kitchen] .tok{touch-action:pan-x!important}
  <div class="map" id="map"></div>
  <div class="shelfview" id="shelf"><div class="shead"><button id="back" class="backbtn"><svg viewBox="0 0 24 24"><path d="M14 5l-7 7 7 7" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>매장 통로로</button><h2 id="sname"></h2></div><div class="cases" id="cases"></div><div class="me" id="meBack"></div></div>
  <div class="picker" id="picker"><h2>오늘의 손님을 골라요</h2><span class="hint">손님 입맛에 맞추면 보너스 점수! 옆으로 넘겨 보세요</span><div class="mwrap"><button class="marr" id="mPrev" aria-label="이전 손님">‹</button><div class="mcards" id="mcards"></div><button class="marr" id="mNext" aria-label="다음 손님">›</button></div><div class="mdots" id="mdots"></div></div>
- <div class="counter" id="counter"><div class="reg" id="reg"><div class="belt"></div><div class="scanner"></div><div class="laser"></div><div class="cashier" id="cashier"></div></div>
+ <div class="counter" id="counter"><div class="reg2" id="reg"><div class="rit" id="cashier"></div><span class="spark">✦</span><div class="pos"><div class="lz"></div><div class="sc"><div class="pi" id="posI"></div><div class="pn" id="posN"></div></div></div><div class="onc" id="onc"></div><div class="desk"><b>G<i>U</i></b></div></div>
   <div id="upsell"></div>
   <div class="guide" id="guide">타이밍에 맞춰 바코드를 찍으세요!</div><div class="rhythm" id="rhythm"><div class="zone"></div><div class="cur" id="cur"></div></div><div class="judg" id="judg"></div>
   <div class="posw"><div><span class="hint">합계</span><div class="total" id="total">0원</div></div><div class="paybox" id="paybox"><button class="pri" id="pay">계산 시작</button><button class="big" id="scanBtn" disabled style="background:var(--rd);box-shadow:0 5px 0 #a52a20">삑!</button></div><div></div></div>
@@ -507,10 +561,10 @@ body[data-v=kitchen] .tok{touch-action:pan-x!important}
  <div class="start" id="startPane"><div><div class="ch" id="startCh"></div>
  <div class="auth" id="loginBox"><h2 style="font-size:30px;margin:6px 0"><span style="color:#652d90">G</span><span style="color:#a6ce39">U</span> 꿀조합 편의점</h2>
   <button class="lg kakao" id="lgKakao"><b>💬</b> 카카오로 시작하기</button><button class="lg google" id="lgGoogle"><b style="color:#4285f4">G</b> Google로 시작하기</button><button class="lg guest" id="lgGuest">게스트로 둘러보기</button>
-  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.16</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
+  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.17</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
  <div class="auth" id="nickBox" hidden><h2 style="font-size:28px;margin:6px 0">이름을 정해 주세요</h2><span class="note">친구와 순위표에 보이는 이름이에요 (2~12글자)</span>
   <input id="nickSet" maxlength="12" placeholder="예) 꿀조합왕"><button class="pri" id="nickOk" style="padding:0 28px">이 이름으로 할게요</button><span class="note err" id="nickErr"></span></div>
- <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">오늘도 영업 시작!</h2><p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><button class="pri" id="start" style="padding:0 28px">영업 시작</button><span class="note">소리가 나요. 오른쪽 위에서 끌 수 있어요</span><button class="lnk" id="lgOut">다른 계정으로 시작하기</button><span class="note" style="opacity:.6">v0.16</span></div>
+ <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">오늘도 영업 시작!</h2><p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><button class="pri" id="start" style="padding:0 28px">영업 시작</button><button class="tutb" id="tutBtn">처음이라면? 튜토리얼</button><span class="note">소리가 나요. 오른쪽 위에서 끌 수 있어요</span><button class="lnk" id="lgOut">다른 계정으로 시작하기</button><span class="note" style="opacity:.6">v0.17</span></div>
 </div></div>
 </div>
 <div class="evbar" id="evbar"></div>
@@ -802,29 +856,30 @@ $('start').onclick=()=>{ac();st.on=true;$('startPane').style.display='none';newR
 $('enter').onclick=()=>openPicker();
 setInterval(()=>{if(!st.on||!st.t0)return;const s=Math.floor((Date.now()-st.t0)/1000);$('hTime').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('hTime').style.color=s>240?'var(--rd)':''},500);
 /* ---------- 계산대: 행사 추천 · 박자 바코드 · 스크래치 ---------- */
-function enterCounter(){$('paybox').classList.remove('scan');$('guide').classList.remove('on');$('cashier').innerHTML='<img src="img/rit_cashier.jpg" alt="리트">';$('total').textContent='0원';$('judg').textContent='';$('after').innerHTML='';$('pay').disabled=!st.items.length||st.paid;$('scanBtn').disabled=true;
+function enterCounter(){$('paybox').classList.remove('scan');$('guide').classList.remove('on');$('cashier').innerHTML='<img src="img/rit_cashier.jpg" alt="리트">';$('total').textContent='0원';$('judg').textContent='';posShow();$('onc').innerHTML='';$('after').innerHTML='';$('pay').disabled=!st.items.length||st.paid;$('scanBtn').disabled=true;
  if(spent()>st.budget&&!st.paid){$('upsell').innerHTML=`<div class="bubble ob" style="border-color:var(--rd)">${ch('rit_shock').replace('<svg','<svg style="width:44px;height:80px"')}<div style="flex:1"><b class="j">리트</b> “예산 ${st.budget.toLocaleString()}원보다 <b style="color:var(--rd)">${(spent()-st.budget).toLocaleString()}원</b> 많아요! 그대로 계산하면 점수가 깎여요.”</div><button class="backbtn" id="goBack" style="background:var(--or)!important;box-shadow:0 4px 0 #b8600f">← 매장에서 빼고 올게요</button></div>`;$('goBack').onclick=()=>{$('shelf').classList.remove('on');view('map');flash('장바구니에서 × 를 눌러 빼 주세요')};return}
- const f=(st.featured||[]).find(id=>!st.items.includes(id)&&st.items.length<5&&spent()+unitPrice(id)<=st.budget);
+ const f=!tut&&(st.featured||[]).find(id=>!st.items.includes(id)&&st.items.length<5&&spent()+unitPrice(id)<=st.budget);
  $('upsell').innerHTML=f?`<div class="bubble">${ch('rit_happy').replace('<svg','<svg style="width:40px;height:72px"')}${icon(P[f])}<div style="flex:1;min-width:160px"><b class="j">리트</b> “지금 <b>${esc(P[f].name)}</b> ${evLabel(EV[f])} 행사 중인데 같이 드릴까요?”</div><button class="pri" id="upY" data-id="${f}">좋아요</button><button id="upN">괜찮아요</button></div>`:'';}
 $('upsell').onclick=e=>{if(e.target.id==='upY'){const id=e.target.dataset.id;if(st.items.length>=5){flash('장바구니가 가득 찼어요 (최대 5개)');$('upsell').innerHTML='';return}st.items.push(id);if(EV[id]&&EV[id].type==='1+1'&&st.items.length<5)st.items.push(id);SFX.pick();renderTray();$('upsell').innerHTML='<div class="bubble"><b class="j">리트</b> “감사합니다! 담아 드렸어요.”</div>';}else if(e.target.id==='upN'){$('upsell').innerHTML='';}};
+function posShow(id){if(!id){$('posI').innerHTML=`<span class="wl">어서<br>오세요!</span>`;$('posN').innerHTML=st.items.length?`상품 ${st.items.length}개`:'';return}const p=P[id];$('posI').innerHTML=icon(p);$('posN').innerHTML=`<span>${esc(p.name)}<small>${unitPrice(id).toLocaleString()}원</small></span>`}
 let hitResolve=null,curX=0,curRaf=0;
 function runCursor(){const bar=$('rhythm'),cur=$('cur');const t0=performance.now();const W=bar.clientWidth-10;const dur=1300;
  return new Promise(res=>{hitResolve=res;const tick=now=>{const k=((now-t0)%dur)/dur;const x=k<.5?k*2:2-k*2;curX=x;cur.style.left=(x*W)+'px';if(now-t0>dur*1.5){res('miss');return}curRaf=requestAnimationFrame(tick)};curRaf=requestAnimationFrame(tick);}).finally(()=>{cancelAnimationFrame(curRaf);hitResolve=null});}
 function judge(){if(!hitResolve)return;const d=Math.abs(curX-.5);hitResolve(d<.08?'perfect':d<.18?'good':'miss');}
 $('scanBtn').onclick=judge;document.addEventListener('keydown',e=>{if(e.code==='Space'&&st.view==='counter'&&hitResolve){e.preventDefault();judge()}});
 $('pay').onclick=async()=>{if(!st.items.length)return;$('pay').disabled=true;$('upsell').innerHTML='';$('scanBtn').disabled=false;$('paybox').classList.add('scan');$('guide').classList.add('on');const reg=$('reg');reg.classList.add('on');let per=0;const scanned=[];
- for(const id of st.items){const it=document.createElement('div');it.className='ritem';it.innerHTML=icon(P[id]);reg.appendChild(it);
-  await it.animate([{left:'-70px'},{left:'calc(50% - 32px)'}],{duration:380,easing:'ease-out',fill:'forwards'}).finished;
+ for(const id of st.items){const on=$('onc');on.innerHTML=`<div class="it">${icon(P[id])}</div><span class="lb">계산 중인 상품</span>`;$('posI').innerHTML='<span class="wl">삑!<br>찍어 주세요</span>';$('posN').textContent='';
+  await on.firstChild.animate([{transform:'translateX(-110px)',opacity:0},{transform:'none',opacity:1}],{duration:360,easing:'ease-out',fill:'forwards'}).finished;
   const j=await runCursor();
   if(j==='miss'){tone(300,.25,'square',.12);$('judg').textContent='삐익! 다시';$('judg').style.color='var(--rd)';await new Promise(r=>setTimeout(r,350));}
   else{reg.classList.remove('beep');void reg.offsetWidth;reg.classList.add('beep');SFX.beep();if(j==='perfect'){per++;$('judg').textContent='퍼펙트!';$('judg').style.color='var(--mi)'}else{$('judg').textContent='좋아요';$('judg').style.color='var(--or)'}}
-  scanned.push(id);const c={};scanned.forEach(x=>c[x]=(c[x]||0)+1);$('total').textContent=Object.entries(c).reduce((a,[k,n])=>a+lineCost(k,n),0).toLocaleString()+'원';
-  await it.animate([{left:'calc(50% - 32px)'},{left:'110%'}],{duration:300,easing:'ease-in',fill:'forwards'}).finished;it.remove();}
+  posShow(id);scanned.push(id);const c={};scanned.forEach(x=>c[x]=(c[x]||0)+1);$('total').textContent=Object.entries(c).reduce((a,[k,n])=>a+lineCost(k,n),0).toLocaleString()+'원';
+  await on.firstChild.animate([{transform:'none',opacity:1},{transform:'translate(150px,-40px) scale(.35)',opacity:0}],{duration:320,easing:'ease-in',fill:'forwards'}).finished;on.innerHTML='';await new Promise(r=>setTimeout(r,250));}
  reg.classList.remove('on');$('scanBtn').disabled=true;$('paybox').classList.remove('scan');$('guide').classList.remove('on');SFX.kaching();$('cashier').innerHTML='<img src="img/rit_cashier.jpg" alt="리트">';st.paid=true;st.scanBonus=Math.min(3,per);
  $('judg').textContent=per===st.items.length?`전부 퍼펙트! 보너스 +${st.scanBonus}`:`퍼펙트 ${per}개 · 보너스 +${st.scanBonus}`;
  const total=spent();const lucky=total>=4000;
  $('after').innerHTML=(lucky?`<p class="j" style="text-align:center;margin:6px 0">4,000원 이상 구매! 영수증 스크래치를 긁어 보세요</p><div class="scratch" id="scr"><span id="prize"></span><canvas id="scv" width="320" height="120"></canvas></div>`:'')+`<div style="text-align:center;margin-top:10px"><button class="pri" id="toK">조리대로 →</button></div>`;
- if(lucky)setupScratch();};
+ if(lucky)setupScratch();setTimeout(()=>{const e=$('scr')||$('toK');e&&e.scrollIntoView({block:'center',behavior:'smooth'})},150);};
 function burst(el){const r=el.getBoundingClientRect();const cols=['#e0453a','#f08a24','#ffd23f','#2bb673','#3b8fd9','#e0567a'];for(let k=0;k<46;k++){const d=document.createElement('i');d.className='cf';d.style.background=cols[k%6];d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';document.body.appendChild(d);const a=Math.random()*Math.PI*2,v=90+Math.random()*170;d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v-60}px) rotate(${Math.random()*720}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*v*1.2}px,${Math.sin(a)*v+120}px) rotate(${Math.random()*900}deg)`,opacity:0}],{duration:1400+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).finished.then(()=>d.remove())}}
 function setupScratch(){const prizes=[['다음 판 예산 +10% 쿠폰','coupon'],['꽝! 다음 기회에',''],['행운의 퍼펙트 +2점','pt'],['다음 판 예산 +10% 쿠폰','coupon']];const pz=prizes[Math.floor(Math.random()*prizes.length)];$('prize').textContent=pz[0];
  const cv=$('scv'),g=cv.getContext('2d');g.fillStyle='#b9b9b9';g.fillRect(0,0,320,120);g.fillStyle='#8d8d8d';g.font='22px Jua, sans-serif';g.textAlign='center';g.fillText('여기를 긁어요',160,68);g.globalCompositeOperation='destination-out';
@@ -985,7 +1040,7 @@ async function initAuth(){
  if(lsg('gio-guest')==='1'&&lsg('gio-nick'))authShow('readyBox',1);else authShow('loginBox',1);
 }
 async function loadProfile(){const {data,error}=await sb.from('profiles').select('nickname').eq('id',me_user.id).maybeSingle();
- if(error){$('lgNote').textContent='서버 테이블이 아직 없어요 (SQL 실행 필요). 게스트로 먼저 즐겨 주세요';me_user=null;authShow('loginBox');return}
+ if(error){console.warn('profiles',error);$('lgNote').textContent=(error.code==='PGRST205'||error.code==='42P01'?'서버에 profiles 테이블이 안 보여요':'프로필을 불러오지 못했어요')+` [${error.code||''} ${error.message||''}]`.slice(0,140)+' · 게스트로 먼저 즐겨 주세요';me_user=null;authShow('loginBox');return}
  if(data&&data.nickname){lss('gio-nick',data.nickname);lss('gio-guest',null);authShow('readyBox')}else authShow('nickBox')}
 async function login(p){if(!sb)return;if(sbProv&&sbProv[p]===false){$('lgNote').textContent=(p==='kakao'?'카카오':'구글')+' 로그인은 준비 중이에요. 곧 열릴 거예요!';return}
  const {error}=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname}});if(error)$('lgNote').textContent='로그인을 시작하지 못했어요: '+error.message}
@@ -997,6 +1052,48 @@ $('nickOk').onclick=async()=>{const n=$('nickSet').value.trim();$('nickErr').tex
   if(error){$('nickErr').textContent=error.code==='23505'?'이미 누가 쓰고 있는 이름이에요':'저장하지 못했어요: '+error.message;return}}
  lss('gio-nick',n);authShow('readyBox')};
 $('nickSet').onkeydown=e=>{if(e.key==='Enter')$('nickOk').click()};
+/* ---------- 튜토리얼 (v0.17) ---------- */
+let tut=null;const TUT_R='ramen_cup_03',TUT_C='cheese_01';const tHas=id=>st.items.includes(id),tUsed=id=>st.used.some(i=>st.items[i]===id),shelfOn=()=>$('shelf').classList.contains('on');
+const TUT=[
+ {t:['#enter'],m:'편의점 재료로 <b>요리</b>를 만들고 숨은 <b>꿀조합</b>을 찾는 게임이에요. <b>장보러 들어가기</b>를 눌러요!',d:()=>$('picker').classList.contains('on')},
+ {t:['.mcard[data-m="free"]'],m:'손님을 고르면 미션과 예산이 정해져요. 이번엔 <b>자유롭게 만들기</b>로 연습해요',d:()=>st.view==='map'},
+ {t:['.sector[data-s="ramen"]'],m:'매장은 좌우로 밀면서 걸어 다녀요. <b>라면 코너</b>를 눌러요',d:shelfOn},
+ {t:[`.prod[data-id="${TUT_R}"]`],m:'<b>김치 큰컵</b>을 눌러 장바구니에 담아요',d:()=>tHas(TUT_R)},
+ {t:['#back'],m:'잘했어요! <b>돌아가기</b>로 통로에 나가요',d:()=>!shelfOn()},
+ {t:['.sector[data-s="chill"]'],m:'치즈는 <b>햄·치즈·과일</b> 코너에 있어요',d:shelfOn},
+ {t:[`.prod[data-id="${TUT_C}"]`],m:'<b>슬라이스 치즈</b>를 담아요. 라면 + 치즈는 유명한 꿀조합!',d:()=>tHas(TUT_C)},
+ {t:['#back'],m:'재료를 다 골랐어요. 통로로 나가요',d:()=>!shelfOn()},
+ {t:['#nextbtn'],m:'<b>다 골랐어요</b>를 누르면 계산대로 가요',d:()=>st.view==='counter'},
+ {t:['#pay'],m:'리트가 계산해 줄 거예요. <b>계산 시작</b>!',d:()=>$('paybox').classList.contains('scan')},
+ {t:['#rhythm','#scanBtn'],m:'빨간 막대가 <b>초록 칸</b>에 올 때 <b>삑!</b>을 눌러요. 잘 맞히면 보너스 점수!',d:()=>st.paid},
+ {t:['#toK'],m:'계산 끝! 이제 <b>조리대로</b> 가요',d:()=>st.view==='kitchen'},
+ {t:['#tray','#bowl'],m:'아래 <b>컵라면</b>을 접시로 <b>끌어다 놓아요</b>. 톡 눌러도 들어가요',d:()=>tUsed(TUT_R)},
+ {t:['#pour'],m:'온수기 버튼을 <b>꾹 누르고 있으면</b> 물이 나와요. <b>300ml</b> 정도!',d:()=>st.bowl.water>=200&&!pourIv},
+ {t:['#tray','#bowl'],m:'이제 <b>치즈</b>도 접시에 올려요',d:()=>tUsed(TUT_C)},
+ {t:['#mwGo'],m:'<b>전자레인지</b>에 돌리면 치즈가 쭈욱 녹아요',d:()=>st.bowl.heat>0},
+ {t:['#mixBtn'],m:'<b>섞기</b>로 휘휘 섞어요. 그릇을 손가락으로 문질러도 돼요',d:()=>st.bowl.mix>0},
+ {t:['#finish'],m:'다 됐어요! <b>완성</b>을 누르면 점수가 나와요',d:()=>st.view!=='kitchen'||$('cele').classList.contains('on')}];
+const TARR='<svg viewBox="0 0 40 50" width="40" height="50"><path d="M20 48 L3 27 H13 V2 H27 V27 H37 Z" fill="#ffd23f" stroke="#7a4a00" stroke-width="2.5" stroke-linejoin="round"/></svg>';
+function tutStart(){if(tut)tutEnd();const o=document.createElement('div');o.id='tut';o.className='wait';o.innerHTML='<div class="tb"></div><div class="tb"></div><div class="tb"></div><div class="tb"></div><div class="tring"></div><div class="tarr">'+TARR+'</div><div class="tbub"><div class="tface"><img src="img/rit_cashier.jpg" alt=""></div><div class="ttx"></div><div class="tft"><button class="lnk" id="tSkip">튜토리얼 그만하기</button></div></div>';document.body.appendChild(o);$('tSkip').onclick=tutEnd;tut={i:-1,iv:setInterval(tutTick,120)};tutNext()}
+function tutNext(){tut.i++;tut.pend=0;tut.sc=0;if(tut.i>=TUT.length){tutDone();return}$('tut').querySelector('.ttx').innerHTML=`<b class="j">리트</b> ${TUT[tut.i].m}<span class="tno">${tut.i+1}/${TUT.length}</span>`;tone(880,.08,'sine',.08)}
+function tutTick(){if(!tut||tut.i>=TUT.length)return;const s=TUT[tut.i],O=$('tut');if(!O)return;
+ if(tut.pend){if(Date.now()>tut.pend)tutNext();return}if(s.d()){tut.pend=Date.now()+450;return}
+ const els=s.t.map(q=>document.querySelector(q)).filter(e=>{if(!e)return false;const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(e).visibility!=='hidden'});
+ const B=O.querySelector('.tbub');if(!els.length){O.classList.add('wait');B.style.top='auto';B.style.bottom='14px';return}O.classList.remove('wait');
+ let r0=els[0].getBoundingClientRect();if((r0.right>innerWidth-4||r0.left<4||r0.bottom<0||r0.top>innerHeight||r0.bottom>innerHeight-100)&&Date.now()-tut.sc>900){tut.sc=Date.now();els[0].scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}
+ let L=1e9,T=1e9,Rr=-1e9,Bt=-1e9;els.forEach(e=>{const r=e.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);Rr=Math.max(Rr,r.right);Bt=Math.max(Bt,r.bottom)});
+ L=Math.max(2,L-6);T=Math.max(2,T-6);Rr=Math.min(innerWidth-2,Rr+6);Bt=Math.min(innerHeight-2,Bt+6);
+ const ring=O.querySelector('.tring');Object.assign(ring.style,{left:L+'px',top:T+'px',width:(Rr-L)+'px',height:(Bt-T)+'px'});
+ const tb=O.querySelectorAll('.tb'),W=innerWidth,H=innerHeight,px=v=>v+'px';
+ Object.assign(tb[0].style,{left:0,top:0,width:px(W),height:px(T)});Object.assign(tb[1].style,{left:0,top:px(Bt),width:px(W),height:px(Math.max(0,H-Bt))});
+ Object.assign(tb[2].style,{left:0,top:px(T),width:px(L),height:px(Bt-T)});Object.assign(tb[3].style,{left:px(Rr),top:px(T),width:px(Math.max(0,W-Rr)),height:px(Bt-T)});
+ const a=O.querySelector('.tarr'),cx=(L+Rr)/2,below=(T+Bt)/2<H*.5,bh=B.offsetHeight;a.classList.toggle('up',below);a.style.left=px(Math.min(W-44,Math.max(4,cx-20)));
+ if(below){a.style.top=px(Math.min(H-60,Bt+6));B.style.bottom='auto';B.style.top=px(Math.min(H-bh-8,Bt+62))}else{a.style.top=px(Math.max(4,T-56));B.style.bottom='auto';B.style.top=px(Math.max(8,T-62-bh))}}
+function tutDone(){clearInterval(tut.iv);const O=$('tut');O.classList.add('wait');lss('gio-tut','1');const B=O.querySelector('.tbub');B.style.bottom='auto';B.style.top='30%';
+ O.querySelector('.ttx').innerHTML='<b class="j">리트</b> 튜토리얼 끝! 이제 손님을 골라 <b>미션</b>에 도전하고, 나만의 <b>꿀조합</b>을 찾아봐요';O.querySelector('.tft').innerHTML='<button class="pri" id="tOk" style="height:44px;padding:0 22px">좋아요!</button>';$('tOk').onclick=tutEnd;SFX.fanfare&&SFX.fanfare()}
+function tutEnd(){if(tut&&tut.iv)clearInterval(tut.iv);tut=null;const o=$('tut');if(o)o.remove()}
+$('tutBtn').onclick=()=>{$('start').click();setTimeout(tutStart,800)};
+
 $('lgOut').onclick=async()=>{if(me_user&&sb){await sb.auth.signOut();me_user=null}lss('gio-guest',null);authShow('loginBox')};
 async function cloudSave(rec){if(!sb||!me_user)return;try{const {data,error}=await sb.from('recipes').insert({user_id:me_user.id,name:String(rec.name).slice(0,24),items:rec.items,how:rec.how||[],total:Math.round(rec.total),grade:rec.grade,mode:rec.mode,is_public:true}).select('id').single();
  if(!error&&data){for(const k of ['gio-records','gio-recent']){let a=[];try{a=JSON.parse(lsg(k)||'[]')}catch(_){}a.forEach(x=>{if(x.t===rec.t)x.cid=data.id});lss(k,JSON.stringify(a))}}}catch(_){}}
