@@ -202,6 +202,11 @@ button:disabled{opacity:.45;cursor:default}
 .note{font-size:13px;color:var(--mut)}
 .start{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,248,239,.82);z-index:5}
 .start>div{text-align:center;display:grid;gap:12px;justify-items:center}
+.auth{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:300px}.auth[hidden]{display:none}
+button.lg{width:300px;min-height:52px;border-radius:14px;font:19px Jua,sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer}
+button.lg.kakao{background:#FEE500;color:#191919;box-shadow:0 3px 0 #c9b500}button.lg.google{background:#fff;color:#333;border:2px solid #ddd;box-shadow:0 3px 0 #ccc}button.lg.guest{background:transparent;color:var(--mut);min-height:40px;font-size:16px;text-decoration:underline}
+button.lg:disabled{opacity:.45;cursor:not-allowed}#nickSet{font:22px Jua,sans-serif;padding:8px 14px;border-radius:12px;border:3px solid var(--mn);width:260px;text-align:center;min-height:48px}
+.note.err{color:#d43d2f;min-height:18px}button.lnk{background:none;border:0;color:var(--mut);text-decoration:underline;font-size:14px;cursor:pointer}
 .start .ch{display:flex;gap:6px}.start .ch svg{width:80px;height:146px}
 
 /* v0.6 */
@@ -381,7 +386,14 @@ button:disabled{opacity:.45;cursor:default}
   <div class="dev"><h3>전자레인지</h3><div class="chips"><button data-s="30">30초</button><button data-s="60">1분</button><button data-s="120">2분</button></div><div class="mw" id="mw" style="max-width:180px"><div class="win"><div class="plate"></div></div><div class="lcd" id="lcd">0:00</div><div class="knob"></div></div><h3 style="margin-top:6px">섞기</h3><button id="mixBtn" style="width:100%">휘휘 섞기</button><button class="pri done" id="finish">완성!</button></div>
  </div>
  <div class="cele" id="cele"></div>
- <div class="start" id="startPane"><div><div class="ch" id="startCh"></div><h2 style="font-size:30px">오늘도 영업 시작!</h2><button class="pri" id="start" style="padding:0 28px">영업 시작</button><span class="note">소리가 나요. 오른쪽 위에서 끌 수 있어요</span></div></div>
+ <div class="start" id="startPane"><div><div class="ch" id="startCh"></div>
+ <div class="auth" id="loginBox"><h2 style="font-size:30px;margin:6px 0"><span style="color:#652d90">G</span><span style="color:#a6ce39">U</span> 꿀조합 편의점</h2>
+  <button class="lg kakao" id="lgKakao"><b>💬</b> 카카오로 시작하기</button><button class="lg google" id="lgGoogle"><b style="color:#4285f4">G</b> Google로 시작하기</button><button class="lg guest" id="lgGuest">게스트로 둘러보기</button>
+  <span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
+ <div class="auth" id="nickBox" hidden><h2 style="font-size:28px;margin:6px 0">이름을 정해 주세요</h2><span class="note">친구와 순위표에 보이는 이름이에요 (2~12글자)</span>
+  <input id="nickSet" maxlength="12" placeholder="예) 꿀조합왕"><button class="pri" id="nickOk" style="padding:0 28px">이 이름으로 할게요</button><span class="note err" id="nickErr"></span></div>
+ <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">오늘도 영업 시작!</h2><button class="pri" id="start" style="padding:0 28px">영업 시작</button><span class="note">소리가 나요. 오른쪽 위에서 끌 수 있어요</span><button class="lnk" id="lgOut">다른 계정으로 시작하기</button></div>
+</div></div>
 </div>
 <div class="evbar" id="evbar"></div>
 <div class="steps" id="steps" style="margin-top:10px;padding:0"></div>
@@ -780,17 +792,17 @@ function result(){const el=(Date.now()-st.t0)/1000;const cnt={};st.items.forEach
  $('rnotes').innerHTML=r.notes.map(n=>`<div>${esc(n.replace(/'(\w+)'/g,(m,k)=>AN[k]?`'${AN[k]}'`:m))}</div>`).join('');
  $('modal').classList.add('on');stopBgm();let n=0;const iv=setInterval(()=>{n=Math.min(r.total,n+2);$('score').textContent=n;SFX.tick();if(n>=r.total){clearInterval(iv);setTimeout(()=>{SFX.stamp();setTimeout(()=>playBgm(r.grade.length>1?'S':r.grade),400)},300)}},20);
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#bars i').forEach(i=>i.style.width=i.dataset.w+'%')));
- stepper('result');{let rec=[];try{rec=JSON.parse(localStorage.getItem('gio-records')||'[]')}catch(_){}const d=new Date();st.lastT=Date.now();rec.push({t:st.lastT,how:[...document.querySelectorAll('#steps span')].map(x=>x.textContent),total:r.total,grade:r.grade,name:nm,mode:st.cust?'미션 '+st.cust.name:'자유 모드',date:`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`,items:usedItems,svg:$('bowl').innerHTML});rec.sort((a,b)=>b.total-a.total);rec=rec.slice(0,10);try{localStorage.setItem('gio-records',JSON.stringify(rec))}catch(_){}let rc=[];try{rc=JSON.parse(localStorage.getItem('gio-recent')||'[]')}catch(_){}rc.unshift({t:st.lastT,how:[...document.querySelectorAll('#steps span')].map(x=>x.textContent),mode:st.cust?'미션 '+st.cust.name:'자유 모드',total:r.total,grade:r.grade,name:nm,date:rec.find(x=>x.t===st.lastT)?.date||'',items:usedItems,svg:$('bowl').innerHTML});rc=rc.slice(0,12);try{localStorage.setItem('gio-recent',JSON.stringify(rc))}catch(_){try{localStorage.setItem('gio-recent',JSON.stringify(rc.slice(0,4)))}catch(_){}}}
+ stepper('result');{let rec=[];try{rec=JSON.parse(localStorage.getItem('gio-records')||'[]')}catch(_){}const d=new Date();st.lastT=Date.now();rec.push({t:st.lastT,how:[...document.querySelectorAll('#steps span')].map(x=>x.textContent),total:r.total,grade:r.grade,name:nm,mode:st.cust?'미션 '+st.cust.name:'자유 모드',date:`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`,items:usedItems,svg:$('bowl').innerHTML});rec.sort((a,b)=>b.total-a.total);rec=rec.slice(0,10);try{localStorage.setItem('gio-records',JSON.stringify(rec))}catch(_){}let rc=[];try{rc=JSON.parse(localStorage.getItem('gio-recent')||'[]')}catch(_){}rc.unshift({t:st.lastT,how:[...document.querySelectorAll('#steps span')].map(x=>x.textContent),mode:st.cust?'미션 '+st.cust.name:'자유 모드',total:r.total,grade:r.grade,name:nm,date:rec.find(x=>x.t===st.lastT)?.date||'',items:usedItems,svg:$('bowl').innerHTML});rc=rc.slice(0,12);try{localStorage.setItem('gio-recent',JSON.stringify(rc))}catch(_){try{localStorage.setItem('gio-recent',JSON.stringify(rc.slice(0,4)))}catch(_){}}}cloudSave(rc[0]);
  let best={};try{best=JSON.parse(localStorage.getItem('gio-best')||'{}')}catch(_){}
  if(!best.total||r.total>best.total){best={t:st.lastT,total:r.total,grade:r.grade,name:nm,items:usedItems};try{localStorage.setItem('gio-best',JSON.stringify(best))}catch(_){}$('best').textContent='새 최고 기록! 이 레시피를 저장했어요.';}else $('best').textContent=`최고 기록 ${best.total}점 (${best.name})`;renderNamebox();}
 function renderNamebox(){const nb=$('namebox');if(!st.lastGood){nb.innerHTML='';return}
  nb.innerHTML=`<div class="namebox"><label for="nmIn">80점 이상! 내 요리에 이름을 붙여 주세요 (추천 이름 그대로 둬도 돼요)</label><div class="row2"><input id="nmIn" maxlength="24" value="${esc(st.lastName)}"><button id="nmSave">이름 저장</button></div></div>`;
  $('nmSave').onclick=()=>{const v=$('nmIn').value.trim();if(!v)return;renameRecord(st.lastT,v);st.lastName=v;$('rname').textContent=v;SFX.ding();$('nmSave').textContent='저장됨!';setTimeout(()=>$('nmSave')&&($('nmSave').textContent='이름 저장'),1200)};
  $('nmIn').onkeydown=e=>{if(e.key==='Enter')$('nmSave').click()};}
-function renameRecord(t,v){for(const k of ['gio-records','gio-recent']){let a=[];try{a=JSON.parse(localStorage.getItem(k)||'[]')}catch(_){}a.forEach(x=>{if(x.t===t){x.name=v;x.named=true}});try{localStorage.setItem(k,JSON.stringify(a))}catch(_){}}
+function renameRecord(t,v){cloudRename(t,v);for(const k of ['gio-records','gio-recent']){let a=[];try{a=JSON.parse(localStorage.getItem(k)||'[]')}catch(_){}a.forEach(x=>{if(x.t===t){x.name=v;x.named=true}});try{localStorage.setItem(k,JSON.stringify(a))}catch(_){}}
  let b={};try{b=JSON.parse(localStorage.getItem('gio-best')||'{}')}catch(_){}if(b.t===t){b.name=v;try{localStorage.setItem('gio-best',JSON.stringify(b))}catch(_){}}}
 function findRec(t){for(const k of ['gio-recent','gio-records']){let a=[];try{a=JSON.parse(localStorage.getItem(k)||'[]')}catch(_){}const x=a.find(y=>y.t===t);if(x)return x}return null}
-function shareText(x,nick){return `${nick}님이 꿀조합 편의점 레시피를 공유했어요. 함께 만들어봐요!\n\n🍽 ${x.name}  (${x.grade} 등급 · ${x.total}점)\n🛒 재료: ${x.items.map(id=>P[id]?P[id].name:'').filter(Boolean).join(', ')}\n👩‍🍳 만드는 법: ${(x.how&&x.how.length?x.how:['재료를 담고 조리해요']).join(' → ')}\n\n▶ 게임 설치하기: (출시 후 링크가 들어가요)`;}
+function shareText(x,nick){return `${nick}님이 꿀조합 편의점 레시피를 공유했어요. 함께 만들어봐요!\n\n🍽 ${x.name}  (${x.grade} 등급 · ${x.total}점)\n🛒 재료: ${x.items.map(id=>P[id]?P[id].name:'').filter(Boolean).join(', ')}\n👩‍🍳 만드는 법: ${(x.how&&x.how.length?x.how:['재료를 담고 조리해요']).join(' → ')}\n\n▶ 같이 하기: ${GAME_URL}`;}
 function openShare(t){const x=findRec(t);if(!x){flash('공유할 레시피를 찾지 못했어요');return}let nick='';try{nick=localStorage.getItem('gio-nick')||''}catch(_){}
  const draw=()=>{const msg=shareText(x,nick||'○○');$('share').innerHTML=`<div class="res" style="width:min(560px,100%)"><h2 style="font-size:26px">레시피 공유하기</h2>
  <div style="display:flex;gap:6px;align-items:center;margin:8px 0"><label class="j" for="nickIn" style="white-space:nowrap">내 이름</label><input id="nickIn" maxlength="12" value="${esc(nick)}" placeholder="친구에게 보일 이름" style="flex:1;font:18px Jua,sans-serif;padding:6px 10px;border-radius:10px;border:2px solid var(--line);min-height:42px"></div>
@@ -824,5 +836,40 @@ $('boardBtn').onclick=()=>showBoard('hud');
 $('board').onclick=e=>{const sr=e.target.closest('[data-shr]');if(sr){openShare(+sr.dataset.shr);return}const tb=e.target.closest('[data-tab]');if(tb){boardTab=tb.dataset.tab;showBoard();return}if(e.target.id==='bclose'||e.target.id==='board'&&boardFrom==='hud'){$('board').classList.remove('on');return}if(e.target.id==='home'){$('board').classList.remove('on');newRound();$('shelf').classList.remove('on');stopBgm();location.hash='';showStart();}};
 
 renderTray();
+
+/* ===== 로그인 (Supabase) ===== */
+const SB_URL='https://xnnjxaddnpkstrlbtntp.supabase.co',SB_KEY='sb_publishable_pwbmR7IA30sqBP8xZbFV-g_tdxhFQJf',GAME_URL='https://parkjju1981.github.io/k_con/';
+let sb=null,me_user=null,sbProv={},authTouched=false;
+const lsg=k=>{try{return localStorage.getItem(k)}catch(_){return null}},lss=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}};
+function authShow(w,auto){if(auto&&authTouched)return;if(!auto)authTouched=true;for(const b of ['loginBox','nickBox','readyBox'])$(b).hidden=b!==w;if(w==='readyBox'){const n=lsg('gio-nick');$('hello').textContent=n?`${n}님, 오늘도 영업 시작!`:'오늘도 영업 시작!';$('lgOut').textContent=me_user?'로그아웃':'로그인하러 가기'}if(w==='nickBox'){$('nickSet').value=lsg('gio-nick')||'';setTimeout(()=>$('nickSet').focus(),50)}}
+function loadSB(){return new Promise((ok,no)=>{if(window.supabase)return ok();const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';t.onload=ok;t.onerror=no;document.head.appendChild(t);setTimeout(no,7000)})}
+async function initAuth(){
+ const offline=()=>{$('lgKakao').disabled=$('lgGoogle').disabled=true;$('lgNote').textContent='로그인은 게임 웹 주소에서 쓸 수 있어요. 지금은 게스트로 즐겨 주세요';};
+ try{await loadSB();sb=window.supabase.createClient(SB_URL,SB_KEY);
+  fetch(SB_URL+'/auth/v1/settings',{headers:{apikey:SB_KEY}}).then(r=>r.json()).then(j=>{sbProv=j.external||{}}).catch(()=>{});
+  const {data}=await Promise.race([sb.auth.getSession(),new Promise(r=>setTimeout(()=>r({data:null}),6000))]);if(location.hash.includes('access_token')||location.search.includes('code='))history.replaceState(null,'',location.pathname);
+  if(data&&data.session){me_user=data.session.user;authTouched=false;await loadProfile();return}
+ }catch(e){sb=null;offline()}
+ if(lsg('gio-guest')==='1'&&lsg('gio-nick'))authShow('readyBox',1);else authShow('loginBox',1);
+}
+async function loadProfile(){const {data,error}=await sb.from('profiles').select('nickname').eq('id',me_user.id).maybeSingle();
+ if(error){$('lgNote').textContent='서버 테이블이 아직 없어요 (SQL 실행 필요). 게스트로 먼저 즐겨 주세요';me_user=null;authShow('loginBox');return}
+ if(data&&data.nickname){lss('gio-nick',data.nickname);lss('gio-guest',null);authShow('readyBox')}else authShow('nickBox')}
+async function login(p){if(!sb)return;if(sbProv&&sbProv[p]===false){$('lgNote').textContent=(p==='kakao'?'카카오':'구글')+' 로그인은 준비 중이에요. 곧 열릴 거예요!';return}
+ const {error}=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname}});if(error)$('lgNote').textContent='로그인을 시작하지 못했어요: '+error.message}
+$('lgKakao').onclick=()=>login('kakao');$('lgGoogle').onclick=()=>login('google');
+$('lgGuest').onclick=()=>{me_user=null;lss('gio-guest','1');lsg('gio-nick')?authShow('readyBox'):authShow('nickBox')};
+$('nickOk').onclick=async()=>{const n=$('nickSet').value.trim();$('nickErr').textContent='';
+ if(n.length<2||n.length>12){$('nickErr').textContent='2~12글자로 정해 주세요';return}
+ if(me_user&&sb){$('nickOk').disabled=true;const {error}=await sb.from('profiles').upsert({id:me_user.id,nickname:n});$('nickOk').disabled=false;
+  if(error){$('nickErr').textContent=error.code==='23505'?'이미 누가 쓰고 있는 이름이에요':'저장하지 못했어요: '+error.message;return}}
+ lss('gio-nick',n);authShow('readyBox')};
+$('nickSet').onkeydown=e=>{if(e.key==='Enter')$('nickOk').click()};
+$('lgOut').onclick=async()=>{if(me_user&&sb){await sb.auth.signOut();me_user=null}lss('gio-guest',null);authShow('loginBox')};
+async function cloudSave(rec){if(!sb||!me_user)return;try{const {data,error}=await sb.from('recipes').insert({user_id:me_user.id,name:String(rec.name).slice(0,24),items:rec.items,how:rec.how||[],total:Math.round(rec.total),grade:rec.grade,mode:rec.mode,is_public:true}).select('id').single();
+ if(!error&&data){for(const k of ['gio-records','gio-recent']){let a=[];try{a=JSON.parse(lsg(k)||'[]')}catch(_){}a.forEach(x=>{if(x.t===rec.t)x.cid=data.id});lss(k,JSON.stringify(a))}}}catch(_){}}
+function cloudRename(t,v){if(!sb||!me_user)return;const x=findRec(t);if(x&&x.cid)sb.from('recipes').update({name:String(v).slice(0,24)}).eq('id',x.cid).then(()=>{})}
+initAuth();
+
 }
 </script></body></html>
