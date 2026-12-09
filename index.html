@@ -427,6 +427,32 @@ body[data-v=entrance] #cust{display:none}
 .counter{position:relative}#upsell{position:absolute;left:8px;right:8px;top:8px;z-index:6}#upsell .bubble{box-shadow:0 8px 20px rgba(0,0,0,.25);font-size:14px;flex-wrap:wrap;gap:6px}#upsell .bubble svg{width:40px;height:40px}#upsell .bubble button{min-height:40px}
 .reg{height:96px!important}.counter .posw .total{font-size:24px!important;white-space:nowrap}
 @keyframes pulse{50%{transform:scale(1.06)}}
+
+/* v0.14 */
+body:is([data-v=counter],[data-v=kitchen],[data-v=result]) .evbar{display:none!important}
+.map.street{display:flex;overflow-x:auto;overflow-y:hidden;gap:16px;padding:18px 24px 120px!important;align-items:flex-end;scroll-snap-type:x proximity;position:relative;min-height:470px;background:linear-gradient(#fbf3e6 0 66%,#e3d3bb 66% 67%,#efe2cd 67%)!important;grid-template-columns:none!important;scrollbar-width:none}
+.map.street::-webkit-scrollbar{display:none}
+.map.street .sector{flex:0 0 64%;height:270px;scroll-snap-align:center;position:relative!important;transform:none!important;top:auto!important;left:auto!important;right:auto!important;width:auto!important;border-radius:14px 14px 4px 4px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 20px rgba(0,0,0,.12)}
+.map.street .sector b{font-size:24px!important}
+.map.street:after{content:'← 밀어서 둘러보고, 진열대를 톡! →';position:sticky;left:0;flex:0 0 100%;margin-left:-100%;align-self:flex-start;text-align:center;font-family:Jua;font-size:14px;color:var(--mut);order:-1;margin-top:-10px;pointer-events:none}
+.map.street #meWalk{display:block!important;position:sticky;left:calc(50% - 46px);flex:0 0 92px;margin-right:-108px;height:162px;width:92px;align-self:flex-end;margin-bottom:-112px;z-index:6;animation:none}
+#meWalk.walk{animation:bob .3s ease-in-out infinite!important}#meWalk.go{animation:hop .3s ease-in-out 2 alternate!important}
+.map.street .aislebg{display:none!important}
+.cf{position:fixed;width:9px;height:14px;border-radius:2px;z-index:60;pointer-events:none}
+.kitchen .bowlwrap .rx{z-index:12!important;right:0!important;left:auto!important;bottom:auto!important;top:6px}.kitchen .rx .bb{font-size:14px!important}
+.kitchen{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)!important}
+.mw2{position:relative;width:100%;background:#2a2d3a;border-radius:14px;padding:8px;display:grid;grid-template-columns:.8fr 1.2fr;gap:6px;align-items:center}
+.mw2 .win{position:relative;aspect-ratio:1;background:#58616c;border-radius:8px;overflow:hidden}.mw2.on .win{background:#ffd98a;box-shadow:inset 0 0 24px #ffb347}.mw2 .plate{position:absolute;left:12%;right:12%;bottom:14%;height:14%;border-radius:50%;background:#e8e8e8}.mw2.on .plate{animation:spinf 1.2s linear infinite}
+.mw2 .panel{display:flex;flex-direction:column;align-items:stretch;gap:3px}.mw2 .ud{display:grid;grid-template-columns:1fr 1fr;gap:3px}.mw2 .ud button{min-height:34px;padding:0;background:#3c4152;color:#9fffc0;border:0;font-size:14px;border-radius:8px}.mw2 .ud button:active{background:#55607a}
+.mw2 .lcd{background:#0f1a14;color:#7dffa8;font-family:monospace;font-size:28px;text-align:center;border-radius:6px;padding:2px 0;letter-spacing:2px;position:static;width:auto}
+.mw2 .ul{display:grid;grid-template-columns:1fr 1fr;text-align:center;font-size:11px;color:#c9d1e0}
+.chips[hidden]{display:none!important}
+.reg{height:170px!important}.cashier{width:96px!important;height:175px!important;right:8px!important;top:-4px!important}.reg.beep .cashier{animation:hop .15s ease-in-out 2 alternate}
+body[data-v=kitchen] #cust{display:none}
+.kitchen.on #finish{position:fixed!important;bottom:auto!important;top:calc(var(--bwb,420px) - 56px)}
+#bowl{max-width:180px!important}.kitchen .bowlwrap{height:190px!important}.kitchen .hintb{top:-4px!important}
+.mw2 .win{aspect-ratio:.8}.mw2 .ud button{min-height:30px}.mw2 .lcd{font-size:24px}
+#mwGo{width:100%;min-height:40px;font-size:16px}
 </style></head><body><div class="wrap">
 <div class="hud"><h1 style="display:flex;align-items:center;gap:8px"><span style="background:#fff;border:3px solid #652d90;border-radius:10px;padding:0 10px;font-family:Arial Black,Arial,sans-serif;font-weight:900;font-size:26px;letter-spacing:1px;box-shadow:inset 0 -5px 0 #a6ce39"><span style="color:#652d90">G</span><span style="color:#8cb82b">U</span></span>꿀조합 편의점</h1>
 <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" id="hBudget">예산 -</span><span class="chip" id="hTime">0:00</span><button class="hbtn" id="boardBtn"><svg viewBox="0 0 24 24"><path d="M6 3h12v4a6 6 0 0 1-12 0z" fill="#fff"/><path d="M6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3" stroke="#fff" stroke-width="2" fill="none"/><rect x="10" y="13" width="4" height="4" fill="#fff"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#fff"/></svg>기록 보드</button><button class="todbtn" id="todBtn" aria-label="시간대 바꾸기"></button><button class="todbtn" id="seaBtn" aria-label="계절 바꾸기"></button><button id="snd" aria-pressed="true">소리 켜짐</button></div></div>
@@ -441,22 +467,22 @@ body[data-v=entrance] #cust{display:none}
  <div class="picker" id="picker"><h2>오늘의 손님을 골라요</h2><span class="hint">손님 입맛에 맞추면 보너스 점수! 옆으로 넘겨 보세요</span><div class="mwrap"><button class="marr" id="mPrev" aria-label="이전 손님">‹</button><div class="mcards" id="mcards"></div><button class="marr" id="mNext" aria-label="다음 손님">›</button></div><div class="mdots" id="mdots"></div></div>
  <div class="counter" id="counter"><div class="reg" id="reg"><div class="belt"></div><div class="scanner"></div><div class="laser"></div><div class="cashier" id="cashier"></div></div>
   <div id="upsell"></div>
-  <div class="guide" id="guide">타이밍에 맞춰 바코드를 찍으세요! <span style="font-size:17px">(초록 칸에서 삑! 또는 스페이스바)</span></div><div class="rhythm" id="rhythm"><div class="zone"></div><div class="cur" id="cur"></div></div><div class="judg" id="judg"></div>
+  <div class="guide" id="guide">타이밍에 맞춰 바코드를 찍으세요!</div><div class="rhythm" id="rhythm"><div class="zone"></div><div class="cur" id="cur"></div></div><div class="judg" id="judg"></div>
   <div class="posw"><div><span class="hint">합계</span><div class="total" id="total">0원</div></div><div class="paybox" id="paybox"><button class="pri" id="pay">계산 시작</button><button class="big" id="scanBtn" disabled style="background:var(--rd);box-shadow:0 5px 0 #a52a20">삑!</button></div><div></div></div>
   <div id="after"></div></div>
  <div class="kitchen" id="kitchen">
   <div class="dev"><h3>온수기</h3><div class="boiler"><div class="stream" id="stream"></div></div><b id="mlv">0ml</b><button class="big" id="pour">꾹<br>누르기</button></div>
   <div class="bowlwrap"><div class="hintb" id="hint"></div><svg id="bowl" viewBox="0 0 400 400" role="img" aria-label="조리 중인 음식"></svg><div class="ring" id="ring"></div><div class="pstream" id="pstream"></div><div class="rx" id="rx"><div class="bb" id="rxb"></div><div class="ch" id="rxc"></div></div><div class="me" id="meWait"></div><div class="notes" id="notes"></div><div class="waitbub" id="waitbub">두근두근!</div></div>
-  <div class="dev"><h3>전자레인지</h3><div class="chips"><button data-s="30">30초</button><button data-s="60">1분</button><button data-s="120">2분</button></div><div class="mw" id="mw" style="max-width:180px"><div class="win"><div class="plate"></div></div><div class="lcd" id="lcd">0:00</div><div class="knob"></div></div><h3 style="margin-top:6px">섞기</h3><button id="mixBtn" style="width:100%">휘휘 섞기</button><button class="pri done" id="finish">완성!</button></div>
+  <div class="dev"><h3>전자레인지</h3><div class="chips" hidden><button data-s="60" id="mwChip">1분</button></div><div class="mw2" id="mw"><div class="win"><div class="plate"></div></div><div class="panel"><div class="ud"><button data-d="60" aria-label="1분 늘리기">▲</button><button data-d="10" aria-label="10초 늘리기">▲</button></div><div class="lcd" id="lcd">1:00</div><div class="ud"><button data-d="-60" aria-label="1분 줄이기">▼</button><button data-d="-10" aria-label="10초 줄이기">▼</button></div><div class="ul"><span>분</span><span>초</span></div></div></div><button class="pri" id="mwGo">데우기 시작</button><h3 style="margin-top:6px">섞기</h3><button id="mixBtn" style="width:100%">휘휘 섞기</button><button class="pri done" id="finish">완성!</button></div>
  </div>
  <div class="cele" id="cele"></div>
  <div class="start" id="startPane"><div><div class="ch" id="startCh"></div>
  <div class="auth" id="loginBox"><h2 style="font-size:30px;margin:6px 0"><span style="color:#652d90">G</span><span style="color:#a6ce39">U</span> 꿀조합 편의점</h2>
   <button class="lg kakao" id="lgKakao"><b>💬</b> 카카오로 시작하기</button><button class="lg google" id="lgGoogle"><b style="color:#4285f4">G</b> Google로 시작하기</button><button class="lg guest" id="lgGuest">게스트로 둘러보기</button>
-  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.13</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
+  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.14</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
  <div class="auth" id="nickBox" hidden><h2 style="font-size:28px;margin:6px 0">이름을 정해 주세요</h2><span class="note">친구와 순위표에 보이는 이름이에요 (2~12글자)</span>
   <input id="nickSet" maxlength="12" placeholder="예) 꿀조합왕"><button class="pri" id="nickOk" style="padding:0 28px">이 이름으로 할게요</button><span class="note err" id="nickErr"></span></div>
- <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">오늘도 영업 시작!</h2><p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><button class="pri" id="start" style="padding:0 28px">영업 시작</button><span class="note">소리가 나요. 오른쪽 위에서 끌 수 있어요</span><button class="lnk" id="lgOut">다른 계정으로 시작하기</button><span class="note" style="opacity:.6">v0.13</span></div>
+ <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">오늘도 영업 시작!</h2><p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><button class="pri" id="start" style="padding:0 28px">영업 시작</button><span class="note">소리가 나요. 오른쪽 위에서 끌 수 있어요</span><button class="lnk" id="lgOut">다른 계정으로 시작하기</button><span class="note" style="opacity:.6">v0.14</span></div>
 </div></div>
 </div>
 <div class="evbar" id="evbar"></div>
@@ -813,7 +839,7 @@ function sectorArt(s){const items=DB.products.filter(p=>s.cats.includes(p.catego
 const AISLE=[[0,'L'],[1,'L'],[2,'L'],[3,'L'],[0,'R'],[1,'R'],[2,'R'],[3,'R']];const DT=[61,41,22,4],DH=[32,20,19,17],DX=[1,7,12,16],DW=[30,27,24,21],DF=[22,20,19,18];
 const AISLEBG=`<svg class="aislebg" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"><rect width="1000" height="560" fill="#f7f1e6"/><rect x="0" y="0" width="1000" height="70" fill="#fffdf8"/>${[0,1,2,3].map(j=>`<rect x="${380+j*0}" y="${12+j*14}" width="${240-j*40}" height="8" rx="4" transform="translate(${j*20} 0)" fill="#fffbe0" stroke="#e8dcb0"/>`).join('')}<rect x="380" y="70" width="240" height="150" fill="#e9dfcd"/><rect id="aisleWin" x="410" y="86" width="180" height="70" rx="6" fill="#bfe3ff"/><rect x="420" y="168" width="160" height="52" rx="6" fill="#f08a24"/><text x="500" y="202" text-anchor="middle" font-family="Jua" font-size="24" fill="#fff">계산대</text><path d="M380 220 L620 220 L1000 560 L0 560Z" fill="#e6dccb"/>${[...Array(9)].map((_,j)=>`<path d="M${380+j*30} 220 L${j*125} 560" stroke="#d6c9b2" stroke-width="2"/>`).join('')}${[0,1,2,3,4].map(j=>{const y=220+[0,30,75,150,260][j];const k=(y-220)/340;return `<path d="M${380-380*k} ${y} L${620+380*k} ${y}" stroke="#d6c9b2" stroke-width="2"/>`}).join('')}<path d="M0 0 L380 70 L380 220 L0 560Z" fill="#efe5d4"/><path d="M1000 0 L620 70 L620 220 L1000 560Z" fill="#efe5d4"/></svg>`;
 $('map').classList.add('aisle');
-$('map').innerHTML=AISLEBG+`<div class="me" id="meWalk"></div>`+SECT.map((s,i)=>{const [d,side]=AISLE[i];return `<button class="sector ${side}" style="--t:${DT[d]}%;--h:${DH[d]}%;--x:${DX[d]}%;--w:${DW[d]}%;--fs:${DF[d]}px;z-index:${4-d}" data-s="${s.id}" data-d="${d}" data-side="${side}">${sectorArt(s)}<small>${DB.products.filter(p=>s.cats.includes(p.category)).length}종</small><span class="evn" data-evs="${s.id}" hidden></span><b>${s.name}</b></button>`}).join('');
+$('map').classList.add('street');$('map').innerHTML=AISLEBG+`<div class="me" id="meWalk"></div>`+SECT.map((s,i)=>{const [d,side]=AISLE[i];return `<button class="sector ${side}" style="--t:${DT[d]}%;--h:${DH[d]}%;--x:${DX[d]}%;--w:${DW[d]}%;--fs:${DF[d]}px;z-index:${4-d}" data-s="${s.id}" data-d="${d}" data-side="${side}">${sectorArt(s)}<small>${DB.products.filter(p=>s.cats.includes(p.category)).length}종</small><span class="evn" data-evs="${s.id}" hidden></span><b>${s.name}</b></button>`}).join('');
 $('meWalk').innerHTML=me('back');
 function sectorEv(){document.querySelectorAll('[data-evs]').forEach(el=>{const s=SECT.find(x=>x.id===el.dataset.evs);const n=Object.keys(EV).filter(id=>s.cats.includes(P[id].category)).length;el.hidden=!n;el.textContent=`행사 ${n}`});}
 /* ---------- 행사 ---------- */
@@ -841,9 +867,11 @@ function openSector(id){const s=SECT.find(x=>x.id===id);st.sector=id;SFX.step();
 function marks(){document.querySelectorAll('.prod').forEach(b=>{const n=st.items.filter(x=>x===b.dataset.id).length;b.querySelector('.cnt')?.remove();if(n)b.insertAdjacentHTML('beforeend',`<span class="cnt">${n}</span>`)})}
 let walking=false;$('map').onclick=e=>{const b=e.target.closest('.sector');if(!b||walking)return;const w=$('meWalk');
  if(!w||getComputedStyle(w).display==='none'){openSector(b.dataset.s);return}
+ if($('map').classList.contains('street')){walking=true;SFX.step();b.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});w.classList.add('go');setTimeout(()=>{w.classList.remove('go');walking=false;openSector(b.dataset.s)},650);return}
  walking=true;const d=+b.dataset.d,sd=b.dataset.side==='L'?-1:1;const mr=$('map').getBoundingClientRect();const dx=sd*mr.width*(.16+d*.03),dy=-mr.height*(.04+d*.13),sc=1-d*.17;
  SFX.step();setTimeout(()=>SFX.step(),300);w.style.animation='none';
  w.animate([{transform:'none'},{transform:`translate(${dx*.5}px,${dy*.5-8}px) scale(${(1+sc)/2})`},{transform:`translate(${dx}px,${dy}px) scale(${sc})`}],{duration:650,easing:'ease-in-out'}).finished.then(()=>{w.style.animation='';walking=false;openSector(b.dataset.s)});};
+{let sT=null;$('map').addEventListener('scroll',()=>{const w=$('meWalk');if(!w)return;w.classList.add('walk');clearTimeout(sT);sT=setTimeout(()=>w.classList.remove('walk'),180)},{passive:true});}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('shelf').classList.contains('on')&&st.view==='map')$('back').click()});
 $('back').onclick=()=>{$('shelf').classList.remove('on');$('map').style.display='';SFX.step()};
 
@@ -937,6 +965,7 @@ const SFX={pick:()=>{tone(660,.08,'triangle',.25);tone(990,.1,'triangle',.2,.06)
  hum:d=>{const a=ac();if(!a||muted)return;const o=a.createOscillator(),g=a.createGain();o.type='sawtooth';o.frequency.value=110;g.gain.value=.05;o.connect(g);g.connect(master);o.start();o.stop(a.currentTime+d);noise(d,.04,400)},
  ding:()=>{tone(1568,1.2,'sine',.3);tone(2093,1.2,'sine',.12,.02)},tick:()=>tone(1200,.03,'square',.05),
  stamp:()=>{tone(90,.25,'sine',.5,0,40);noise(.12,.3,200)},pop:()=>tone(300,.15,'sine',.3,0,900),boom:()=>{noise(.6,.5,150);tone(80,.5,'sine',.5,0,30)},
+ fanfare:()=>{[[523,0],[659,.12],[784,.24],[1047,.38]].forEach(([f,t])=>{tone(f,.22,'triangle',.25,t);tone(f*2,.18,'sine',.08,t)});tone(1047,.7,'triangle',.25,.52);tone(1319,.7,'sine',.15,.52);tone(1568,.7,'sine',.12,.52);noise(.3,.12,6000,.52)},
  door:()=>{tone(880,.25,'sine',.2);tone(1175,.4,'sine',.2,.2)},chop:()=>{noise(.06,.3,2500);noise(.06,.3,2500,.12)}};
 let pourSrc=null;
 function pourStart(){const a=ac();if(!a||muted)return;pourSrc=noise(8,.12,1400);}
@@ -981,7 +1010,7 @@ function playBgm(kind){stopBgm();if(muted)return;const a=ac();if(!a)return;const
 
 $('snd').onclick=()=>{muted=!muted;$('snd').textContent=muted?'소리 꺼짐':'소리 켜짐';$('snd').setAttribute('aria-pressed',!muted);if(muted){stopBgm();pourStop()}else if(st.on)playBgm('store')};
 /* ---------- 화면 전환 ---------- */
-function view(v){st.view=v;document.body.dataset.v=v;if(v==='kitchen')setTimeout(dragHint,900);else{clearTimeout(dragHintT);document.querySelectorAll('.dhint').forEach(x=>x.remove())}$('entrance').classList.toggle('on',v==='entrance');stepper(v);$('nextbtn').classList.toggle('on',v==='map');
+function view(v){st.view=v;document.body.dataset.v=v;if(v==='kitchen')setTimeout(()=>{const r=$('bowl').getBoundingClientRect();document.documentElement.style.setProperty('--bwb',(r.bottom)+'px')},60);if(v==='kitchen')setTimeout(dragHint,900);else{clearTimeout(dragHintT);document.querySelectorAll('.dhint').forEach(x=>x.remove())}$('entrance').classList.toggle('on',v==='entrance');stepper(v);$('nextbtn').classList.toggle('on',v==='map');
  $('map').style.display=v==='map'&&!$('shelf').classList.contains('on')?'':'none';$('shelf').style.display=v==='map'?'':'none';
  $('kitchen').classList.toggle('on',v==='kitchen');$('counter').classList.toggle('on',v==='counter');
  const el=$('stage');el.animate([{opacity:.3,transform:'translateX(18px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'});SFX.step();
@@ -1056,11 +1085,12 @@ $('pay').onclick=async()=>{if(!st.items.length)return;$('pay').disabled=true;$('
  const total=spent();const lucky=total>=4000;
  $('after').innerHTML=(lucky?`<p class="j" style="text-align:center;margin:6px 0">4,000원 이상 구매! 영수증 스크래치를 긁어 보세요</p><div class="scratch" id="scr"><span id="prize"></span><canvas id="scv" width="320" height="120"></canvas></div>`:'')+`<div style="text-align:center;margin-top:10px"><button class="pri" id="toK">조리대로 →</button></div>`;
  if(lucky)setupScratch();};
+function burst(el){const r=el.getBoundingClientRect();const cols=['#e0453a','#f08a24','#ffd23f','#2bb673','#3b8fd9','#e0567a'];for(let k=0;k<46;k++){const d=document.createElement('i');d.className='cf';d.style.background=cols[k%6];d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top+r.height/2)+'px';document.body.appendChild(d);const a=Math.random()*Math.PI*2,v=90+Math.random()*170;d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v-60}px) rotate(${Math.random()*720}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(a)*v*1.2}px,${Math.sin(a)*v+120}px) rotate(${Math.random()*900}deg)`,opacity:0}],{duration:1400+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).finished.then(()=>d.remove())}}
 function setupScratch(){const prizes=[['다음 판 예산 +10% 쿠폰','coupon'],['꽝! 다음 기회에',''],['행운의 퍼펙트 +2점','pt'],['다음 판 예산 +10% 쿠폰','coupon']];const pz=prizes[Math.floor(Math.random()*prizes.length)];$('prize').textContent=pz[0];
  const cv=$('scv'),g=cv.getContext('2d');g.fillStyle='#b9b9b9';g.fillRect(0,0,320,120);g.fillStyle='#8d8d8d';g.font='22px Jua, sans-serif';g.textAlign='center';g.fillText('여기를 긁어요',160,68);g.globalCompositeOperation='destination-out';
  let down=false,done=false,n=0;const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*320/r.width,(e.clientY-r.top)*120/r.height]};
  cv.onpointerdown=e=>{down=true;cv.setPointerCapture(e.pointerId)};cv.onpointerup=()=>down=false;
- cv.onpointermove=e=>{if(!down)return;const [x,y]=pt(e);g.beginPath();g.arc(x,y,18,0,7);g.fill();if(++n%6===0)noise(.04,.05,3000);if(n>45&&!done){done=true;cv.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'});if(pz[1]){SFX.ding();if(pz[1]==='coupon')st.coupon=true;if(pz[1]==='pt')st.scanBonus+=2;}else tone(220,.4,'sine',.2)}};}
+ cv.onpointermove=e=>{if(!down)return;const [x,y]=pt(e);g.beginPath();g.arc(x,y,18,0,7);g.fill();if(++n%6===0)noise(.04,.05,3000);if(n>45&&!done){done=true;cv.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'});if(pz[1]){SFX.fanfare();burst($('scr'));if(pz[1]==='coupon')st.coupon=true;if(pz[1]==='pt')st.scanBonus+=2;}else{tone(330,.12,'sine',.15);tone(262,.18,'sine',.12,.1)}}};}
 $('after').onclick=e=>{if(e.target.id==='toK')view('kitchen')};
 /* ---------- 조리대: 큰 그릇 ---------- */
 function newBowl(){return {base:null,baseId:null,water:0,heat:0,mix:0,tops:[],liquid:null};}
@@ -1120,6 +1150,9 @@ function pup(){if(!pourIv)return;clearInterval(pourIv);pourIv=null;$('pour').cla
  const prev=st.steps.filter(s=>s.action==='pour');st.steps=st.steps.filter(s=>s.action!=='pour');addStep({productId:B.baseId,action:'pour',value:B.water,ideal:IDEAL.pour},`물 ${B.water}ml`);
  if(B.base==='noodle'&&!st.steps.some(s=>s.action==='wait')){const r=$('ring');r.classList.remove('on');void r.offsetWidth;r.classList.add('on');setWait(true);setTimeout(()=>{r.classList.remove('on');setWait(false);SFX.ding();addStep({productId:B.baseId,action:'wait',value:180,ideal:IDEAL.wait},'3분 기다림');hint()},3000);}hint();}
 $('pour').addEventListener('pointerdown',pdown);['pointerup','pointerleave','pointercancel'].forEach(t=>$('pour').addEventListener(t,pup));
+let mwT=60;const mwShow=()=>$('lcd').textContent=`${Math.floor(mwT/60)}:${String(mwT%60).padStart(2,'0')}`;
+document.querySelectorAll('#mw .ud button').forEach(b=>b.onclick=()=>{if($('mw').classList.contains('on'))return;mwT=Math.max(10,Math.min(300,mwT+ +b.dataset.d));SFX.tick();mwShow()});
+$('mwGo').onclick=()=>{if($('mw').classList.contains('on'))return;$('mwChip').dataset.s=mwT;$('mwChip').click();if($('mw').classList.contains('on')){$('mwGo').disabled=true;const iv=setInterval(()=>{if(!$('mw').classList.contains('on')){clearInterval(iv);$('mwGo').disabled=false;setTimeout(mwShow,1200)}},200)}};
 document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const B=st.bowl;if(!B.base){flash('먼저 그릇에 재료를 담아요');return}const total=+b.dataset.s;const mw=$('mw');mw.classList.add('on');$('bowl').classList.add('heat');
  const dur=Math.max(1.5,total/30);SFX.hum(dur);let left=total;const lc=()=>$('lcd').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;lc();const iv=setInterval(()=>{left=Math.max(0,left-Math.ceil(total/(dur*10)));lc()},100);
  document.querySelectorAll('.chips button').forEach(x=>x.disabled=true);setWait(true);
