@@ -78,6 +78,8 @@ function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonu
  rule-=outOfOrder*2;
  const needs=ps.filter(p=>['ramen_cup','ramen_bag'].includes(p.category)||p.tags.includes('국물'));
  if(needs.length&&!acts.has('pour')&&!acts.has('boil')){rule-=6;notes.push('면·국물에 물을 안 부었어요');}
+ const nood=ps.filter(p=>['ramen_cup','ramen_bag'].includes(p.category));
+ if(nood.length&&acts.has('pour')&&!acts.has('wait')){rule-=4;notes.push('면이 익을 때까지 기다리지 않았어요');}
  const frozen=ps.filter(p=>p.category==='frozen');
  if(frozen.length&&!acts.has('micro')&&!acts.has('fry')){rule-=6;notes.push('냉동식품을 데우지 않았어요');}
  if(ps.length>=2&&!acts.has('mix')&&!acts.has('micro')&&!acts.has('pour'))rule-=2;
