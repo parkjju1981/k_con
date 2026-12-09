@@ -59,6 +59,13 @@ function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonu
  const fams=[...new Set(ps.flatMap(families))];
  const variety=fams.length<=1?0.25:fams.length===2?0.6:fams.length<=4?1:Math.max(0.35,1-(fams.length-4)*0.18);
  let taste=30*(0.3*variety+0.3*accuracy+0.4*pairQ);
+ // 물 양·데우기 시간 (v0.19: 크게 반영)
+ const cookB=[];let cq=[];
+ for(const st of steps){if(st.value==null||!st.ideal||!['pour','micro'].includes(st.action))continue;const [lo,hi]=st.ideal,v=st.value;
+   const d=v<lo?(lo-v)/lo:v>hi?(v-hi)/hi:0;cq.push(clamp(1-d*2.5,0,1));
+   if(st.action==='pour'){if(v>hi+10){cookB.push(['물이 넘쳤어요',-6]);notes.push('물을 너무 많이 부어 넘쳤어요');}else if(v<lo*0.7){cookB.push(['물이 너무 적어요',-5]);notes.push('물이 적어 면이 덜 익었어요');}else if(v>=lo&&v<=hi)cookB.push(['물 양 딱 맞음',3]);}
+   else{if(v>hi*1.6){cookB.push(['타 버렸어요',-10]);notes.push('너무 오래 데워서 탔어요');}else if(v>hi*1.2){cookB.push(['너무 오래 데웠어요',-4]);}else if(v<lo*0.6){cookB.push(['덜 데워졌어요',-4]);notes.push('덜 데워져 미지근해요');}else if(v>=lo&&v<=hi)cookB.push(['데우기 시간 딱 맞음',3]);}}
+ if(cq.length){const q=cq.reduce((a,b)=>a+b,0)/cq.length;taste*=0.5+0.5*q;}
  if(clash){taste*=Math.max(0.45,1-clash*0.18);notes.push(`안 어울리는 재료 조합이 ${clash}쌍 있어요`);}
  // 2) 궁합 25: 평균 궁합을 깐깐하게 (평균 1.8 이상이어야 만점)
  let synergy=ps.length<2?4:25*Math.pow(clamp(avgPair/1.9,0,1),1.5);
@@ -95,6 +102,7 @@ function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonu
    else{fit=0.85;notes.push(`${customer.name} 손님 취향과 맞지 않아요`);}}
  if(elapsedSec!=null){if(elapsedSec<=90)bonuses.push(['스피드 조리',3]);else if(elapsedSec<=150)bonuses.push(['빠른 조리',1]);else if(elapsedSec>240)bonuses.push(['너무 오래 걸렸어요',-3]);}
  for(const b of (extraBonus||[]))bonuses.push(b);
+ for(const b of cookB)bonuses.push(b);
  const bonus=bonuses.reduce((a,b)=>a+b[1],0);
  const sum=Math.max(0,Math.round(base*fit+bonus));
  const grade=sum>=115?'SSS':sum>=105?'SS':sum>=92?'S':sum>=80?'A':sum>=65?'B':sum>=50?'C':'D';
