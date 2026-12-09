@@ -364,6 +364,38 @@ button.lg:disabled{opacity:.45;cursor:not-allowed}#nickSet{font:22px Jua,sans-se
 .sopts svg{width:34px;height:34px}
 .soon{font-size:11px;color:var(--mut);font-family:Gowun Dodum}
 @media(max-width:760px){.map{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}.sector{min-height:130px}.kitchen{grid-template-columns:minmax(0,1fr)}.prod{width:84px}.prod svg{width:64px;height:64px}.prod .tag{width:82px}}
+
+/* ===== 휴대폰 세로 화면 ===== */
+@media(max-width:600px){
+.wrap{padding:4px 6px 92px}
+.hud{flex-wrap:nowrap;gap:4px}.hud h1{font-size:17px!important;gap:4px!important;white-space:nowrap}.hud h1>span{font-size:17px!important;padding:0 6px!important;border-width:2px!important}
+.hud>div{flex-wrap:nowrap!important;gap:4px!important}#hBudget,#todBtn,#seaBtn{display:none}#hTime{padding:4px 8px;font-size:13px}
+.hbtn{font-size:13px!important;padding:0 8px!important;min-height:36px!important}.hbtn svg{width:16px;height:16px}
+#snd{font-size:0;width:38px;min-height:36px;padding:0}#snd:before{content:"🔊";font-size:17px}#snd[aria-pressed=false]:before{content:"🔇"}
+.cust{font-size:13px;padding:3px 8px;margin-top:4px;line-height:1.3}.cust .face{width:26px;height:26px;font-size:13px}
+.nav{margin:5px 0}.nav .stp{font-size:11px;gap:2px}.nav .stp:before{width:22px;height:22px;font-size:12px}.nav .stp:after{top:10px;left:calc(50% + 11px);right:calc(-50% + 11px);height:3px}
+.stage{min-height:calc(100dvh - 215px);border-radius:14px}
+.start{align-items:start;overflow:auto;padding:10px 0}.start .ch svg{width:56px;height:102px}button.lg{width:250px;min-height:46px;font-size:17px}.auth{min-width:0;gap:7px}.auth h2{font-size:24px!important}#nickSet{width:230px}
+.start{background:rgba(255,248,239,.96)}
+.nav .stp,.nav .stp.done,.nav .stp.cur{font-size:11px!important}
+.banners{top:auto!important;bottom:20%!important;left:2%!important;width:96%!important;gap:6px!important}.poster{width:47%!important;grid-template-columns:40px minmax(0,1fr)!important;padding:4px 6px!important;border-width:3px!important}.poster svg{width:40px!important;height:40px!important}.poster .ev{font-size:22px!important}.poster .nm{font-size:12px!important}.poster .pr{font-size:13px}
+.mcards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}.mcard{padding:8px 6px!important;gap:3px!important}.mcard svg.fc{width:52px!important;height:52px!important}.mcard .nm{font-size:17px!important}.mcard .ln{font-size:12px!important;min-height:0!important}.mcard .bd{font-size:15px!important}
+.counter{padding:8px!important;gap:6px!important}.reg{height:110px!important}.cashier{width:48px!important;height:88px!important}.guide{font-size:18px!important;padding:5px 8px!important}.posw{padding:8px!important}.posw .total{font-size:26px!important}
+.kitchen{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:8px!important}.kitchen .bowlwrap{grid-column:1/-1;order:-1;min-height:0!important}#bowl{max-width:320px!important}.dev{padding:8px 6px!important;gap:5px!important}.dev h3{font-size:16px}.hintb{font-size:13px!important;padding:3px 8px!important}
+.rx{width:84px!important}.rx .ch{width:72px!important;height:130px!important}.rx .bb{font-size:16px!important;padding:2px 8px!important}
+.tok{width:70px!important}.tok svg{width:42px!important;height:42px!important}.tok .tn{font-size:11px!important}.tray .hint,.tray>span{display:none}
+.prod{width:76px!important}.prod svg{width:52px!important;height:52px!important}.prod .tag{width:74px!important}
+#bowl{max-width:240px!important}#meWait{width:60px!important;height:106px!important}.kitchen .chips button{min-height:36px;padding:0 8px}.mw{max-width:150px!important}.boiler{width:90px;height:30px}.dev button.big{min-height:64px;font-size:15px}
+.wallet{flex:none}.wallet .wb,.wallet>div>div:last-child:not(.wv){display:none}.wallet .wv{font-size:17px!important}
+.counter .posw .pri{font-size:17px}
+#bowl{max-width:200px!important}.kitchen .bowlwrap{height:200px}.kitchen{align-items:stretch!important}
+.kitchen .dev h3{font-size:15px!important;margin:0!important}.kitchen .dev h3:nth-of-type(2){display:none}.kitchen .chips{display:flex;gap:3px}.kitchen .chips button{min-height:34px!important;padding:0 6px!important;font-size:13px}
+.mw{max-width:104px!important}#mixBtn{min-height:38px}#finish{min-height:42px;width:100%}.kitchen .dev #mlv{line-height:1.1}
+.kitchen .chips{display:grid!important;grid-template-columns:repeat(3,1fr);width:100%}.kitchen .chips button{padding:0 2px!important}
+.mw{max-width:92px!important}.dev button.big{min-height:58px!important;width:84px!important;height:58px!important;font-size:14px!important;line-height:1.1}.boiler{height:22px!important}
+.kitchen .dev{padding:8px 4px!important}.kitchen .chips button{font-size:12px!important}.kitchen.on #finish{position:fixed;right:10px;bottom:90px;width:auto!important;z-index:11;padding:0 26px;min-height:50px;font-size:20px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.bar .in{padding:4px 8px;gap:6px}.tray{min-height:62px;gap:4px}.wallet{min-width:0;padding:3px 8px;gap:6px;border-width:2px;border-radius:12px}.wallet svg{width:24px;height:24px}.wallet .wv{font-size:18px}.wallet .wl{font-size:11px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body><div class="wrap">
 <div class="hud"><h1 style="display:flex;align-items:center;gap:8px"><span style="background:#fff;border:3px solid #652d90;border-radius:10px;padding:0 10px;font-family:Arial Black,Arial,sans-serif;font-weight:900;font-size:26px;letter-spacing:1px;box-shadow:inset 0 -5px 0 #a6ce39"><span style="color:#652d90">G</span><span style="color:#8cb82b">U</span></span>꿀조합 편의점</h1>
@@ -792,7 +824,7 @@ function result(){const el=(Date.now()-st.t0)/1000;const cnt={};st.items.forEach
  $('rnotes').innerHTML=r.notes.map(n=>`<div>${esc(n.replace(/'(\w+)'/g,(m,k)=>AN[k]?`'${AN[k]}'`:m))}</div>`).join('');
  $('modal').classList.add('on');stopBgm();let n=0;const iv=setInterval(()=>{n=Math.min(r.total,n+2);$('score').textContent=n;SFX.tick();if(n>=r.total){clearInterval(iv);setTimeout(()=>{SFX.stamp();setTimeout(()=>playBgm(r.grade.length>1?'S':r.grade),400)},300)}},20);
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#bars i').forEach(i=>i.style.width=i.dataset.w+'%')));
- stepper('result');{let rec=[];try{rec=JSON.parse(localStorage.getItem('gio-records')||'[]')}catch(_){}const d=new Date();st.lastT=Date.now();rec.push({t:st.lastT,how:[...document.querySelectorAll('#steps span')].map(x=>x.textContent),total:r.total,grade:r.grade,name:nm,mode:st.cust?'미션 '+st.cust.name:'자유 모드',date:`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`,items:usedItems,svg:$('bowl').innerHTML});rec.sort((a,b)=>b.total-a.total);rec=rec.slice(0,10);try{localStorage.setItem('gio-records',JSON.stringify(rec))}catch(_){}let rc=[];try{rc=JSON.parse(localStorage.getItem('gio-recent')||'[]')}catch(_){}rc.unshift({t:st.lastT,how:[...document.querySelectorAll('#steps span')].map(x=>x.textContent),mode:st.cust?'미션 '+st.cust.name:'자유 모드',total:r.total,grade:r.grade,name:nm,date:rec.find(x=>x.t===st.lastT)?.date||'',items:usedItems,svg:$('bowl').innerHTML});rc=rc.slice(0,12);try{localStorage.setItem('gio-recent',JSON.stringify(rc))}catch(_){try{localStorage.setItem('gio-recent',JSON.stringify(rc.slice(0,4)))}catch(_){}}}cloudSave(rc[0]);
+ stepper('result');{let rec=[];try{rec=JSON.parse(localStorage.getItem('gio-records')||'[]')}catch(_){}const d=new Date();st.lastT=Date.now();rec.push({t:st.lastT,how:[...document.querySelectorAll('#steps span')].map(x=>x.textContent),total:r.total,grade:r.grade,name:nm,mode:st.cust?'미션 '+st.cust.name:'자유 모드',date:`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`,items:usedItems,svg:$('bowl').innerHTML});rec.sort((a,b)=>b.total-a.total);rec=rec.slice(0,10);try{localStorage.setItem('gio-records',JSON.stringify(rec))}catch(_){}let rc=[];try{rc=JSON.parse(localStorage.getItem('gio-recent')||'[]')}catch(_){}rc.unshift({t:st.lastT,how:[...document.querySelectorAll('#steps span')].map(x=>x.textContent),mode:st.cust?'미션 '+st.cust.name:'자유 모드',total:r.total,grade:r.grade,name:nm,date:rec.find(x=>x.t===st.lastT)?.date||'',items:usedItems,svg:$('bowl').innerHTML});rc=rc.slice(0,12);try{localStorage.setItem('gio-recent',JSON.stringify(rc))}catch(_){try{localStorage.setItem('gio-recent',JSON.stringify(rc.slice(0,4)))}catch(_){}}cloudSave(rc[0]);}
  let best={};try{best=JSON.parse(localStorage.getItem('gio-best')||'{}')}catch(_){}
  if(!best.total||r.total>best.total){best={t:st.lastT,total:r.total,grade:r.grade,name:nm,items:usedItems};try{localStorage.setItem('gio-best',JSON.stringify(best))}catch(_){}$('best').textContent='새 최고 기록! 이 레시피를 저장했어요.';}else $('best').textContent=`최고 기록 ${best.total}점 (${best.name})`;renderNamebox();}
 function renderNamebox(){const nb=$('namebox');if(!st.lastGood){nb.innerHTML='';return}
