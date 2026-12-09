@@ -1,0 +1,4939 @@
+{
+ "version": "0.3",
+ "currency": "KRW",
+ "priceBasis": "2026년 한국 편의점 판매가 대략 범위(참고용, 실제 가격은 점포·행사별로 다름)",
+ "categories": [
+  {
+   "id": "ramen_bag",
+   "name": "봉지라면",
+   "shelfZone": "진열대 A",
+   "storage": "상온"
+  },
+  {
+   "id": "ramen_cup",
+   "name": "컵라면",
+   "shelfZone": "진열대 A",
+   "storage": "상온"
+  },
+  {
+   "id": "kimbap_tri",
+   "name": "삼각김밥",
+   "shelfZone": "냉장 쇼케이스",
+   "storage": "냉장"
+  },
+  {
+   "id": "kimbap_roll",
+   "name": "김밥·주먹밥",
+   "shelfZone": "냉장 쇼케이스",
+   "storage": "냉장"
+  },
+  {
+   "id": "lunchbox",
+   "name": "도시락",
+   "shelfZone": "냉장 쇼케이스",
+   "storage": "냉장"
+  },
+  {
+   "id": "sandwich",
+   "name": "샌드위치·버거",
+   "shelfZone": "냉장 쇼케이스",
+   "storage": "냉장"
+  },
+  {
+   "id": "ready",
+   "name": "즉석밥·컵밥·간편식",
+   "shelfZone": "진열대 B",
+   "storage": "상온"
+  },
+  {
+   "id": "frozen",
+   "name": "냉동식품",
+   "shelfZone": "냉동고",
+   "storage": "냉동"
+  },
+  {
+   "id": "protein",
+   "name": "계란·햄·소시지",
+   "shelfZone": "냉장 쇼케이스",
+   "storage": "냉장"
+  },
+  {
+   "id": "cheese",
+   "name": "치즈·유제품",
+   "shelfZone": "냉장 쇼케이스",
+   "storage": "냉장"
+  },
+  {
+   "id": "milk",
+   "name": "우유·가공유",
+   "shelfZone": "음료 냉장고",
+   "storage": "냉장"
+  },
+  {
+   "id": "coffee",
+   "name": "커피·차",
+   "shelfZone": "음료 냉장고",
+   "storage": "냉장"
+  },
+  {
+   "id": "drink",
+   "name": "음료·탄산",
+   "shelfZone": "음료 냉장고",
+   "storage": "냉장"
+  },
+  {
+   "id": "water",
+   "name": "생수·얼음",
+   "shelfZone": "음료 냉장고",
+   "storage": "냉동"
+  },
+  {
+   "id": "snack",
+   "name": "과자",
+   "shelfZone": "진열대 C",
+   "storage": "상온"
+  },
+  {
+   "id": "sweet",
+   "name": "초콜릿·젤리·사탕",
+   "shelfZone": "계산대 앞",
+   "storage": "상온"
+  },
+  {
+   "id": "icecream",
+   "name": "아이스크림",
+   "shelfZone": "냉동고",
+   "storage": "냉동"
+  },
+  {
+   "id": "bread",
+   "name": "빵·디저트",
+   "shelfZone": "진열대 B",
+   "storage": "상온"
+  },
+  {
+   "id": "sauce",
+   "name": "소스·토핑",
+   "shelfZone": "진열대 B",
+   "storage": "상온"
+  },
+  {
+   "id": "hot",
+   "name": "조리대 즉석식",
+   "shelfZone": "조리대",
+   "storage": "온장"
+  },
+  {
+   "id": "fruit",
+   "name": "과일·샐러드",
+   "shelfZone": "냉장 쇼케이스",
+   "storage": "냉장"
+  }
+ ],
+ "actions": [
+  {
+   "id": "pour",
+   "name": "물 붓기",
+   "device": "온수기",
+   "param": "물 양(ml)",
+   "range": [
+    150,
+    550
+   ]
+  },
+  {
+   "id": "micro",
+   "name": "전자레인지",
+   "device": "전자레인지",
+   "param": "시간(초)",
+   "range": [
+    10,
+    300
+   ]
+  },
+  {
+   "id": "tear",
+   "name": "찢기·부수기",
+   "device": "손",
+   "param": "없음",
+   "range": null
+  },
+  {
+   "id": "spread",
+   "name": "바르기·뿌리기",
+   "device": "손",
+   "param": "없음",
+   "range": null
+  },
+  {
+   "id": "top",
+   "name": "얹기",
+   "device": "손",
+   "param": "없음",
+   "range": null
+  },
+  {
+   "id": "mix",
+   "name": "섞기·비비기",
+   "device": "손",
+   "param": "없음",
+   "range": null
+  },
+  {
+   "id": "ice",
+   "name": "얼음컵에 붓기",
+   "device": "얼음컵",
+   "param": "양(%)",
+   "range": [
+    30,
+    100
+   ]
+  },
+  {
+   "id": "boil",
+   "name": "끓이기(라면 조리기)",
+   "device": "라면 조리기",
+   "param": "시간(초)",
+   "range": [
+    120,
+    300
+   ]
+  },
+  {
+   "id": "squeeze",
+   "name": "짜기",
+   "device": "손",
+   "param": "없음",
+   "range": null
+  },
+  {
+   "id": "fry",
+   "name": "튀김기·보온기",
+   "device": "보온기",
+   "param": "없음",
+   "range": null
+  },
+  {
+   "id": "cut",
+   "name": "자르기",
+   "device": "손",
+   "param": "없음",
+   "range": null
+  },
+  {
+   "id": "wait",
+   "name": "기다리기(뜸)",
+   "device": "없음",
+   "param": "시간(초)",
+   "range": [
+    30,
+    240
+   ]
+  }
+ ],
+ "products": [
+  {
+   "id": "ramen_bag_01",
+   "name": "얼큰 소고기 봉지라면",
+   "category": "ramen_bag",
+   "categoryName": "봉지라면",
+   "price": 1100,
+   "size": "120g",
+   "kcalApprox": 500,
+   "tags": [
+    "매운",
+    "국물",
+    "소고기"
+   ],
+   "allowedActions": [
+    "boil",
+    "tear",
+    "top",
+    "mix"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "국내 판매 1위급 매운 국물 라면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_bag_02",
+   "name": "짜장 봉지라면",
+   "category": "ramen_bag",
+   "categoryName": "봉지라면",
+   "price": 1300,
+   "size": "140g",
+   "kcalApprox": 600,
+   "tags": [
+    "짜장",
+    "달콤",
+    "면"
+   ],
+   "allowedActions": [
+    "boil",
+    "mix",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "짜장 비빔 라면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_bag_03",
+   "name": "해물 짬뽕 봉지라면",
+   "category": "ramen_bag",
+   "categoryName": "봉지라면",
+   "price": 1400,
+   "size": "130g",
+   "kcalApprox": 530,
+   "tags": [
+    "매운",
+    "해물",
+    "국물"
+   ],
+   "allowedActions": [
+    "boil",
+    "top",
+    "mix"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "굵은 면 짬뽕 라면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_bag_04",
+   "name": "순한 진국 봉지라면",
+   "category": "ramen_bag",
+   "categoryName": "봉지라면",
+   "price": 1000,
+   "size": "120g",
+   "kcalApprox": 500,
+   "tags": [
+    "순한",
+    "국물"
+   ],
+   "allowedActions": [
+    "boil",
+    "top",
+    "mix"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "순한맛 국물 라면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_bag_05",
+   "name": "극강 매운 볶음면",
+   "category": "ramen_bag",
+   "categoryName": "봉지라면",
+   "price": 1400,
+   "size": "140g",
+   "kcalApprox": 530,
+   "tags": [
+    "아주매운",
+    "볶음",
+    "면"
+   ],
+   "allowedActions": [
+    "boil",
+    "mix",
+    "top",
+    "squeeze"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "극강 매운 볶음면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_bag_06",
+   "name": "비빔면",
+   "category": "ramen_bag",
+   "categoryName": "봉지라면",
+   "price": 1200,
+   "size": "130g",
+   "kcalApprox": 520,
+   "tags": [
+    "새콤",
+    "매운",
+    "차가운"
+   ],
+   "allowedActions": [
+    "boil",
+    "mix",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "여름 비빔면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_bag_07",
+   "name": "우동 봉지면",
+   "category": "ramen_bag",
+   "categoryName": "봉지라면",
+   "price": 1600,
+   "size": "210g",
+   "kcalApprox": 420,
+   "tags": [
+    "순한",
+    "국물",
+    "우동"
+   ],
+   "allowedActions": [
+    "boil",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "생면 우동 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_cup_01",
+   "name": "얼큰 소고기 큰컵",
+   "category": "ramen_cup",
+   "categoryName": "컵라면",
+   "price": 1800,
+   "size": "114g",
+   "kcalApprox": 500,
+   "tags": [
+    "매운",
+    "국물",
+    "소고기"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait",
+    "top",
+    "mix",
+    "micro"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "큰사발 매운 컵라면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_cup_02",
+   "name": "얼큰 소고기 작은컵",
+   "category": "ramen_cup",
+   "categoryName": "컵라면",
+   "price": 1200,
+   "size": "65g",
+   "kcalApprox": 300,
+   "tags": [
+    "매운",
+    "국물"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "소컵 매운 라면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_cup_03",
+   "name": "김치 큰컵",
+   "category": "ramen_cup",
+   "categoryName": "컵라면",
+   "price": 1700,
+   "size": "110g",
+   "kcalApprox": 480,
+   "tags": [
+    "김치",
+    "매운",
+    "국물"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait",
+    "top",
+    "mix"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "김치맛 큰컵 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_cup_04",
+   "name": "육개장 작은컵",
+   "category": "ramen_cup",
+   "categoryName": "컵라면",
+   "price": 1100,
+   "size": "86g",
+   "kcalApprox": 370,
+   "tags": [
+    "순한",
+    "국물",
+    "소고기"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "작은 사발면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_cup_05",
+   "name": "짜장 큰컵",
+   "category": "ramen_cup",
+   "categoryName": "컵라면",
+   "price": 1900,
+   "size": "120g",
+   "kcalApprox": 580,
+   "tags": [
+    "짜장",
+    "달콤"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait",
+    "mix",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "컵 짜장 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_cup_06",
+   "name": "극강 매운 볶음 큰컵",
+   "category": "ramen_cup",
+   "categoryName": "컵라면",
+   "price": 2000,
+   "size": "105g",
+   "kcalApprox": 530,
+   "tags": [
+    "아주매운",
+    "볶음"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait",
+    "mix",
+    "top",
+    "squeeze"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "컵 볶음면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_cup_07",
+   "name": "까르보 볶음 큰컵",
+   "category": "ramen_cup",
+   "categoryName": "컵라면",
+   "price": 2000,
+   "size": "105g",
+   "kcalApprox": 540,
+   "tags": [
+    "매운",
+    "크림",
+    "볶음"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait",
+    "mix",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "크림 매운 볶음면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_cup_08",
+   "name": "새우탕 큰컵",
+   "category": "ramen_cup",
+   "categoryName": "컵라면",
+   "price": 1800,
+   "size": "115g",
+   "kcalApprox": 500,
+   "tags": [
+    "해물",
+    "국물"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "새우 국물 컵라면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_cup_09",
+   "name": "튀김우동 큰컵",
+   "category": "ramen_cup",
+   "categoryName": "컵라면",
+   "price": 1800,
+   "size": "111g",
+   "kcalApprox": 510,
+   "tags": [
+    "순한",
+    "우동",
+    "국물"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 1,
+   "realWorldType": "튀김 우동 컵 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_cup_10",
+   "name": "컵 쌀국수",
+   "category": "ramen_cup",
+   "categoryName": "컵라면",
+   "price": 2200,
+   "size": "92g",
+   "kcalApprox": 320,
+   "tags": [
+    "순한",
+    "국물",
+    "쌀"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 2,
+   "realWorldType": "컵 쌀국수 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_cup_11",
+   "name": "마라탕면 큰컵",
+   "category": "ramen_cup",
+   "categoryName": "컵라면",
+   "price": 2300,
+   "size": "110g",
+   "kcalApprox": 540,
+   "tags": [
+    "마라",
+    "매운",
+    "국물"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait",
+    "top",
+    "mix"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 2,
+   "realWorldType": "마라 컵라면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ramen_cup_12",
+   "name": "치즈 볶음 큰컵",
+   "category": "ramen_cup",
+   "categoryName": "컵라면",
+   "price": 2100,
+   "size": "110g",
+   "kcalApprox": 560,
+   "tags": [
+    "치즈",
+    "매운",
+    "볶음"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait",
+    "mix",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 A",
+   "unlockLevel": 2,
+   "realWorldType": "치즈 볶음면 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "kimbap_tri_01",
+   "name": "참치마요 삼각김밥",
+   "category": "kimbap_tri",
+   "categoryName": "삼각김밥",
+   "price": 1500,
+   "size": "110g",
+   "kcalApprox": 230,
+   "tags": [
+    "참치",
+    "마요",
+    "밥"
+   ],
+   "allowedActions": [
+    "tear",
+    "micro",
+    "top",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "판매 1위 삼각김밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "kimbap_tri_02",
+   "name": "전주비빔 삼각김밥",
+   "category": "kimbap_tri",
+   "categoryName": "삼각김밥",
+   "price": 1500,
+   "size": "115g",
+   "kcalApprox": 220,
+   "tags": [
+    "비빔",
+    "고추장",
+    "밥"
+   ],
+   "allowedActions": [
+    "tear",
+    "micro",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "비빔밥 삼각김밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "kimbap_tri_03",
+   "name": "햄마요 삼각김밥",
+   "category": "kimbap_tri",
+   "categoryName": "삼각김밥",
+   "price": 1700,
+   "size": "115g",
+   "kcalApprox": 250,
+   "tags": [
+    "햄",
+    "마요",
+    "밥"
+   ],
+   "allowedActions": [
+    "tear",
+    "micro",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "햄마요 삼각김밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "kimbap_tri_04",
+   "name": "김치볶음밥 삼각김밥",
+   "category": "kimbap_tri",
+   "categoryName": "삼각김밥",
+   "price": 1500,
+   "size": "115g",
+   "kcalApprox": 210,
+   "tags": [
+    "김치",
+    "매운",
+    "밥"
+   ],
+   "allowedActions": [
+    "tear",
+    "micro",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "김치볶음밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "kimbap_tri_05",
+   "name": "불고기 삼각김밥",
+   "category": "kimbap_tri",
+   "categoryName": "삼각김밥",
+   "price": 1600,
+   "size": "115g",
+   "kcalApprox": 230,
+   "tags": [
+    "불고기",
+    "달콤",
+    "밥"
+   ],
+   "allowedActions": [
+    "tear",
+    "micro",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "불고기 삼각김밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "kimbap_tri_06",
+   "name": "명란마요 삼각김밥",
+   "category": "kimbap_tri",
+   "categoryName": "삼각김밥",
+   "price": 1800,
+   "size": "110g",
+   "kcalApprox": 220,
+   "tags": [
+    "명란",
+    "마요",
+    "밥"
+   ],
+   "allowedActions": [
+    "tear",
+    "micro",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "명란 삼각김밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "kimbap_tri_07",
+   "name": "치즈닭갈비 삼각김밥",
+   "category": "kimbap_tri",
+   "categoryName": "삼각김밥",
+   "price": 1800,
+   "size": "120g",
+   "kcalApprox": 260,
+   "tags": [
+    "치즈",
+    "매운",
+    "닭"
+   ],
+   "allowedActions": [
+    "tear",
+    "micro",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "닭갈비 삼각김밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "kimbap_roll_01",
+   "name": "참치김밥 한 줄",
+   "category": "kimbap_roll",
+   "categoryName": "김밥·주먹밥",
+   "price": 3500,
+   "size": "230g",
+   "kcalApprox": 450,
+   "tags": [
+    "참치",
+    "마요",
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "cut",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "편의점 김밥 한 줄 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "kimbap_roll_02",
+   "name": "돈까스김밥",
+   "category": "kimbap_roll",
+   "categoryName": "김밥·주먹밥",
+   "price": 3900,
+   "size": "240g",
+   "kcalApprox": 520,
+   "tags": [
+    "돈까스",
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "cut"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 3,
+   "realWorldType": "돈까스 김밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "kimbap_roll_03",
+   "name": "꼬마김밥 세트",
+   "category": "kimbap_roll",
+   "categoryName": "김밥·주먹밥",
+   "price": 3000,
+   "size": "200g",
+   "kcalApprox": 380,
+   "tags": [
+    "순한",
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "spread"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "미니김밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "kimbap_roll_04",
+   "name": "유부초밥 2입",
+   "category": "kimbap_roll",
+   "categoryName": "김밥·주먹밥",
+   "price": 1900,
+   "size": "100g",
+   "kcalApprox": 200,
+   "tags": [
+    "달콤",
+    "밥"
+   ],
+   "allowedActions": [
+    "top",
+    "micro"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "미니 유부초밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "kimbap_roll_05",
+   "name": "주먹밥 소고기",
+   "category": "kimbap_roll",
+   "categoryName": "김밥·주먹밥",
+   "price": 2000,
+   "size": "130g",
+   "kcalApprox": 270,
+   "tags": [
+    "소고기",
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "둥근 주먹밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "lunchbox_01",
+   "name": "제육 도시락",
+   "category": "lunchbox",
+   "categoryName": "도시락",
+   "price": 5900,
+   "size": "420g",
+   "kcalApprox": 850,
+   "tags": [
+    "제육",
+    "매운",
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "top",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 4,
+   "realWorldType": "제육볶음 도시락 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "lunchbox_02",
+   "name": "돈까스 도시락",
+   "category": "lunchbox",
+   "categoryName": "도시락",
+   "price": 6300,
+   "size": "430g",
+   "kcalApprox": 900,
+   "tags": [
+    "돈까스",
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "spread"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 4,
+   "realWorldType": "돈까스 도시락 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "lunchbox_03",
+   "name": "치킨마요 덮밥",
+   "category": "lunchbox",
+   "categoryName": "도시락",
+   "price": 4900,
+   "size": "350g",
+   "kcalApprox": 720,
+   "tags": [
+    "치킨",
+    "마요",
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "mix",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 3,
+   "realWorldType": "치킨마요 덮밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "lunchbox_04",
+   "name": "가성비 반찬 도시락",
+   "category": "lunchbox",
+   "categoryName": "도시락",
+   "price": 5500,
+   "size": "450g",
+   "kcalApprox": 880,
+   "tags": [
+    "반찬많음",
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 4,
+   "realWorldType": "반찬 많은 가성비 도시락 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "lunchbox_05",
+   "name": "함박 스테이크 도시락",
+   "category": "lunchbox",
+   "categoryName": "도시락",
+   "price": 6500,
+   "size": "420g",
+   "kcalApprox": 870,
+   "tags": [
+    "함박",
+    "소스",
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 4,
+   "realWorldType": "함박 도시락 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "lunchbox_06",
+   "name": "김치볶음밥 도시락",
+   "category": "lunchbox",
+   "categoryName": "도시락",
+   "price": 4500,
+   "size": "350g",
+   "kcalApprox": 650,
+   "tags": [
+    "김치",
+    "매운",
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "top",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 3,
+   "realWorldType": "볶음밥 도시락 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "lunchbox_07",
+   "name": "오므라이스",
+   "category": "lunchbox",
+   "categoryName": "도시락",
+   "price": 4900,
+   "size": "350g",
+   "kcalApprox": 620,
+   "tags": [
+    "달걀",
+    "케첩",
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "squeeze"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 3,
+   "realWorldType": "오므라이스 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sandwich_01",
+   "name": "에그 샌드위치",
+   "category": "sandwich",
+   "categoryName": "샌드위치·버거",
+   "price": 3300,
+   "size": "170g",
+   "kcalApprox": 400,
+   "tags": [
+    "달걀",
+    "마요",
+    "빵"
+   ],
+   "allowedActions": [
+    "cut",
+    "micro",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "에그마요 샌드위치 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sandwich_02",
+   "name": "햄치즈 샌드위치",
+   "category": "sandwich",
+   "categoryName": "샌드위치·버거",
+   "price": 3200,
+   "size": "160g",
+   "kcalApprox": 380,
+   "tags": [
+    "햄",
+    "치즈",
+    "빵"
+   ],
+   "allowedActions": [
+    "micro",
+    "top",
+    "cut"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "햄치즈 샌드 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sandwich_03",
+   "name": "딸기 생크림 샌드",
+   "category": "sandwich",
+   "categoryName": "샌드위치·버거",
+   "price": 3800,
+   "size": "140g",
+   "kcalApprox": 420,
+   "tags": [
+    "딸기",
+    "크림",
+    "달콤"
+   ],
+   "allowedActions": [
+    "cut"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 3,
+   "realWorldType": "과일 샌드 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sandwich_04",
+   "name": "불고기 버거",
+   "category": "sandwich",
+   "categoryName": "샌드위치·버거",
+   "price": 3000,
+   "size": "180g",
+   "kcalApprox": 450,
+   "tags": [
+    "불고기",
+    "빵"
+   ],
+   "allowedActions": [
+    "micro"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "편의점 냉장 버거 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sandwich_05",
+   "name": "치킨 버거",
+   "category": "sandwich",
+   "categoryName": "샌드위치·버거",
+   "price": 3200,
+   "size": "190g",
+   "kcalApprox": 480,
+   "tags": [
+    "치킨",
+    "빵"
+   ],
+   "allowedActions": [
+    "micro"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "치킨버거 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sandwich_06",
+   "name": "핫도그 번",
+   "category": "sandwich",
+   "categoryName": "샌드위치·버거",
+   "price": 2500,
+   "size": "130g",
+   "kcalApprox": 350,
+   "tags": [
+    "소시지",
+    "빵"
+   ],
+   "allowedActions": [
+    "micro",
+    "squeeze",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "핫도그 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ready_01",
+   "name": "즉석밥 210g",
+   "category": "ready",
+   "categoryName": "즉석밥·컵밥·간편식",
+   "price": 1700,
+   "size": "210g",
+   "kcalApprox": 310,
+   "tags": [
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "top",
+    "mix"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "즉석밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ready_02",
+   "name": "즉석밥 작은공기 130g",
+   "category": "ready",
+   "categoryName": "즉석밥·컵밥·간편식",
+   "price": 1300,
+   "size": "130g",
+   "kcalApprox": 200,
+   "tags": [
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "top",
+    "mix"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "작은 즉석밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ready_03",
+   "name": "컵밥 김치참치",
+   "category": "ready",
+   "categoryName": "즉석밥·컵밥·간편식",
+   "price": 3500,
+   "size": "250g",
+   "kcalApprox": 500,
+   "tags": [
+    "김치",
+    "참치",
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "mix",
+    "pour"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 2,
+   "realWorldType": "컵밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ready_04",
+   "name": "즉석 카레 파우치",
+   "category": "ready",
+   "categoryName": "즉석밥·컵밥·간편식",
+   "price": 2000,
+   "size": "200g",
+   "kcalApprox": 200,
+   "tags": [
+    "카레",
+    "소스"
+   ],
+   "allowedActions": [
+    "micro",
+    "pour"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "3분 카레 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ready_05",
+   "name": "즉석 짜장 파우치",
+   "category": "ready",
+   "categoryName": "즉석밥·컵밥·간편식",
+   "price": 2000,
+   "size": "200g",
+   "kcalApprox": 210,
+   "tags": [
+    "짜장",
+    "소스"
+   ],
+   "allowedActions": [
+    "micro",
+    "pour"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "3분 짜장 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ready_06",
+   "name": "컵 미역국",
+   "category": "ready",
+   "categoryName": "즉석밥·컵밥·간편식",
+   "price": 1800,
+   "size": "30g",
+   "kcalApprox": 80,
+   "tags": [
+    "국물",
+    "순한"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "컵 미역국 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ready_07",
+   "name": "컵 떡볶이",
+   "category": "ready",
+   "categoryName": "즉석밥·컵밥·간편식",
+   "price": 3000,
+   "size": "230g",
+   "kcalApprox": 450,
+   "tags": [
+    "떡",
+    "매운",
+    "달콤"
+   ],
+   "allowedActions": [
+    "micro",
+    "pour",
+    "mix",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 2,
+   "realWorldType": "컵 떡볶이 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "ready_08",
+   "name": "컵 누룽지",
+   "category": "ready",
+   "categoryName": "즉석밥·컵밥·간편식",
+   "price": 2500,
+   "size": "60g",
+   "kcalApprox": 230,
+   "tags": [
+    "순한",
+    "쌀"
+   ],
+   "allowedActions": [
+    "pour",
+    "wait"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 2,
+   "realWorldType": "누룽지 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "frozen_01",
+   "name": "냉동 만두",
+   "category": "frozen",
+   "categoryName": "냉동식품",
+   "price": 4500,
+   "size": "350g",
+   "kcalApprox": 700,
+   "tags": [
+    "만두",
+    "고기"
+   ],
+   "allowedActions": [
+    "micro",
+    "top"
+   ],
+   "storage": "냉동",
+   "shelfZone": "냉동고",
+   "unlockLevel": 3,
+   "realWorldType": "냉동 군만두 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "frozen_02",
+   "name": "냉동 치킨너겟",
+   "category": "frozen",
+   "categoryName": "냉동식품",
+   "price": 5000,
+   "size": "300g",
+   "kcalApprox": 650,
+   "tags": [
+    "치킨",
+    "튀김"
+   ],
+   "allowedActions": [
+    "micro",
+    "squeeze"
+   ],
+   "storage": "냉동",
+   "shelfZone": "냉동고",
+   "unlockLevel": 3,
+   "realWorldType": "너겟 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "frozen_03",
+   "name": "냉동 피자 1판",
+   "category": "frozen",
+   "categoryName": "냉동식품",
+   "price": 5900,
+   "size": "350g",
+   "kcalApprox": 800,
+   "tags": [
+    "치즈",
+    "빵",
+    "피자"
+   ],
+   "allowedActions": [
+    "micro",
+    "top",
+    "cut"
+   ],
+   "storage": "냉동",
+   "shelfZone": "냉동고",
+   "unlockLevel": 4,
+   "realWorldType": "냉동 피자 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "frozen_04",
+   "name": "냉동 볶음밥",
+   "category": "frozen",
+   "categoryName": "냉동식품",
+   "price": 4000,
+   "size": "300g",
+   "kcalApprox": 550,
+   "tags": [
+    "볶음",
+    "밥"
+   ],
+   "allowedActions": [
+    "micro",
+    "top"
+   ],
+   "storage": "냉동",
+   "shelfZone": "냉동고",
+   "unlockLevel": 3,
+   "realWorldType": "냉동 볶음밥 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "frozen_05",
+   "name": "냉동 떡갈비",
+   "category": "frozen",
+   "categoryName": "냉동식품",
+   "price": 4000,
+   "size": "240g",
+   "kcalApprox": 500,
+   "tags": [
+    "고기",
+    "달콤"
+   ],
+   "allowedActions": [
+    "micro",
+    "top"
+   ],
+   "storage": "냉동",
+   "shelfZone": "냉동고",
+   "unlockLevel": 3,
+   "realWorldType": "떡갈비 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "protein_01",
+   "name": "구운계란 2입",
+   "category": "protein",
+   "categoryName": "계란·햄·소시지",
+   "price": 2000,
+   "size": "2개",
+   "kcalApprox": 150,
+   "tags": [
+    "달걀",
+    "짭짤"
+   ],
+   "allowedActions": [
+    "top",
+    "tear",
+    "cut"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "맥반석 구운계란 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "protein_02",
+   "name": "반숙 훈제란 2입",
+   "category": "protein",
+   "categoryName": "계란·햄·소시지",
+   "price": 2200,
+   "size": "2개",
+   "kcalApprox": 150,
+   "tags": [
+    "달걀",
+    "반숙"
+   ],
+   "allowedActions": [
+    "top",
+    "cut"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "반숙란 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "protein_03",
+   "name": "통조림 햄 작은캔",
+   "category": "protein",
+   "categoryName": "계란·햄·소시지",
+   "price": 3500,
+   "size": "200g",
+   "kcalApprox": 600,
+   "tags": [
+    "햄",
+    "짭짤"
+   ],
+   "allowedActions": [
+    "cut",
+    "micro",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "통조림 햄 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "protein_04",
+   "name": "비엔나 소시지",
+   "category": "protein",
+   "categoryName": "계란·햄·소시지",
+   "price": 2900,
+   "size": "120g",
+   "kcalApprox": 330,
+   "tags": [
+    "소시지"
+   ],
+   "allowedActions": [
+    "micro",
+    "top",
+    "cut"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "비엔나 소시지 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "protein_05",
+   "name": "큰 소시지 1입",
+   "category": "protein",
+   "categoryName": "계란·햄·소시지",
+   "price": 2000,
+   "size": "70g",
+   "kcalApprox": 200,
+   "tags": [
+    "소시지"
+   ],
+   "allowedActions": [
+    "micro",
+    "top",
+    "tear"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "프랑크 소시지 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "protein_06",
+   "name": "닭가슴살 스테이크",
+   "category": "protein",
+   "categoryName": "계란·햄·소시지",
+   "price": 3000,
+   "size": "100g",
+   "kcalApprox": 140,
+   "tags": [
+    "닭",
+    "단백질"
+   ],
+   "allowedActions": [
+    "micro",
+    "top",
+    "cut"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "닭가슴살 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "protein_07",
+   "name": "참치캔",
+   "category": "protein",
+   "categoryName": "계란·햄·소시지",
+   "price": 2500,
+   "size": "100g",
+   "kcalApprox": 250,
+   "tags": [
+    "참치"
+   ],
+   "allowedActions": [
+    "top",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "참치캔 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "protein_08",
+   "name": "맛살",
+   "category": "protein",
+   "categoryName": "계란·햄·소시지",
+   "price": 2000,
+   "size": "140g",
+   "kcalApprox": 150,
+   "tags": [
+    "게맛살",
+    "해물"
+   ],
+   "allowedActions": [
+    "tear",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "맛살 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "protein_09",
+   "name": "어묵바",
+   "category": "protein",
+   "categoryName": "계란·햄·소시지",
+   "price": 2500,
+   "size": "90g",
+   "kcalApprox": 160,
+   "tags": [
+    "어묵"
+   ],
+   "allowedActions": [
+    "micro",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "어묵바 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "cheese_01",
+   "name": "슬라이스 치즈 2장",
+   "category": "cheese",
+   "categoryName": "치즈·유제품",
+   "price": 1500,
+   "size": "36g",
+   "kcalApprox": 120,
+   "tags": [
+    "치즈"
+   ],
+   "allowedActions": [
+    "top",
+    "micro"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "슬라이스 치즈 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "cheese_02",
+   "name": "스트링 치즈",
+   "category": "cheese",
+   "categoryName": "치즈·유제품",
+   "price": 1500,
+   "size": "20g",
+   "kcalApprox": 70,
+   "tags": [
+    "치즈"
+   ],
+   "allowedActions": [
+    "tear",
+    "top",
+    "micro"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "스트링 치즈 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "cheese_03",
+   "name": "모짜렐라 치즈컵",
+   "category": "cheese",
+   "categoryName": "치즈·유제품",
+   "price": 2500,
+   "size": "60g",
+   "kcalApprox": 180,
+   "tags": [
+    "치즈",
+    "늘어남"
+   ],
+   "allowedActions": [
+    "top",
+    "micro"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "피자치즈 소포장 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "cheese_04",
+   "name": "떠먹는 요거트",
+   "category": "cheese",
+   "categoryName": "치즈·유제품",
+   "price": 1500,
+   "size": "85g",
+   "kcalApprox": 90,
+   "tags": [
+    "요거트",
+    "새콤"
+   ],
+   "allowedActions": [
+    "mix",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "떠먹는 요거트 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "cheese_05",
+   "name": "마시는 요거트",
+   "category": "cheese",
+   "categoryName": "치즈·유제품",
+   "price": 1800,
+   "size": "250ml",
+   "kcalApprox": 180,
+   "tags": [
+    "요거트",
+    "음료"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "드링크 요거트 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "milk_01",
+   "name": "바나나맛 우유",
+   "category": "milk",
+   "categoryName": "우유·가공유",
+   "price": 1900,
+   "size": "240ml",
+   "kcalApprox": 210,
+   "tags": [
+    "바나나",
+    "달콤",
+    "우유"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix",
+    "micro"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "단지 모양 바나나 우유 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "milk_02",
+   "name": "딸기맛 우유",
+   "category": "milk",
+   "categoryName": "우유·가공유",
+   "price": 1900,
+   "size": "240ml",
+   "kcalApprox": 200,
+   "tags": [
+    "딸기",
+    "달콤",
+    "우유"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "딸기 우유 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "milk_03",
+   "name": "초코 우유",
+   "category": "milk",
+   "categoryName": "우유·가공유",
+   "price": 1800,
+   "size": "300ml",
+   "kcalApprox": 230,
+   "tags": [
+    "초코",
+    "달콤",
+    "우유"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix",
+    "micro"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "초코 우유 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "milk_04",
+   "name": "흰 우유 200ml",
+   "category": "milk",
+   "categoryName": "우유·가공유",
+   "price": 1300,
+   "size": "200ml",
+   "kcalApprox": 130,
+   "tags": [
+    "우유"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix",
+    "micro"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "흰우유 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "milk_05",
+   "name": "커피 우유",
+   "category": "milk",
+   "categoryName": "우유·가공유",
+   "price": 1800,
+   "size": "300ml",
+   "kcalApprox": 200,
+   "tags": [
+    "커피",
+    "달콤",
+    "우유"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "커피 우유 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "milk_06",
+   "name": "두유 무가당",
+   "category": "milk",
+   "categoryName": "우유·가공유",
+   "price": 1500,
+   "size": "190ml",
+   "kcalApprox": 90,
+   "tags": [
+    "두유",
+    "건강"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "무가당 두유 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "coffee_01",
+   "name": "파우치 아메리카노",
+   "category": "coffee",
+   "categoryName": "커피·차",
+   "price": 1500,
+   "size": "230ml",
+   "kcalApprox": 10,
+   "tags": [
+    "커피",
+    "쓴맛"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "파우치 커피 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "coffee_02",
+   "name": "파우치 헤이즐넛 커피",
+   "category": "coffee",
+   "categoryName": "커피·차",
+   "price": 1500,
+   "size": "230ml",
+   "kcalApprox": 80,
+   "tags": [
+    "커피",
+    "헤이즐넛",
+    "달콤"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "헤이즐넛 파우치 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "coffee_03",
+   "name": "컵 카페라떼",
+   "category": "coffee",
+   "categoryName": "커피·차",
+   "price": 2700,
+   "size": "250ml",
+   "kcalApprox": 180,
+   "tags": [
+    "커피",
+    "우유"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix",
+    "micro"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 2,
+   "realWorldType": "컵 라떼 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "coffee_04",
+   "name": "캔 커피",
+   "category": "coffee",
+   "categoryName": "커피·차",
+   "price": 1400,
+   "size": "175ml",
+   "kcalApprox": 90,
+   "tags": [
+    "커피",
+    "달콤"
+   ],
+   "allowedActions": [
+    "ice",
+    "micro"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "캔 커피 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "coffee_05",
+   "name": "파우치 아이스티",
+   "category": "coffee",
+   "categoryName": "커피·차",
+   "price": 1500,
+   "size": "230ml",
+   "kcalApprox": 90,
+   "tags": [
+    "차",
+    "복숭아",
+    "달콤"
+   ],
+   "allowedActions": [
+    "ice"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "파우치 아이스티 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "coffee_06",
+   "name": "원두커피 즉석(조리대)",
+   "category": "coffee",
+   "categoryName": "커피·차",
+   "price": 1500,
+   "size": "1잔",
+   "kcalApprox": 10,
+   "tags": [
+    "커피",
+    "쓴맛"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "원두 커피 머신 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "drink_01",
+   "name": "콜라 500ml",
+   "category": "drink",
+   "categoryName": "음료·탄산",
+   "price": 2400,
+   "size": "500ml",
+   "kcalApprox": 210,
+   "tags": [
+    "탄산",
+    "달콤"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 2,
+   "realWorldType": "콜라 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "drink_02",
+   "name": "사이다 500ml",
+   "category": "drink",
+   "categoryName": "음료·탄산",
+   "price": 2200,
+   "size": "500ml",
+   "kcalApprox": 200,
+   "tags": [
+    "탄산",
+    "달콤"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 2,
+   "realWorldType": "사이다 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "drink_03",
+   "name": "이온음료 500ml",
+   "category": "drink",
+   "categoryName": "음료·탄산",
+   "price": 2000,
+   "size": "500ml",
+   "kcalApprox": 120,
+   "tags": [
+    "이온",
+    "상큼"
+   ],
+   "allowedActions": [
+    "ice"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "이온음료 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "drink_04",
+   "name": "에너지 드링크",
+   "category": "drink",
+   "categoryName": "음료·탄산",
+   "price": 2200,
+   "size": "355ml",
+   "kcalApprox": 160,
+   "tags": [
+    "에너지",
+    "탄산"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 2,
+   "realWorldType": "에너지 드링크 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "drink_05",
+   "name": "오렌지 주스",
+   "category": "drink",
+   "categoryName": "음료·탄산",
+   "price": 2500,
+   "size": "350ml",
+   "kcalApprox": 160,
+   "tags": [
+    "과일",
+    "오렌지"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 2,
+   "realWorldType": "과즙 주스 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "drink_06",
+   "name": "식혜 캔",
+   "category": "drink",
+   "categoryName": "음료·탄산",
+   "price": 1300,
+   "size": "238ml",
+   "kcalApprox": 120,
+   "tags": [
+    "전통",
+    "달콤"
+   ],
+   "allowedActions": [
+    "ice"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "식혜 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "drink_07",
+   "name": "탄산수 레몬",
+   "category": "drink",
+   "categoryName": "음료·탄산",
+   "price": 1500,
+   "size": "500ml",
+   "kcalApprox": 0,
+   "tags": [
+    "탄산",
+    "레몬"
+   ],
+   "allowedActions": [
+    "ice",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "탄산수 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "water_01",
+   "name": "생수 500ml",
+   "category": "water",
+   "categoryName": "생수·얼음",
+   "price": 1000,
+   "size": "500ml",
+   "kcalApprox": 0,
+   "tags": [
+    "물"
+   ],
+   "allowedActions": [
+    "pour",
+    "ice"
+   ],
+   "storage": "냉동",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "생수 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "water_02",
+   "name": "생수 2L",
+   "category": "water",
+   "categoryName": "생수·얼음",
+   "price": 1900,
+   "size": "2L",
+   "kcalApprox": 0,
+   "tags": [
+    "물"
+   ],
+   "allowedActions": [
+    "pour"
+   ],
+   "storage": "냉동",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "대용량 생수 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "water_03",
+   "name": "얼음컵 소",
+   "category": "water",
+   "categoryName": "생수·얼음",
+   "price": 800,
+   "size": "180ml",
+   "kcalApprox": 0,
+   "tags": [
+    "얼음",
+    "차가운"
+   ],
+   "allowedActions": [
+    "ice"
+   ],
+   "storage": "냉동",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "컵 얼음 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "water_04",
+   "name": "얼음컵 대",
+   "category": "water",
+   "categoryName": "생수·얼음",
+   "price": 1200,
+   "size": "360ml",
+   "kcalApprox": 0,
+   "tags": [
+    "얼음",
+    "차가운"
+   ],
+   "allowedActions": [
+    "ice"
+   ],
+   "storage": "냉동",
+   "shelfZone": "음료 냉장고",
+   "unlockLevel": 1,
+   "realWorldType": "대용량 컵 얼음 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "snack_01",
+   "name": "새우맛 과자",
+   "category": "snack",
+   "categoryName": "과자",
+   "price": 1700,
+   "size": "90g",
+   "kcalApprox": 450,
+   "tags": [
+    "짭짤",
+    "새우",
+    "바삭"
+   ],
+   "allowedActions": [
+    "tear",
+    "top",
+    "spread"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 C",
+   "unlockLevel": 1,
+   "realWorldType": "새우 스낵 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "snack_02",
+   "name": "감자칩 오리지널",
+   "category": "snack",
+   "categoryName": "과자",
+   "price": 1800,
+   "size": "66g",
+   "kcalApprox": 350,
+   "tags": [
+    "감자",
+    "짭짤",
+    "바삭"
+   ],
+   "allowedActions": [
+    "tear",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 C",
+   "unlockLevel": 1,
+   "realWorldType": "감자칩 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "snack_03",
+   "name": "양파링 과자",
+   "category": "snack",
+   "categoryName": "과자",
+   "price": 1800,
+   "size": "84g",
+   "kcalApprox": 420,
+   "tags": [
+    "양파",
+    "바삭"
+   ],
+   "allowedActions": [
+    "tear",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 C",
+   "unlockLevel": 1,
+   "realWorldType": "링 스낵 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "snack_04",
+   "name": "콘칩",
+   "category": "snack",
+   "categoryName": "과자",
+   "price": 1700,
+   "size": "70g",
+   "kcalApprox": 370,
+   "tags": [
+    "옥수수",
+    "바삭"
+   ],
+   "allowedActions": [
+    "tear",
+    "top",
+    "spread"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 C",
+   "unlockLevel": 1,
+   "realWorldType": "콘칩 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "snack_05",
+   "name": "매운 꼬깔 과자",
+   "category": "snack",
+   "categoryName": "과자",
+   "price": 1800,
+   "size": "72g",
+   "kcalApprox": 380,
+   "tags": [
+    "매운",
+    "옥수수",
+    "바삭"
+   ],
+   "allowedActions": [
+    "tear",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 C",
+   "unlockLevel": 1,
+   "realWorldType": "꼬깔 스낵 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "snack_06",
+   "name": "초코 파이 2입",
+   "category": "snack",
+   "categoryName": "과자",
+   "price": 1200,
+   "size": "70g",
+   "kcalApprox": 280,
+   "tags": [
+    "초코",
+    "달콤"
+   ],
+   "allowedActions": [
+    "micro",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 C",
+   "unlockLevel": 1,
+   "realWorldType": "초코파이 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "snack_07",
+   "name": "버터 쿠키",
+   "category": "snack",
+   "categoryName": "과자",
+   "price": 2000,
+   "size": "80g",
+   "kcalApprox": 420,
+   "tags": [
+    "버터",
+    "달콤"
+   ],
+   "allowedActions": [
+    "tear",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 C",
+   "unlockLevel": 1,
+   "realWorldType": "버터쿠키 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "snack_08",
+   "name": "팝콘 카라멜",
+   "category": "snack",
+   "categoryName": "과자",
+   "price": 2000,
+   "size": "70g",
+   "kcalApprox": 350,
+   "tags": [
+    "카라멜",
+    "달콤"
+   ],
+   "allowedActions": [
+    "top",
+    "mix"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 C",
+   "unlockLevel": 1,
+   "realWorldType": "팝콘 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "snack_09",
+   "name": "김부각",
+   "category": "snack",
+   "categoryName": "과자",
+   "price": 3000,
+   "size": "50g",
+   "kcalApprox": 270,
+   "tags": [
+    "김",
+    "짭짤",
+    "바삭"
+   ],
+   "allowedActions": [
+    "tear",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 C",
+   "unlockLevel": 2,
+   "realWorldType": "김스낵 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "snack_10",
+   "name": "육포 소",
+   "category": "snack",
+   "categoryName": "과자",
+   "price": 5000,
+   "size": "30g",
+   "kcalApprox": 100,
+   "tags": [
+    "고기",
+    "짭짤"
+   ],
+   "allowedActions": [
+    "tear",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 C",
+   "unlockLevel": 3,
+   "realWorldType": "육포 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sweet_01",
+   "name": "밀크 초콜릿 바",
+   "category": "sweet",
+   "categoryName": "초콜릿·젤리·사탕",
+   "price": 1500,
+   "size": "35g",
+   "kcalApprox": 190,
+   "tags": [
+    "초코",
+    "달콤"
+   ],
+   "allowedActions": [
+    "tear",
+    "micro",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "계산대 앞",
+   "unlockLevel": 1,
+   "realWorldType": "초콜릿 바 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sweet_02",
+   "name": "젤리 곰",
+   "category": "sweet",
+   "categoryName": "초콜릿·젤리·사탕",
+   "price": 1500,
+   "size": "50g",
+   "kcalApprox": 170,
+   "tags": [
+    "젤리",
+    "과일",
+    "달콤"
+   ],
+   "allowedActions": [
+    "top",
+    "mix"
+   ],
+   "storage": "상온",
+   "shelfZone": "계산대 앞",
+   "unlockLevel": 1,
+   "realWorldType": "곰젤리 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sweet_03",
+   "name": "마시멜로",
+   "category": "sweet",
+   "categoryName": "초콜릿·젤리·사탕",
+   "price": 1800,
+   "size": "70g",
+   "kcalApprox": 230,
+   "tags": [
+    "마시멜로",
+    "달콤"
+   ],
+   "allowedActions": [
+    "micro",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "계산대 앞",
+   "unlockLevel": 1,
+   "realWorldType": "마시멜로 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sweet_04",
+   "name": "민트 캔디",
+   "category": "sweet",
+   "categoryName": "초콜릿·젤리·사탕",
+   "price": 1200,
+   "size": "30g",
+   "kcalApprox": 100,
+   "tags": [
+    "민트"
+   ],
+   "allowedActions": [
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "계산대 앞",
+   "unlockLevel": 1,
+   "realWorldType": "캔디 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sweet_05",
+   "name": "초코잼 스틱",
+   "category": "sweet",
+   "categoryName": "초콜릿·젤리·사탕",
+   "price": 1800,
+   "size": "52g",
+   "kcalApprox": 270,
+   "tags": [
+    "초코",
+    "잼"
+   ],
+   "allowedActions": [
+    "spread",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "계산대 앞",
+   "unlockLevel": 1,
+   "realWorldType": "초코잼 스틱 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "icecream_01",
+   "name": "바닐라 콘",
+   "category": "icecream",
+   "categoryName": "아이스크림",
+   "price": 2200,
+   "size": "160ml",
+   "kcalApprox": 250,
+   "tags": [
+    "바닐라",
+    "차가운"
+   ],
+   "allowedActions": [
+    "top",
+    "tear"
+   ],
+   "storage": "냉동",
+   "shelfZone": "냉동고",
+   "unlockLevel": 2,
+   "realWorldType": "콘 아이스크림 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "icecream_02",
+   "name": "팥 아이스바",
+   "category": "icecream",
+   "categoryName": "아이스크림",
+   "price": 1500,
+   "size": "70ml",
+   "kcalApprox": 120,
+   "tags": [
+    "팥",
+    "차가운"
+   ],
+   "allowedActions": [
+    "top"
+   ],
+   "storage": "냉동",
+   "shelfZone": "냉동고",
+   "unlockLevel": 1,
+   "realWorldType": "팥바 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "icecream_03",
+   "name": "떠먹는 아이스크림 컵",
+   "category": "icecream",
+   "categoryName": "아이스크림",
+   "price": 3500,
+   "size": "474ml",
+   "kcalApprox": 600,
+   "tags": [
+    "바닐라",
+    "차가운"
+   ],
+   "allowedActions": [
+    "top",
+    "mix"
+   ],
+   "storage": "냉동",
+   "shelfZone": "냉동고",
+   "unlockLevel": 2,
+   "realWorldType": "파인트 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "icecream_04",
+   "name": "붕어 모양 아이스",
+   "category": "icecream",
+   "categoryName": "아이스크림",
+   "price": 2000,
+   "size": "150ml",
+   "kcalApprox": 230,
+   "tags": [
+    "팥",
+    "차가운",
+    "과자"
+   ],
+   "allowedActions": [
+    "top"
+   ],
+   "storage": "냉동",
+   "shelfZone": "냉동고",
+   "unlockLevel": 1,
+   "realWorldType": "붕어 아이스 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "icecream_05",
+   "name": "샤베트 튜브",
+   "category": "icecream",
+   "categoryName": "아이스크림",
+   "price": 1200,
+   "size": "130ml",
+   "kcalApprox": 100,
+   "tags": [
+    "과일",
+    "차가운"
+   ],
+   "allowedActions": [
+    "squeeze",
+    "mix"
+   ],
+   "storage": "냉동",
+   "shelfZone": "냉동고",
+   "unlockLevel": 1,
+   "realWorldType": "튜브 아이스 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "bread_01",
+   "name": "소보로빵",
+   "category": "bread",
+   "categoryName": "빵·디저트",
+   "price": 1800,
+   "size": "80g",
+   "kcalApprox": 320,
+   "tags": [
+    "빵",
+    "달콤"
+   ],
+   "allowedActions": [
+    "micro",
+    "cut",
+    "spread"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "봉지빵 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "bread_02",
+   "name": "크림빵",
+   "category": "bread",
+   "categoryName": "빵·디저트",
+   "price": 1800,
+   "size": "85g",
+   "kcalApprox": 300,
+   "tags": [
+    "빵",
+    "크림",
+    "달콤"
+   ],
+   "allowedActions": [
+    "micro"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "크림빵 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "bread_03",
+   "name": "캐릭터 띠부띠부 빵",
+   "category": "bread",
+   "categoryName": "빵·디저트",
+   "price": 2000,
+   "size": "85g",
+   "kcalApprox": 330,
+   "tags": [
+    "빵",
+    "달콤",
+    "수집"
+   ],
+   "allowedActions": [
+    "micro"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "스티커 동봉 빵 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "bread_04",
+   "name": "식빵 4쪽",
+   "category": "bread",
+   "categoryName": "빵·디저트",
+   "price": 2500,
+   "size": "150g",
+   "kcalApprox": 380,
+   "tags": [
+    "빵"
+   ],
+   "allowedActions": [
+    "micro",
+    "spread",
+    "top",
+    "cut"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 2,
+   "realWorldType": "소포장 식빵 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "bread_05",
+   "name": "롤케이크 조각",
+   "category": "bread",
+   "categoryName": "빵·디저트",
+   "price": 2800,
+   "size": "110g",
+   "kcalApprox": 380,
+   "tags": [
+    "케이크",
+    "크림"
+   ],
+   "allowedActions": [
+    "cut",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 2,
+   "realWorldType": "롤케이크 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "bread_06",
+   "name": "마카롱 2입",
+   "category": "bread",
+   "categoryName": "빵·디저트",
+   "price": 3500,
+   "size": "50g",
+   "kcalApprox": 200,
+   "tags": [
+    "디저트",
+    "달콤"
+   ],
+   "allowedActions": [
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 2,
+   "realWorldType": "디저트 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sauce_01",
+   "name": "마요네즈 스틱",
+   "category": "sauce",
+   "categoryName": "소스·토핑",
+   "price": 500,
+   "size": "30g",
+   "kcalApprox": 200,
+   "tags": [
+    "마요"
+   ],
+   "allowedActions": [
+    "squeeze",
+    "spread"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "소포장 마요 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sauce_02",
+   "name": "케첩 스틱",
+   "category": "sauce",
+   "categoryName": "소스·토핑",
+   "price": 500,
+   "size": "30g",
+   "kcalApprox": 30,
+   "tags": [
+    "케첩"
+   ],
+   "allowedActions": [
+    "squeeze",
+    "spread"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "소포장 케첩 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sauce_03",
+   "name": "스리라차 소스",
+   "category": "sauce",
+   "categoryName": "소스·토핑",
+   "price": 2500,
+   "size": "100g",
+   "kcalApprox": 100,
+   "tags": [
+    "매운"
+   ],
+   "allowedActions": [
+    "squeeze",
+    "spread"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 2,
+   "realWorldType": "핫소스 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sauce_04",
+   "name": "김가루 소포장",
+   "category": "sauce",
+   "categoryName": "소스·토핑",
+   "price": 1000,
+   "size": "20g",
+   "kcalApprox": 90,
+   "tags": [
+    "김",
+    "짭짤"
+   ],
+   "allowedActions": [
+    "spread",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "김가루 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sauce_05",
+   "name": "깨소금 후리카케",
+   "category": "sauce",
+   "categoryName": "소스·토핑",
+   "price": 1500,
+   "size": "25g",
+   "kcalApprox": 100,
+   "tags": [
+    "짭짤"
+   ],
+   "allowedActions": [
+    "spread",
+    "top"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "밥 뿌리개 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sauce_06",
+   "name": "꿀 스틱",
+   "category": "sauce",
+   "categoryName": "소스·토핑",
+   "price": 500,
+   "size": "12g",
+   "kcalApprox": 40,
+   "tags": [
+    "꿀",
+    "달콤"
+   ],
+   "allowedActions": [
+    "squeeze",
+    "spread"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "꿀 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "sauce_07",
+   "name": "파마산 치즈가루",
+   "category": "sauce",
+   "categoryName": "소스·토핑",
+   "price": 500,
+   "size": "5g",
+   "kcalApprox": 20,
+   "tags": [
+    "치즈"
+   ],
+   "allowedActions": [
+    "spread"
+   ],
+   "storage": "상온",
+   "shelfZone": "진열대 B",
+   "unlockLevel": 1,
+   "realWorldType": "치즈가루 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "hot_01",
+   "name": "호빵 단팥",
+   "category": "hot",
+   "categoryName": "조리대 즉석식",
+   "price": 1800,
+   "size": "1개",
+   "kcalApprox": 230,
+   "tags": [
+    "팥",
+    "달콤",
+    "따뜻"
+   ],
+   "allowedActions": [
+    "fry",
+    "cut"
+   ],
+   "storage": "온장",
+   "shelfZone": "조리대",
+   "unlockLevel": 1,
+   "realWorldType": "찜기 호빵 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "hot_02",
+   "name": "호빵 야채",
+   "category": "hot",
+   "categoryName": "조리대 즉석식",
+   "price": 1800,
+   "size": "1개",
+   "kcalApprox": 220,
+   "tags": [
+    "야채",
+    "따뜻"
+   ],
+   "allowedActions": [
+    "fry",
+    "cut"
+   ],
+   "storage": "온장",
+   "shelfZone": "조리대",
+   "unlockLevel": 1,
+   "realWorldType": "야채 호빵 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "hot_03",
+   "name": "어묵꼬치 2개",
+   "category": "hot",
+   "categoryName": "조리대 즉석식",
+   "price": 2000,
+   "size": "2개",
+   "kcalApprox": 150,
+   "tags": [
+    "어묵",
+    "국물",
+    "따뜻"
+   ],
+   "allowedActions": [
+    "fry",
+    "top"
+   ],
+   "storage": "온장",
+   "shelfZone": "조리대",
+   "unlockLevel": 1,
+   "realWorldType": "겨울 어묵 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "hot_04",
+   "name": "치킨 순살 컵",
+   "category": "hot",
+   "categoryName": "조리대 즉석식",
+   "price": 3500,
+   "size": "1컵",
+   "kcalApprox": 400,
+   "tags": [
+    "치킨",
+    "튀김",
+    "따뜻"
+   ],
+   "allowedActions": [
+    "fry",
+    "squeeze",
+    "top"
+   ],
+   "storage": "온장",
+   "shelfZone": "조리대",
+   "unlockLevel": 2,
+   "realWorldType": "편의점 즉석 치킨 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "hot_05",
+   "name": "통다리 치킨",
+   "category": "hot",
+   "categoryName": "조리대 즉석식",
+   "price": 3000,
+   "size": "1개",
+   "kcalApprox": 350,
+   "tags": [
+    "치킨",
+    "튀김",
+    "따뜻"
+   ],
+   "allowedActions": [
+    "fry",
+    "squeeze"
+   ],
+   "storage": "온장",
+   "shelfZone": "조리대",
+   "unlockLevel": 2,
+   "realWorldType": "통다리 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "hot_06",
+   "name": "군고구마",
+   "category": "hot",
+   "categoryName": "조리대 즉석식",
+   "price": 2500,
+   "size": "1개",
+   "kcalApprox": 200,
+   "tags": [
+    "고구마",
+    "달콤",
+    "따뜻"
+   ],
+   "allowedActions": [
+    "fry",
+    "top"
+   ],
+   "storage": "온장",
+   "shelfZone": "조리대",
+   "unlockLevel": 2,
+   "realWorldType": "겨울 군고구마 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "hot_07",
+   "name": "핫바",
+   "category": "hot",
+   "categoryName": "조리대 즉석식",
+   "price": 2500,
+   "size": "1개",
+   "kcalApprox": 200,
+   "tags": [
+    "어묵",
+    "따뜻"
+   ],
+   "allowedActions": [
+    "fry",
+    "squeeze"
+   ],
+   "storage": "온장",
+   "shelfZone": "조리대",
+   "unlockLevel": 2,
+   "realWorldType": "핫바 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "hot_08",
+   "name": "즉석 떡꼬치",
+   "category": "hot",
+   "categoryName": "조리대 즉석식",
+   "price": 2000,
+   "size": "1개",
+   "kcalApprox": 250,
+   "tags": [
+    "떡",
+    "달콤",
+    "매운"
+   ],
+   "allowedActions": [
+    "fry",
+    "squeeze"
+   ],
+   "storage": "온장",
+   "shelfZone": "조리대",
+   "unlockLevel": 1,
+   "realWorldType": "떡꼬치 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "fruit_01",
+   "name": "바나나 1개",
+   "category": "fruit",
+   "categoryName": "과일·샐러드",
+   "price": 1300,
+   "size": "1개",
+   "kcalApprox": 100,
+   "tags": [
+    "바나나",
+    "과일"
+   ],
+   "allowedActions": [
+    "cut",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 1,
+   "realWorldType": "낱개 바나나 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "fruit_02",
+   "name": "컵 샐러드",
+   "category": "fruit",
+   "categoryName": "과일·샐러드",
+   "price": 3500,
+   "size": "130g",
+   "kcalApprox": 80,
+   "tags": [
+    "야채",
+    "건강"
+   ],
+   "allowedActions": [
+    "mix",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "컵 샐러드 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "fruit_03",
+   "name": "방울토마토 컵",
+   "category": "fruit",
+   "categoryName": "과일·샐러드",
+   "price": 3000,
+   "size": "200g",
+   "kcalApprox": 40,
+   "tags": [
+    "토마토",
+    "과일",
+    "건강"
+   ],
+   "allowedActions": [
+    "top",
+    "cut"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "컵 과일 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "fruit_04",
+   "name": "컵 과일 믹스",
+   "category": "fruit",
+   "categoryName": "과일·샐러드",
+   "price": 3500,
+   "size": "200g",
+   "kcalApprox": 120,
+   "tags": [
+    "과일",
+    "달콤"
+   ],
+   "allowedActions": [
+    "top",
+    "mix"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "컵과일 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  },
+  {
+   "id": "fruit_05",
+   "name": "단호박 찐고구마",
+   "category": "fruit",
+   "categoryName": "과일·샐러드",
+   "price": 2500,
+   "size": "150g",
+   "kcalApprox": 190,
+   "tags": [
+    "고구마",
+    "건강",
+    "달콤"
+   ],
+   "allowedActions": [
+    "micro",
+    "top"
+   ],
+   "storage": "냉장",
+   "shelfZone": "냉장 쇼케이스",
+   "unlockLevel": 2,
+   "realWorldType": "찐고구마 유형",
+   "barcode": null,
+   "sourceName": null,
+   "shopLinks": [],
+   "source": {
+    "type": "manual",
+    "updated": "2026-12-08"
+   }
+  }
+ ],
+ "recipes": [
+  {
+   "id": "rcp_01",
+   "name": "편의점 정식",
+   "desc": "매운 볶음면 + 떡볶이 + 소시지 + 치즈를 한 컵에",
+   "ingredients": [
+    "ramen_cup_06",
+    "ready_07",
+    "protein_05",
+    "cheese_01"
+   ],
+   "actions": [
+    "pour",
+    "wait",
+    "micro",
+    "top",
+    "mix"
+   ],
+   "note": "일명 마크정식으로 불리는 편의점 대표 꿀조합",
+   "totalPrice": 8500,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_02",
+   "name": "바나나 헤이즐넛 라떼",
+   "desc": "얼음컵에 바나나우유 2/3, 헤이즐넛 커피 1/3",
+   "ingredients": [
+    "water_04",
+    "milk_01",
+    "coffee_02"
+   ],
+   "actions": [
+    "ice",
+    "mix"
+   ],
+   "note": "해외 스타도 즐겨 알려진 1분 조합",
+   "totalPrice": 4600,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_03",
+   "name": "참치마요 라면죽",
+   "desc": "컵라면 국물에 삼각김밥을 말아먹기",
+   "ingredients": [
+    "ramen_cup_01",
+    "kimbap_tri_01"
+   ],
+   "actions": [
+    "pour",
+    "wait",
+    "tear",
+    "mix"
+   ],
+   "note": "라면 + 삼각김밥 기본 조합",
+   "totalPrice": 3300,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_04",
+   "name": "치즈 매운볶음 삼각김밥",
+   "desc": "볶음면에 삼각김밥과 치즈를 비벼 데우기",
+   "ingredients": [
+    "ramen_cup_06",
+    "kimbap_tri_01",
+    "cheese_01"
+   ],
+   "actions": [
+    "pour",
+    "wait",
+    "tear",
+    "mix",
+    "micro"
+   ],
+   "note": "매운맛 비빔 조합",
+   "totalPrice": 5000,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_05",
+   "name": "짜장 떡볶이",
+   "desc": "컵 떡볶이에 짜장 파우치를 섞어 데우기",
+   "ingredients": [
+    "ready_07",
+    "ready_05"
+   ],
+   "actions": [
+    "micro",
+    "pour",
+    "mix"
+   ],
+   "note": "달콤짭짤 분식 조합",
+   "totalPrice": 5000,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_06",
+   "name": "콘치즈 과자 그라탕",
+   "desc": "콘칩 위에 모짜렐라를 얹어 전자레인지",
+   "ingredients": [
+    "snack_04",
+    "cheese_03"
+   ],
+   "actions": [
+    "tear",
+    "top",
+    "micro"
+   ],
+   "note": "술안주로 유명한 간단 조합",
+   "totalPrice": 4200,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_07",
+   "name": "햄마요 덮밥",
+   "desc": "즉석밥에 통조림 햄, 마요, 김가루",
+   "ingredients": [
+    "ready_01",
+    "protein_03",
+    "sauce_01",
+    "sauce_04"
+   ],
+   "actions": [
+    "micro",
+    "cut",
+    "top",
+    "squeeze",
+    "mix"
+   ],
+   "note": "자취생 덮밥 조합",
+   "totalPrice": 6700,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_08",
+   "name": "참치 비빔밥",
+   "desc": "즉석밥 + 참치캔 + 고추장 삼각김밥 + 김가루",
+   "ingredients": [
+    "ready_01",
+    "protein_07",
+    "kimbap_tri_02",
+    "sauce_04"
+   ],
+   "actions": [
+    "micro",
+    "tear",
+    "mix",
+    "top"
+   ],
+   "note": "가성비 비빔밥 조합",
+   "totalPrice": 6700,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_09",
+   "name": "짜장·매운 섞어라면",
+   "desc": "짜장 큰컵 + 매운 국물 작은컵을 섞어 비비기",
+   "ingredients": [
+    "ramen_cup_05",
+    "ramen_cup_02"
+   ],
+   "actions": [
+    "pour",
+    "wait",
+    "mix"
+   ],
+   "note": "영화로 유명해진 짜장·매운라면 조합",
+   "totalPrice": 3100,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_10",
+   "name": "초코파이 스모어",
+   "desc": "초코파이에 마시멜로를 얹어 10초 데우기",
+   "ingredients": [
+    "snack_06",
+    "sweet_03"
+   ],
+   "actions": [
+    "top",
+    "micro"
+   ],
+   "note": "달콤 디저트 조합",
+   "totalPrice": 3000,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_11",
+   "name": "콜라 아이스 플로트",
+   "desc": "얼음컵에 콜라 붓고 바닐라 아이스크림 얹기",
+   "ingredients": [
+    "water_03",
+    "drink_01",
+    "icecream_03"
+   ],
+   "actions": [
+    "ice",
+    "top"
+   ],
+   "note": "카페 메뉴 흉내 조합",
+   "totalPrice": 6700,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_12",
+   "name": "어묵 우동",
+   "desc": "튀김우동에 조리대 어묵꼬치 얹기",
+   "ingredients": [
+    "ramen_cup_09",
+    "hot_03"
+   ],
+   "actions": [
+    "pour",
+    "wait",
+    "top"
+   ],
+   "note": "겨울 국물 조합",
+   "totalPrice": 3800,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_13",
+   "name": "에그마요 토스트",
+   "desc": "식빵에 구운계란 으깨고 마요, 치즈",
+   "ingredients": [
+    "bread_04",
+    "protein_01",
+    "sauce_01",
+    "cheese_01"
+   ],
+   "actions": [
+    "cut",
+    "mix",
+    "spread",
+    "top",
+    "micro"
+   ],
+   "note": "아침 토스트 조합",
+   "totalPrice": 6500,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_14",
+   "name": "요거트 과일컵",
+   "desc": "떠먹는 요거트 + 컵 과일 + 꿀",
+   "ingredients": [
+    "cheese_04",
+    "fruit_04",
+    "sauce_06"
+   ],
+   "actions": [
+    "mix",
+    "top",
+    "squeeze"
+   ],
+   "note": "건강 디저트 조합",
+   "totalPrice": 5500,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_15",
+   "name": "고구마 치즈 구이",
+   "desc": "찐고구마에 모짜렐라 얹어 데우기",
+   "ingredients": [
+    "fruit_05",
+    "cheese_03"
+   ],
+   "actions": [
+    "top",
+    "micro"
+   ],
+   "note": "달콤짭짤 간식",
+   "totalPrice": 5000,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_16",
+   "name": "치킨마요 컵밥",
+   "desc": "즉석밥 + 순살 치킨 + 마요 + 김가루",
+   "ingredients": [
+    "ready_01",
+    "hot_04",
+    "sauce_01",
+    "sauce_04"
+   ],
+   "actions": [
+    "micro",
+    "top",
+    "squeeze",
+    "mix"
+   ],
+   "note": "치킨마요 덮밥 재현",
+   "totalPrice": 6700,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_17",
+   "name": "부대찌개 라면",
+   "desc": "얼큰 큰컵 + 소시지 + 햄 + 치즈",
+   "ingredients": [
+    "ramen_cup_01",
+    "protein_04",
+    "protein_03",
+    "cheese_01"
+   ],
+   "actions": [
+    "pour",
+    "cut",
+    "top",
+    "wait"
+   ],
+   "note": "부대찌개 느낌 조합",
+   "totalPrice": 9700,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_18",
+   "name": "까르보 떡볶이",
+   "desc": "까르보 볶음면 + 컵 떡볶이 + 모짜렐라",
+   "ingredients": [
+    "ramen_cup_07",
+    "ready_07",
+    "cheese_03"
+   ],
+   "actions": [
+    "pour",
+    "wait",
+    "micro",
+    "mix",
+    "top"
+   ],
+   "note": "크림 매운 조합",
+   "totalPrice": 7500,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_19",
+   "name": "감자칩 샌드",
+   "desc": "에그 샌드위치에 감자칩을 끼워 바삭하게",
+   "ingredients": [
+    "sandwich_01",
+    "snack_02"
+   ],
+   "actions": [
+    "tear",
+    "top"
+   ],
+   "note": "식감 조합",
+   "totalPrice": 5100,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_20",
+   "name": "식혜 얼음 슬러시",
+   "desc": "식혜를 얼음컵에 부어 섞기",
+   "ingredients": [
+    "drink_06",
+    "water_03"
+   ],
+   "actions": [
+    "ice",
+    "mix"
+   ],
+   "note": "여름 전통 음료 조합",
+   "totalPrice": 2100,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_21",
+   "name": "마라 치즈 라면",
+   "desc": "마라탕면 + 치즈 + 비엔나 소시지",
+   "ingredients": [
+    "ramen_cup_11",
+    "cheese_01",
+    "protein_04"
+   ],
+   "actions": [
+    "pour",
+    "wait",
+    "top"
+   ],
+   "note": "요즘 유행 마라 조합",
+   "totalPrice": 6700,
+   "shopLinks": []
+  },
+  {
+   "id": "rcp_22",
+   "name": "단짠 팝콘 아이스",
+   "desc": "아이스크림 컵에 카라멜 팝콘 토핑",
+   "ingredients": [
+    "icecream_03",
+    "snack_08"
+   ],
+   "actions": [
+    "top",
+    "mix"
+   ],
+   "note": "단짠 디저트",
+   "totalPrice": 5500,
+   "shopLinks": []
+  }
+ ],
+ "customers": [
+  {
+   "id": "cus_01",
+   "name": "학생",
+   "timeSlot": "하교길(15~18시)",
+   "budget": 4000,
+   "likes": [
+    "매운",
+    "달콤",
+    "치즈"
+   ],
+   "patienceSec": 60,
+   "line": "싸고 맛있는 매운 조합을 좋아해요"
+  },
+  {
+   "id": "cus_02",
+   "name": "직장인 점심",
+   "timeSlot": "점심(11:30~13:30)",
+   "budget": 8000,
+   "likes": [
+    "밥",
+    "국물",
+    "든든"
+   ],
+   "patienceSec": 45,
+   "line": "빨리 먹을 든든한 한 끼"
+  },
+  {
+   "id": "cus_03",
+   "name": "야근 직장인",
+   "timeSlot": "심야(22~02시)",
+   "budget": 7000,
+   "likes": [
+    "국물",
+    "매운",
+    "커피"
+   ],
+   "patienceSec": 50,
+   "line": "피곤해서 자극적인 맛"
+  },
+  {
+   "id": "cus_04",
+   "name": "헬스인",
+   "timeSlot": "아침·저녁",
+   "budget": 9000,
+   "likes": [
+    "단백질",
+    "닭",
+    "건강",
+    "달걀"
+   ],
+   "patienceSec": 55,
+   "line": "단백질 많은 조합"
+  },
+  {
+   "id": "cus_05",
+   "name": "다이어터",
+   "timeSlot": "언제나",
+   "budget": 6000,
+   "likes": [
+    "건강",
+    "야채",
+    "두유"
+   ],
+   "patienceSec": 60,
+   "line": "칼로리 낮은 조합"
+  },
+  {
+   "id": "cus_06",
+   "name": "관광객",
+   "timeSlot": "오후",
+   "budget": 10000,
+   "likes": [
+    "전통",
+    "바나나",
+    "김"
+   ],
+   "patienceSec": 80,
+   "line": "한국 편의점다운 조합"
+  },
+  {
+   "id": "cus_07",
+   "name": "아이와 부모",
+   "timeSlot": "주말 오후",
+   "budget": 6000,
+   "likes": [
+    "달콤",
+    "초코",
+    "아이스"
+   ],
+   "patienceSec": 70,
+   "line": "아이가 좋아하는 간식"
+  },
+  {
+   "id": "cus_08",
+   "name": "야식러",
+   "timeSlot": "심야",
+   "budget": 9000,
+   "likes": [
+    "치킨",
+    "튀김",
+    "짭짤",
+    "탄산"
+   ],
+   "patienceSec": 60,
+   "line": "야식으로 기름진 맛"
+  },
+  {
+   "id": "cus_09",
+   "name": "등산객",
+   "timeSlot": "새벽·아침",
+   "budget": 7000,
+   "likes": [
+    "밥",
+    "달걀",
+    "물"
+   ],
+   "patienceSec": 50,
+   "line": "가볍고 든든하게"
+  },
+  {
+   "id": "cus_10",
+   "name": "커플",
+   "timeSlot": "저녁",
+   "budget": 12000,
+   "likes": [
+    "디저트",
+    "달콤",
+    "크림"
+   ],
+   "patienceSec": 70,
+   "line": "둘이 나눠 먹을 달달한 것"
+  },
+  {
+   "id": "cus_11",
+   "name": "추위 탄 손님",
+   "timeSlot": "겨울 저녁",
+   "budget": 5000,
+   "likes": [
+    "따뜻",
+    "국물",
+    "어묵",
+    "팥"
+   ],
+   "patienceSec": 40,
+   "line": "몸이 따뜻해지는 것"
+  },
+  {
+   "id": "cus_12",
+   "name": "미식가",
+   "timeSlot": "랜덤",
+   "budget": 15000,
+   "likes": [
+    "치즈",
+    "크림",
+    "늘어남"
+   ],
+   "patienceSec": 90,
+   "line": "색다른 고급 조합"
+  }
+ ],
+ "levels": [
+  {
+   "level": 1,
+   "budget": 4000,
+   "maxItems": 3,
+   "unlockCats": [
+    "ramen_cup",
+    "kimbap_tri",
+    "water",
+    "sauce"
+   ]
+  },
+  {
+   "level": 2,
+   "budget": 6000,
+   "maxItems": 3,
+   "unlockCats": [
+    "+milk",
+    "coffee",
+    "snack"
+   ]
+  },
+  {
+   "level": 3,
+   "budget": 8000,
+   "maxItems": 4,
+   "unlockCats": [
+    "+protein",
+    "cheese"
+   ]
+  },
+  {
+   "level": 4,
+   "budget": 10000,
+   "maxItems": 4,
+   "unlockCats": [
+    "+ready",
+    "hot"
+   ]
+  },
+  {
+   "level": 5,
+   "budget": 12000,
+   "maxItems": 5,
+   "unlockCats": [
+    "+lunchbox",
+    "sandwich",
+    "bread"
+   ]
+  },
+  {
+   "level": 6,
+   "budget": 15000,
+   "maxItems": 5,
+   "unlockCats": [
+    "+drink",
+    "sweet",
+    "fruit"
+   ]
+  },
+  {
+   "level": 7,
+   "budget": 18000,
+   "maxItems": 6,
+   "unlockCats": [
+    "+ramen_bag",
+    "frozen"
+   ]
+  },
+  {
+   "level": 8,
+   "budget": 22000,
+   "maxItems": 6,
+   "unlockCats": [
+    "+icecream",
+    "kimbap_roll"
+   ]
+  },
+  {
+   "level": 9,
+   "budget": 26000,
+   "maxItems": 7,
+   "unlockCats": [
+    "전체"
+   ]
+  },
+  {
+   "level": 10,
+   "budget": 30000,
+   "maxItems": 8,
+   "unlockCats": [
+    "전체 + 이벤트 한정"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "ev_1plus1",
+   "name": "1+1 행사",
+   "effect": "지정 상품 하나 값에 두 개"
+  },
+  {
+   "id": "ev_2plus1",
+   "name": "2+1 행사",
+   "effect": "음료·과자 3개째 무료"
+  },
+  {
+   "id": "ev_winter",
+   "name": "겨울 조리대",
+   "effect": "호빵·어묵·군고구마 등장, 따뜻 태그 가산"
+  },
+  {
+   "id": "ev_summer",
+   "name": "여름 얼음컵",
+   "effect": "얼음컵 조합 점수 가산"
+  },
+  {
+   "id": "ev_newitem",
+   "name": "이달의 신상",
+   "effect": "랜덤 신상 1종 해금"
+  },
+  {
+   "id": "ev_rush",
+   "name": "점심 러시",
+   "effect": "손님 인내심 감소, 팁 증가"
+  }
+ ],
+ "schemaNotes": {
+  "shopLinks": "향후 실제 편의점 쇼핑몰 상품 페이지 연결용(비어 있음). [{store, url, productCode}]",
+  "barcode": "공공데이터(바코드 연계 제품정보)로 채울 GTIN-13",
+  "source": "데이터 출처와 갱신일",
+  "sourceName": "공공데이터 상의 실제 제품명(화면에는 name 일반명 표시)"
+ }
+}
