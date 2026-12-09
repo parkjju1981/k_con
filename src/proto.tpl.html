@@ -269,7 +269,7 @@ button.lg:disabled{opacity:.45;cursor:not-allowed}#nickSet{font:22px Jua,sans-se
 @media all{#meBack{width:84px;height:148px}.shelfview .cases{padding-left:92px}#meWait{width:84px;height:148px}.cele .rm{width:24%}}
 
 /* v0.7 조리 연출 */
-#bb,#spinIn{transform-box:view-box;transform-origin:200px 205px}
+#bb,#spinIn{transform-box:fill-box;transform-origin:50% 50%}
 .wob{transform-box:fill-box;transform-origin:center;animation:wob .5s ease-in-out 3}
 @keyframes wob{30%{transform:scale(1.18,.84)}60%{transform:scale(.9,1.12)}}
 .strs path{stroke-dasharray:120;stroke-dashoffset:120;animation:str 1.6s ease-out forwards}
@@ -688,7 +688,7 @@ body[data-v=counter] #cust{display:none!important}body[data-v=counter] .guide{di
  <div class="start" id="startPane"><div><div class="ch" id="startCh"></div>
  <div class="auth" id="loginBox"><h2 style="font-size:30px;margin:6px 0"><span style="color:#652d90">G</span><span style="color:#a6ce39">U</span> 삼분식당</h2>
   <button class="lg kakao" id="lgKakao"><b>💬</b> 카카오로 시작하기</button><button class="lg google" id="lgGoogle"><b style="color:#4285f4">G</b> Google로 시작하기</button><button class="lg guest" id="lgGuest">게스트로 둘러보기</button>
-  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.24</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
+  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.25</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
  <div class="auth" id="nickBox" hidden><h2 style="font-size:28px;margin:6px 0">이름을 정해 주세요</h2><span class="note">친구와 순위표에 보이는 이름이에요 (2~12글자)</span>
   <input id="nickSet" maxlength="12" placeholder="예) 꿀조합왕"><button class="pri" id="nickOk" style="padding:0 28px">이 이름으로 할게요</button><span class="note err" id="nickErr"></span></div>
  <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">어서 오세요!</h2><div class="ttlb" id="ttlBadge"></div><p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><button class="pri" id="start" style="padding:0 28px">게임 시작</button><button class="tutb" id="tutBtn">처음이라면? 튜토리얼</button><button class="tutb nbk" id="noteBtn">수첩 · 도감 · 앨범<i class="ndot" id="rdyDot" hidden></i></button><span class="note">소리가 나요. 오른쪽 위에서 끌 수 있어요</span><button class="lnk" id="lgOut">다른 계정으로 시작하기</button><span class="note" style="opacity:.6">v0.24</span></div>
@@ -704,7 +704,7 @@ body[data-v=counter] #cust{display:none!important}body[data-v=counter] .guide{di
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="rt"><div class="res"><div class="rtop"><div class="taste" id="react"></div><div><h2 id="rt">완성!</h2><div id="rname" class="j"></div></div><div class="rsc"><div class="stamp" id="stamp">S</div><div class="score" id="score">0</div></div></div><div class="unl" id="unl"></div><div class="dish" id="dish"></div><div id="namebox"></div><div id="bars"></div><div class="rbot"><div id="bnotes"></div><div class="rbtn"><button class="sharebtn" id="shareRes"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.8 21l4-2.6c.7.1 1.4.2 2.2.2 5.5 0 10-3.6 10-8S17.5 3 12 3z" fill="#3a1d1d"/></svg>레시피 공유</button><button class="pri" id="toBoard">스코어보드 →</button></div></div><div class="note" id="rnotes"></div><p class="note" id="best"></p></div></div>
 <script>
 {
-const DB=__DB__;const MEDEF={hr:'#3b2a1f',hd:'#ffc83d',hdd:'#e8a91a',pt:'#3b5a8a'};let ME=MEDEF;const CUSTIMG={cus_01:'img/cus_01.jpg'};const CH=__CHARS__;let chN=0;const ch=k=>{const n=++chN;return CH[k].replace(/(st(?:rit|met)\w+)/g,'$1_'+n)};
+const DB=__DB__;const MEDEF={hr:'#3b2a1f',hd:'#ffc83d',hdd:'#e8a91a',pt:'#3b5a8a'};let ME=MEDEF;const CUSTIMG=Object.fromEntries(Array.from({length:12},(_,i)=>{const k='cus_'+String(i+1).padStart(2,'0');return [k,'img/'+k+'.jpg']}));const CH=__CHARS__;let chN=0;const ch=k=>{const n=++chN;return CH[k].replace(/(st(?:rit|met)\w+)/g,'$1_'+n)};
 __SCORING__
 __FOOD__
 const $=id=>document.getElementById(id);
@@ -1056,7 +1056,7 @@ function autoActs(p,kind){const al=p.allowedActions,pick=xs=>xs.filter(a=>al.inc
  const pref={cheese:['top'],egg:['cut','top'],sausage:['cut','top'],riceball:['tear','mix'],chips:['tear','top'],mayo:['squeeze'],ketchup:['squeeze'],hotsauce:['squeeze'],honey:['squeeze'],seaweed:['spread'],powder:['spread'],tteok:['top'],noodle:['mix'],scoop:['top'],ice:['ice']}[topKind(p)]||['top'];
  const r=pick(pref);return r.length?r:al.filter(a=>!['pour','micro','wait','boil'].includes(a)).slice(0,1);}
 function addToBowl(i,el){setTimeout(dragHint,0);if(st.used.includes(i)){flash('이미 넣은 재료예요');return}const id=st.items[i],p=P[id],B=st.bowl;st.used.push(i);
- if(!B.base){B.base=baseKind(p);B.baseId=id;B.look=FOOD.look(p);B.seed=Math.random();if(B.base==='drink'||B.look.key==='drink'){B.base='drink';B.liquid=B.look.liq||LCOL(p);}addStep({productId:id,action:p.allowedActions.includes('tear')&&B.base!=='drink'?'tear':p.allowedActions[0]},`${short(p)} 그릇에 담기`);}
+ if(!B.base){B.base=baseKind(p);B.baseId=id;B.look=FOOD.look(p);B.seed=Math.random();if(B.base==='drink'||B.look.key==='drink'){B.base='drink';B.liquid=B.look.liq||LCOL(p);}addStep({productId:id,action:p.allowedActions.includes('tear')&&B.base!=='drink'?'tear':p.allowedActions[0]},`${short(p)} ${B.base==='drink'?'컵에 따르기':'용기에 담기'}`);}
  else{const acts=autoActs(p,'top');acts.forEach(a=>addStep({productId:id,action:a},`${short(p)} ${AN[a]}`));const tk=topKind(p);
   const LK=FOOD.look(p);if(LK.key==='drink'&&!LK.ice){const lc=LK.liq||LCOL(p);B.liquid=B.liquid?mixCol(B.liquid,lc):lc;}else B.tops.push({k:tk,id,seed:Math.random(),melt:B.heat>0?1:0,L:LK,cold:!!LK.frozen&&!B.heat});
   if(acts.some(a=>a==='cut'||a==='tear'))SFX.chop();}
@@ -1071,8 +1071,36 @@ function spos(t,i){const a=i*2.4+rnd(t.seed,1)*.5,rr=i===0?0:70+rnd(t.seed,2)*24
 function sprite(t,i,n){const [x,y]=spos(t,i),rot=(rnd(t.seed,3)-.5)*40;const L=t.L||{top:'generic'};
  const flat=['mayo','ketchup','hotsauce','honey','gim','furikake','parmesan','chocojam'].includes(L.top);const sc=flat?1.9:n>3?1.05:1.25;
  return `<g transform="translate(${flat?200:x} ${flat?205:y}) rotate(${flat?rot/2:rot}) scale(${sc})"><g class="${t.wob>Date.now()?'wob':''}">${FOOD.top(L,t)}</g>${t.cold?`<circle r="40" fill="#eaf6ff" opacity=".45"/>`:''}</g>`;}
+/* v0.25 메인 재료에 맞는 용기(옆에서 본 모습) + 안쪽 내용물 */
+function vesselOf(B){if(!B.base)return 'empty';const L=B.look||{};if(B.base==='drink'||L.key==='drink')return L.hot?'hotcup':'glass';
+ if(L.key==='ramen')return L.v==='cup'?'cup':'bowl';if(L.key==='cupbap'||L.key==='tteokbokki'||L.key==='soup')return 'tub';if(L.key==='rice')return 'rtub';
+ if(L.key==='tray')return 'tray';if(['porridge','sauce','friedrice','donburi'].includes(L.key))return 'bowl';
+ if(L.v==='dessert'&&L.top!=='fishice')return 'dcup';return 'plate';}
+let vsN=0;
+function vmap(rx,ry,cy,body,clipR){const sx=rx/160,sy=ry/160,id='vc'+(++vsN);return `${clipR?`<clipPath id="${id}"><circle cx="200" cy="205" r="${clipR}"/></clipPath>`:''}<g transform="matrix(${sx} 0 0 ${sy} ${200-200*sx} ${cy-205*sy})"><g ${clipR?`clip-path="url(#${id})"`:''}>${body}</g></g>`;}
+function vesselSvg(vt,B,inner){const L=B.look||{};
+ const shine=(x,y,h)=>`<path d="M${x} ${y} q-6 ${h/2} 4 ${h}" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".45"/>`;
+ switch(vt){
+ case 'empty':return vmap(170,96,240,inner)+`<text x="200" y="248" text-anchor="middle" font-family="Jua" font-size="22" fill="#b8ab96">메인 요리를 먼저 올려요</text>`;
+ case 'cup':{const c=L.cupc||'#e0453a';return `<path d="M58 124 L96 366 Q200 390 304 366 L342 124Z" fill="${c}"/><path d="M66 176 L334 176 L327 222 L73 222Z" fill="#fff" opacity=".9"/><text x="200" y="210" text-anchor="middle" font-family="Jua" font-size="30" fill="${c}">컵라면</text><path d="M84 300 Q200 322 316 300" stroke="#000" stroke-opacity=".12" stroke-width="10" fill="none"/>${shine(92,236,110)}
+  <path d="M248 74 Q318 6 380 46 L352 108 Q300 96 262 112Z" fill="#d9dde3" stroke="#b9bec7" stroke-width="3"/><ellipse cx="200" cy="124" rx="142" ry="50" fill="#5a4636"/>${vmap(136,46,130,inner,158)}<ellipse cx="200" cy="124" rx="142" ry="50" fill="none" stroke="#fff" stroke-width="9"/><ellipse cx="200" cy="124" rx="147" ry="54" fill="none" stroke="${c}" stroke-width="3"/>`;}
+ case 'tub':case 'rtub':{const c=vt==='rtub'?'#f1f0ec':(L.col||'#e0453a');return `<path d="M34 158 Q40 330 70 338 Q200 362 330 338 Q360 330 366 158Z" fill="${c}" stroke="${vt==='rtub'?'#cfc9bc':'none'}" stroke-width="4"/>${vt==='rtub'?`<text x="200" y="290" text-anchor="middle" font-family="Jua" font-size="30" fill="#c9c4b8">즉석밥</text>`:`<path d="M44 230 Q200 262 356 230 L352 270 Q200 300 48 270Z" fill="#fff" opacity=".85"/>`}${shine(58,190,100)}
+  <path d="M250 112 Q320 40 388 92 L360 150 Q310 130 270 150Z" fill="#f6f6f2" stroke="#d5d3cc" stroke-width="3" opacity=".95"/><ellipse cx="200" cy="158" rx="166" ry="62" fill="#e8e2d6"/>${vmap(158,56,162,inner,158)}<ellipse cx="200" cy="158" rx="166" ry="62" fill="none" stroke="#fff" stroke-width="8"/>`;}
+ case 'bowl':return `<ellipse cx="200" cy="352" rx="78" ry="16" fill="#d9d1c2"/><path d="M20 172 C26 300 112 350 200 352 C288 350 374 300 380 172Z" fill="#fffdf8"/><path d="M34 222 C80 300 320 300 366 222" stroke="#2f5d8a" stroke-width="6" stroke-dasharray="3 12" fill="none" opacity=".55"/>${shine(46,200,90)}
+  <ellipse cx="200" cy="172" rx="180" ry="78" fill="#efe9de"/>${vmap(166,70,180,inner,158)}<ellipse cx="200" cy="172" rx="180" ry="78" fill="none" stroke="#fffdf8" stroke-width="9"/><ellipse cx="200" cy="172" rx="184" ry="82" fill="none" stroke="#ddd5c6" stroke-width="2"/>`;
+ case 'tray':return `<path d="M22 150 L378 150 L370 330 L30 330Z" fill="#111317"/>`+vmap(186,130,232,inner);
+ case 'plate':return `<ellipse cx="200" cy="258" rx="186" ry="104" fill="#d8d1c4"/>`+vmap(186,100,246,inner);
+ case 'dcup':return `<path d="M82 226 L114 372 Q200 388 286 372 L318 226Z" fill="#fbd9e4"/>${[0,1,2,3,4].map(j=>`<path d="M${104+j*44} 230 L${126+j*34} 376" stroke="#fff" stroke-width="12" opacity=".7"/>`).join('')}<ellipse cx="200" cy="226" rx="120" ry="34" fill="#f3c4d3"/>${vmap(118,96,176,inner)}<path d="M80 226 Q200 274 320 226" stroke="#f7b8cb" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+ case 'hotcup':{const lc=B.liquid||L.liq||'#3a2414';return `<path d="M88 92 L118 374 Q200 390 282 374 L312 92Z" fill="#fff"/><path d="M98 180 L302 180 L292 280 L108 280Z" fill="#a8754a"/><text x="200" y="240" text-anchor="middle" font-family="Jua" font-size="28" fill="#fff">HOT</text><ellipse cx="200" cy="92" rx="112" ry="28" fill="#eee"/><ellipse cx="200" cy="96" rx="98" ry="22" fill="${lc}"/>${vmap(90,20,96,inner)}<ellipse cx="200" cy="92" rx="112" ry="28" fill="none" stroke="#fff" stroke-width="7"/>`;}
+ case 'glass':{const lc=B.liquid||L.liq||'#cfeeff',top=58,bot=378,lev=112,hw=y=>112-28*(y-top)/(bot-top);
+  const ice=L.ice||B.tops.some(t=>t.k==='ice')?[[150,150,-12],[232,170,18],[190,205,6]].map(([x,y,r])=>`<rect x="${x-28}" y="${y-26}" width="56" height="52" rx="10" fill="#fff" opacity=".55" stroke="#e6f6ff" stroke-width="3" transform="rotate(${r} ${x} ${y})"/>`).join(''):'';
+  const bub=L.bub?[...Array(14)].map((_,j)=>`<circle cx="${130+((j*53)%140)}" cy="${150+((j*71)%210)}" r="${3+j%3*2}" fill="#fff" opacity=".6"/>`).join(''):'';
+  const gr=L.grains?[...Array(18)].map((_,j)=>`<ellipse cx="${135+((j*37)%130)}" cy="${330+((j*13)%34)}" rx="6" ry="3.5" fill="#fbf6e6"/>`).join(''):'';
+  return `<path d="M268 30 L238 250" stroke="#f08ab0" stroke-width="16" stroke-linecap="round"/><path d="M${200-hw(lev)} ${lev} L${200-hw(bot)} ${bot} Q200 ${bot+12} ${200+hw(bot)} ${bot} L${200+hw(lev)} ${lev}Z" fill="${lc}"/>${gr}${bub}${ice}<ellipse cx="200" cy="${lev}" rx="${hw(lev)}" ry="22" fill="${lc}" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>${vmap(hw(lev)*.9,40,lev-14,inner)}
+  <path d="M${200-hw(top)} ${top} L${200-hw(bot)} ${bot} Q200 ${bot+12} ${200+hw(bot)} ${bot} L${200+hw(top)} ${top}" fill="#e6f5f8" fill-opacity=".25" stroke="#bfe0e8" stroke-width="6"/><ellipse cx="200" cy="${top}" rx="${hw(top)}" ry="24" fill="none" stroke="#cfe8ef" stroke-width="6"/>${shine(110,90,240)}`;}
+ }return inner;}
 function renderBowl(pop){const B=st.bowl,S=$('bowl');let base='';
- if(!B.base){base=`<circle cx="200" cy="205" r="178" fill="#e8e4dc"/><circle cx="200" cy="205" r="174" fill="#fff"/><circle cx="200" cy="205" r="132" fill="#fbfaf7" stroke="#efebe3" stroke-width="3"/><g opacity=".35"><path d="M170 190 l30 30 l30 -30" stroke="#f08a24" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 140 v76" stroke="#f08a24" stroke-width="10" stroke-linecap="round"/></g>`;}
+ if(!B.base){base=`<circle cx="200" cy="205" r="178" fill="#f4efe6" stroke="#d8cfbf" stroke-width="5" stroke-dasharray="14 12"/><g opacity=".35"><path d="M170 190 l30 30 l30 -30" stroke="#f08a24" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M200 140 v76" stroke="#f08a24" stroke-width="10" stroke-linecap="round"/></g>`;}
  else{const L=Object.assign({},B.look);if(B.base==='drink'&&B.liquid)L.liq=B.liquid;base=FOOD.base(L,B,B.seed);
   if(B.base!=='drink'&&B.liquid)base+=`<circle cx="200" cy="205" r="150" fill="${B.liquid}" opacity=".45"/>`;}
  const flatFirst=B.tops.slice().sort((a,b)=>(['mayo','ketchup','hotsauce','honey','gim','furikake','parmesan','chocojam'].includes(b.L&&b.L.top)?1:0)-(['mayo','ketchup','hotsauce','honey','gim','furikake','parmesan','chocojam'].includes(a.L&&a.L.top)?1:0));
@@ -1081,10 +1109,13 @@ function renderBowl(pop){const B=st.bowl,S=$('bowl');let base='';
  const steam=(B.heat||B.water>200)?`<g class="steam">${[0,1,2].map(j=>`<path d="M${150+j*50} 120 q-12 -20 0 -40 q12 -20 0 -40" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8" style="animation-delay:${j*.5}s"/>`).join('')}</g>`:'';
  const strs=B.strUntil>Date.now()?`<g class="strs">${B.tops.map((t,i)=>['cheese_slice','string','mozza','marsh'].includes(t.L&&t.L.top)?[0,1,2,3].map(k=>{const q=spos(t,solid.indexOf(t),solid.length);return `<path d="M${q[0]-24+k*16} ${q[1]} q${k%2?14:-14} -50 ${k*6-9} -${90+k*12}" stroke="#ffd23f" stroke-width="${5-k%2*2}" fill="none" stroke-linecap="round" style="animation-delay:${k*.12}s"/>`}).join(''):'').join('')}</g>`:'';
  const pfx=B.pouring?`<circle class="ripple" cx="200" cy="205" r="120" fill="none" stroke="#bfe9ff" stroke-width="6"/><circle class="ripple" cx="200" cy="205" r="120" fill="none" stroke="#bfe9ff" stroke-width="4" style="animation-delay:.5s"/>`:'';
- S.innerHTML=`<ellipse cx="200" cy="392" rx="170" ry="10" fill="#000" opacity=".12"/><g id="bb">${base}</g>${pfx}<g class="spin" transform="rotate(${B.mix*120} 200 205)"><g id="spinIn">${tops}</g></g>${strs}${steam}`;
+ const BOX='<rect x="0" y="10" width="400" height="390" fill="none"/>';const vt=vesselOf(B);
+ if(vt==='dcup'&&B.base){const L=Object.assign({},B.look,{v:'none'});base=FOOD.base(L,B,B.seed);}
+ const inner=`<g id="bb">${BOX}${vt==='glass'?'':base}</g>${pfx}<g class="spin" transform="rotate(${B.mix*120} 200 205)"><g id="spinIn">${BOX}${tops}</g></g>${strs}`;
+ S.innerHTML=`<ellipse cx="200" cy="388" rx="160" ry="12" fill="#000" opacity=".14"/>${vesselSvg(vt,B,inner)}${steam}`;
  if(pop)S.animate([{transform:'scale(1)'},{transform:'scale(1.04)'},{transform:'scale(1)'}],{duration:300});}
 function hint(){const B=st.bowl;let t;
- if(!st.items.length)t='재료가 없어요. 매장에서 담아 오세요';else if(!B.base)t='아래 재료를 접시로 끌어다 놓거나 톡 눌러요';
+ if(!st.items.length)t='재료가 없어요. 매장에서 담아 오세요';else if(!B.base)t='메인 요리를 끌어다 놓거나 톡 눌러요. 요리에 맞는 용기가 나와요';
  else if((B.base==='noodle'||B.base==='soup')&&!B.water)t='온수기를 꾹 눌러 물을 부어요 (300ml 정도)';
  else if(B.base==='noodle'&&B.water&&!st.steps.some(s=>s.action==='wait'))t='⏱ 버튼을 눌러 면이 익을 때까지 3분 기다려요';
  else if(st.used.length<st.items.length)t='남은 재료도 넣어 볼까요? 재료를 누르면 알아서 손질해 넣어요';
@@ -1250,7 +1281,7 @@ const TUT=[
  {t:['#pay'],m:'리트가 계산해 줄 거예요. <b>계산 시작</b>!',d:()=>$('paybox').classList.contains('scan')},
  {t:['#rhythm','#scanBtn'],m:'빨간 막대가 <b>초록 칸</b>에 올 때 <b>삑!</b>을 눌러요. 잘 맞히면 보너스 점수!',d:()=>st.paid},
  {t:['#toK'],m:'계산 끝! 이제 <b>조리대로</b> 가요',d:()=>st.view==='kitchen'},
- {t:()=>[`#tray .tok[data-i="${st.items.indexOf(TUT_R)}"]`],m:'아래 <b>김치 컵라면</b>을 <b>톡 누르거나</b> 접시로 끌어다 놓아요',d:()=>tUsed(TUT_R)},
+ {t:()=>[`#tray .tok[data-i="${st.items.indexOf(TUT_R)}"]`],m:'아래 <b>김치 컵라면</b>을 <b>톡 누르거나</b> 조리대로 끌어다 놓아요',d:()=>tUsed(TUT_R)},
  {t:['#pour'],m:'온수기 버튼을 <b>꾹 누르고 있으면</b> 물이 나와요. <b>300ml</b> 정도!',d:()=>st.bowl.water>=200&&!pourIv},
  {t:['#waitBtn'],m:'면이 익도록 <b>3분 기다리기</b>를 눌러요. 안 기다리면 면이 딱딱해요!',d:()=>st.steps.some(s=>s.action==='wait')},
  {t:()=>[`#tray .tok[data-i="${st.items.indexOf(TUT_C)}"]`],m:'이제 <b>슬라이스 치즈</b>를 톡 눌러 올려요',d:()=>tUsed(TUT_C)},
@@ -1288,7 +1319,7 @@ let dragHintT=null;
 function dragHint(){clearTimeout(dragHintT);document.querySelectorAll('.dhint').forEach(x=>x.remove());
  if(st.view!=='kitchen'||st.used.length)return;const t=document.querySelector('#tray .tok:not(.used)'),bw=$('bowl');if(!t||!bw)return;
  const a=t.getBoundingClientRect(),b=bw.getBoundingClientRect();if(!a.width||!b.width){dragHintT=setTimeout(dragHint,400);return}
- const h=document.createElement('div');h.className='dhint';h.innerHTML='<span class="g">'+t.querySelector('svg').outerHTML+'</span><span class="f">👆</span><span class="lb">접시로 끌어다 놓아요</span>';
+ const h=document.createElement('div');h.className='dhint';h.innerHTML='<span class="g">'+t.querySelector('svg').outerHTML+'</span><span class="f">👆</span><span class="lb">조리대로 끌어다 놓아요</span>';
  h.style.left=(a.left+a.width/2-30)+'px';h.style.top=(a.top+4)+'px';document.body.appendChild(h);
  const dx=b.left+b.width/2-(a.left+a.width/2),dy=b.top+b.height/2-(a.top+4)-30;
  h.animate([{transform:'none',opacity:0},{transform:'none',opacity:1,offset:.15},{transform:`translate(${dx}px,${dy}px)`,opacity:1,offset:.75},{transform:`translate(${dx}px,${dy}px)`,opacity:0}],{duration:2200,easing:'ease-in-out'}).finished.then(()=>{h.remove();if(st.view==='kitchen'&&!st.used.length)dragHintT=setTimeout(dragHint,600)}).catch(()=>{});}
