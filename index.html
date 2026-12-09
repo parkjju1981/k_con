@@ -430,9 +430,9 @@ body[data-v=entrance] #cust{display:none}
 
 /* v0.14 */
 body:is([data-v=counter],[data-v=kitchen],[data-v=result]) .evbar{display:none!important}
-.map.street{display:flex;overflow-x:auto;overflow-y:hidden;gap:16px;padding:18px 24px 120px!important;align-items:flex-end;scroll-snap-type:x proximity;position:relative;min-height:470px;background:linear-gradient(#fbf3e6 0 66%,#e3d3bb 66% 67%,#efe2cd 67%)!important;grid-template-columns:none!important;scrollbar-width:none}
+.map.street{display:flex;overflow-x:auto;overflow-y:hidden;gap:16px;padding:18px 24px 120px!important;align-items:flex-end;scroll-snap-type:x proximity;position:relative;min-height:0;background:linear-gradient(#fbf3e6 0 66%,#e3d3bb 66% 67%,#efe2cd 67%)!important;grid-template-columns:none!important;scrollbar-width:none}
 .map.street::-webkit-scrollbar{display:none}
-.map.street .sector{flex:0 0 64%;height:270px;scroll-snap-align:center;position:relative!important;transform:none!important;top:auto!important;left:auto!important;right:auto!important;width:auto!important;border-radius:14px 14px 4px 4px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 20px rgba(0,0,0,.12)}
+.map.street .sector{flex:0 0 64%;height:230px;scroll-snap-align:center;position:relative!important;transform:none!important;top:auto!important;left:auto!important;right:auto!important;width:auto!important;border-radius:14px 14px 4px 4px;box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 20px rgba(0,0,0,.12)}
 .map.street .sector b{font-size:24px!important}
 .map.street:after{content:'← 밀어서 둘러보고, 진열대를 톡! →';position:sticky;left:0;flex:0 0 100%;margin-left:-100%;align-self:flex-start;text-align:center;font-family:Jua;font-size:14px;color:var(--mut);order:-1;margin-top:-10px;pointer-events:none}
 .map.street #meWalk{display:block!important;position:sticky;left:calc(50% - 46px);flex:0 0 92px;margin-right:-108px;height:162px;width:92px;align-self:flex-end;margin-bottom:-112px;z-index:6;animation:none}
@@ -467,6 +467,20 @@ body[data-v=kitchen] #cust{display:none}
 #meBack{width:58px!important;height:102px!important;left:2px!important;bottom:2px!important;opacity:.95;z-index:3}
 .shelfview .cases{padding-left:0!important}
 .map.street #meWalk{width:70px!important;height:122px!important;flex:0 0 70px!important;left:calc(50% - 35px)!important;margin-right:-86px!important;margin-bottom:-104px!important}
+
+/* v0.16 */
+.map.street{padding-top:30px!important;padding-bottom:132px!important;background:linear-gradient(#fbf3e6,#fbf3e6) top/100% calc(100% - 132px) no-repeat,linear-gradient(#cdbfa8,#cdbfa8) 0 calc(100% - 130px)/100% 4px no-repeat,repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 2px,transparent 2px 64px) bottom/100% 128px no-repeat local,linear-gradient(#eee6d8,#ddd2c0) bottom/100% 128px no-repeat!important;background-attachment:scroll,scroll,local,scroll!important}
+.map.street:before{content:"";position:sticky;left:0;flex:0 0 100%;margin-right:-100%;align-self:flex-end;height:128px;margin-bottom:-132px;background:linear-gradient(90deg,rgba(255,255,255,.0),rgba(255,255,255,.25) 50%,rgba(255,255,255,0)),repeating-linear-gradient(0deg,transparent 0 30px,rgba(0,0,0,.05) 30px 32px);pointer-events:none;order:-2}
+.map.street #meWalk{height:112px!important;width:64px!important;flex:0 0 64px!important;left:calc(50% - 32px)!important;margin-right:-80px!important;margin-bottom:0!important;translate:0 118px}
+#meWalk.left svg{transform:scaleX(-1)}
+#meWalk.walk{animation:bob .28s ease-in-out infinite!important}
+#meWalk .lgA,#meWalk .lgB,#meWalk .arS{transform-box:fill-box;transform-origin:50% 0}
+#meWalk.walk .lgA{animation:legsw .28s ease-in-out infinite alternate}#meWalk.walk .lgB{animation:legsw .28s ease-in-out infinite alternate-reverse}#meWalk.walk .arS{animation:legsw .28s ease-in-out infinite alternate-reverse}
+@keyframes legsw{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+body[data-v=kitchen] .tok{touch-action:pan-x!important}
+#upsell .bubble.ob{display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center}#upsell .bubble.ob>div{font-size:14px;line-height:1.4;word-break:keep-all}#upsell .bubble.ob>button{grid-column:1/-1;width:100%;min-height:44px}#upsell .bubble.ob svg{width:44px!important;height:80px!important}
+.kitchen .bowlwrap .rx{width:70px!important;top:0!important}.kitchen .rx .ch{width:56px!important;height:100px!important}.kitchen .rx .bb{font-size:13px!important;white-space:nowrap;margin-left:-30px}
+.rx:not(.on){opacity:0;visibility:hidden}.rx{transition:transform .35s cubic-bezier(.3,1.5,.5,1),opacity .25s}
 </style></head><body><div class="wrap">
 <div class="hud"><h1 style="display:flex;align-items:center;gap:8px"><span style="background:#fff;border:3px solid #652d90;border-radius:10px;padding:0 10px;font-family:Arial Black,Arial,sans-serif;font-weight:900;font-size:26px;letter-spacing:1px;box-shadow:inset 0 -5px 0 #a6ce39"><span style="color:#652d90">G</span><span style="color:#8cb82b">U</span></span>꿀조합 편의점</h1>
 <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" id="hBudget">예산 -</span><span class="chip" id="hTime">0:00</span><button class="hbtn" id="boardBtn"><svg viewBox="0 0 24 24"><path d="M6 3h12v4a6 6 0 0 1-12 0z" fill="#fff"/><path d="M6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3" stroke="#fff" stroke-width="2" fill="none"/><rect x="10" y="13" width="4" height="4" fill="#fff"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#fff"/></svg>기록 보드</button><button class="todbtn" id="todBtn" aria-label="시간대 바꾸기"></button><button class="todbtn" id="seaBtn" aria-label="계절 바꾸기"></button><button id="snd" aria-pressed="true">소리 켜짐</button></div></div>
@@ -493,10 +507,10 @@ body[data-v=kitchen] #cust{display:none}
  <div class="start" id="startPane"><div><div class="ch" id="startCh"></div>
  <div class="auth" id="loginBox"><h2 style="font-size:30px;margin:6px 0"><span style="color:#652d90">G</span><span style="color:#a6ce39">U</span> 꿀조합 편의점</h2>
   <button class="lg kakao" id="lgKakao"><b>💬</b> 카카오로 시작하기</button><button class="lg google" id="lgGoogle"><b style="color:#4285f4">G</b> Google로 시작하기</button><button class="lg guest" id="lgGuest">게스트로 둘러보기</button>
-  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.15</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
+  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.16</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
  <div class="auth" id="nickBox" hidden><h2 style="font-size:28px;margin:6px 0">이름을 정해 주세요</h2><span class="note">친구와 순위표에 보이는 이름이에요 (2~12글자)</span>
   <input id="nickSet" maxlength="12" placeholder="예) 꿀조합왕"><button class="pri" id="nickOk" style="padding:0 28px">이 이름으로 할게요</button><span class="note err" id="nickErr"></span></div>
- <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">오늘도 영업 시작!</h2><p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><button class="pri" id="start" style="padding:0 28px">영업 시작</button><span class="note">소리가 나요. 오른쪽 위에서 끌 수 있어요</span><button class="lnk" id="lgOut">다른 계정으로 시작하기</button><span class="note" style="opacity:.6">v0.15</span></div>
+ <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">오늘도 영업 시작!</h2><p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><button class="pri" id="start" style="padding:0 28px">영업 시작</button><span class="note">소리가 나요. 오른쪽 위에서 끌 수 있어요</span><button class="lnk" id="lgOut">다른 계정으로 시작하기</button><span class="note" style="opacity:.6">v0.16</span></div>
 </div></div>
 </div>
 <div class="evbar" id="evbar"></div>
@@ -885,7 +899,7 @@ let walking=false;$('map').onclick=e=>{const b=e.target.closest('.sector');if(!b
  walking=true;const d=+b.dataset.d,sd=b.dataset.side==='L'?-1:1;const mr=$('map').getBoundingClientRect();const dx=sd*mr.width*(.16+d*.03),dy=-mr.height*(.04+d*.13),sc=1-d*.17;
  SFX.step();setTimeout(()=>SFX.step(),300);w.style.animation='none';
  w.animate([{transform:'none'},{transform:`translate(${dx*.5}px,${dy*.5-8}px) scale(${(1+sc)/2})`},{transform:`translate(${dx}px,${dy}px) scale(${sc})`}],{duration:650,easing:'ease-in-out'}).finished.then(()=>{w.style.animation='';walking=false;openSector(b.dataset.s)});};
-{let sT=null;$('map').addEventListener('scroll',()=>{const w=$('meWalk');if(!w)return;w.classList.add('walk');clearTimeout(sT);sT=setTimeout(()=>w.classList.remove('walk'),180)},{passive:true});}
+{let sT=null,lx=0,stepN=0;$('map').addEventListener('scroll',()=>{const w=$('meWalk'),m=$('map');if(!w)return;const dx=m.scrollLeft-lx;lx=m.scrollLeft;if(!w.classList.contains('walk')){w.innerHTML=me('side');w.classList.add('walk')}if(dx)w.classList.toggle('left',dx<0);if(++stepN%8===0)SFX.step();clearTimeout(sT);sT=setTimeout(()=>{w.classList.remove('walk','left');w.innerHTML=me('back')},220)},{passive:true});}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('shelf').classList.contains('on')&&st.view==='map')$('back').click()});
 $('back').onclick=()=>{$('shelf').classList.remove('on');$('map').style.display='';SFX.step()};
 
@@ -897,6 +911,8 @@ function me(p){const sk='#ffdcbf',{hr,hd,hdd,pt}=ME;
  const legs=`<ellipse cx="80" cy="270" rx="46" ry="7" fill="#000" opacity=".12"/><rect x="60" y="196" width="18" height="66" rx="8" fill="${pt}"/><rect x="83" y="196" width="18" height="66" rx="8" fill="${pt}"/><ellipse cx="68" cy="264" rx="15" ry="8" fill="#fff" stroke="#ccc"/><ellipse cx="93" cy="264" rx="15" ry="8" fill="#fff" stroke="#ccc"/>`;
  const body=`<path d="M48 128 q32 -14 64 0 l6 76 q-38 10 -76 0z" fill="${hd}"/><path d="M46 196 q34 8 68 0" stroke="${hdd}" stroke-width="5" fill="none"/>`;
  const basket=`<g transform="translate(14 176)"><path d="M0 0 h46 l-6 30 h-34z" fill="#f08a24"/><path d="M0 0 h46" stroke="#c96a12" stroke-width="4"/><path d="M10 0 l8 -14 M36 0 l-8 -14" stroke="#555" stroke-width="3"/><path d="M6 12 h34 M8 22 h30" stroke="#fff" stroke-width="2" opacity=".6"/></g>`;
+ if(p==='side'){const leg=(c)=>`<g class="${c}"><rect x="70" y="196" width="20" height="62" rx="9" fill="${pt}"/><ellipse cx="86" cy="262" rx="17" ry="8" fill="#fff" stroke="#ccc"/></g>`;
+  return `<svg viewBox="0 0 160 280" aria-hidden="true"><ellipse cx="80" cy="270" rx="40" ry="7" fill="#000" opacity=".12"/>${leg('lgB')}<path d="M58 128 q24 -12 46 0 l4 76 q-28 8 -56 0z" fill="${hd}"/><path d="M54 196 q26 8 52 0" stroke="${hdd}" stroke-width="5" fill="none"/>${leg('lgA')}<g class="arS"><path d="M80 136 L84 186" stroke="${hdd}" stroke-width="19" stroke-linecap="round"/><path d="M80 136 L84 186" stroke="${hd}" stroke-width="14" stroke-linecap="round"/><circle cx="84" cy="186" r="8.5" fill="${sk}"/><g transform="translate(70 186)"><path d="M0 0 h34 l-5 22 h-24z" fill="#f08a24"/><path d="M8 0 l6 -10 M26 0 l-6 -10" stroke="#555" stroke-width="3"/></g></g><circle cx="74" cy="74" r="43" fill="${hr}"/><ellipse cx="92" cy="82" rx="34" ry="38" fill="${sk}"/><path d="M50 60 q20 -40 66 -14 q4 10 -4 16 q-24 -10 -40 4 q-8 16 -22 20z" fill="${hr}"/><ellipse cx="70" cy="86" rx="8" ry="11" fill="${sk}"/><circle cx="108" cy="82" r="4.5" fill="#222"/><ellipse cx="106" cy="98" rx="7" ry="4" fill="#f59a8a" opacity=".6"/><path d="M112 102 q5 4 10 0" stroke="#222" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;}
  if(p==='back'||p==='reach'){
   const head=`<ellipse cx="38" cy="80" rx="7" ry="10" fill="${sk}"/><ellipse cx="122" cy="80" rx="7" ry="10" fill="${sk}"/><circle cx="80" cy="76" r="44" fill="${hr}"/><path d="M60 40 q20 -14 40 0" stroke="#5a4030" stroke-width="4" fill="none"/><path d="M78 34 q6 -12 14 -8" stroke="${hr}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M44 96 q36 22 72 0" stroke="#2a1d14" stroke-width="3" fill="none" opacity=".6"/>`;
   const hood=`<path d="M54 122 q26 26 52 0 q-2 26 -26 28 q-24 -2 -26 -28z" fill="${hdd}"/>`;
@@ -917,7 +933,7 @@ function setWait(on){waitN=Math.max(0,waitN+(on?1:-1));const w=$('meWait');if(!w
 let rxT=null,rxN=0;
 function react(kind,text){const r=$('rx');if(!r)return;rxN++;const who=rxN%2?'rit':'met';
  $('rxc').innerHTML=ch(who+'_'+(kind==='good'?'thumb':kind==='bad'?'shock':'happy'));$('rxb').textContent=text;
- r.className='rx '+kind;void r.offsetWidth;r.classList.add('on');
+ r.className='rx '+kind;void r.offsetWidth;r.classList.add('on');clearTimeout(r._t);r._t=setTimeout(()=>r.classList.remove('on'),1800);
  if(kind==='good'){tone(784,.12,'triangle',.22);tone(1175,.2,'triangle',.22,.1)}else if(kind==='bad'){tone(300,.25,'sawtooth',.12,0,140)}else tone(660,.12,'sine',.15);
  clearTimeout(rxT);rxT=setTimeout(()=>r.classList.remove('on'),1900);}
 function judgeAdd(){const items=st.used.map(i=>st.items[i]);if(items.length<2)return;let r;try{r=GioScore.score(DB,{items,steps:st.steps,budget:99999,knownRecipes:DB.recipes})}catch(_){return}
@@ -1047,7 +1063,7 @@ $('cases').onclick=e=>{const b=e.target.closest('.prod');if(!b)return;if(st.paid
  const id=b.dataset.id;st.items.push(id);SFX.pick();{const mb=$('meBack');mb.innerHTML=me('reach');clearTimeout(mb._t);mb._t=setTimeout(()=>mb.innerHTML=me('back'),550);}b.classList.remove('got');void b.offsetWidth;b.classList.add('got');
  const r=b.querySelector('svg').getBoundingClientRect(),t=$('bico').getBoundingClientRect();const f=document.createElement('div');f.className='fly';f.innerHTML=icon(P[id]);f.style.left=r.left+'px';f.style.top=r.top+'px';document.body.appendChild(f);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transform=`translate(${t.left-r.left}px,${t.top-r.top}px) scale(.5) rotate(25deg)`;f.style.opacity='.4'}));
- const ev1=EV[id];if(ev1&&ev1.type==='1+1'&&st.items.filter(x=>x===id).length%2===1&&st.items.length<5){setTimeout(()=>{st.items.push(id);SFX.pop();const pl=document.createElement('div');pl.className='plus';pl.textContent='+1 덤!';pl.style.left=(r.left+10)+'px';pl.style.top=(r.top-10)+'px';document.body.appendChild(pl);pl.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-40px)',opacity:0}],{duration:900}).finished.then(()=>pl.remove());renderTray()},700)}
+ const ev1=EV[id];if(ev1&&ev1.type==='1+1'&&st.items.filter(x=>x===id).length%2===1&&st.items.length<5){setTimeout(()=>{if(st.items.length>=5||st.paid)return;st.items.push(id);SFX.pop();const pl=document.createElement('div');pl.className='plus';pl.textContent='+1 덤!';pl.style.left=(r.left+10)+'px';pl.style.top=(r.top-10)+'px';document.body.appendChild(pl);pl.animate([{transform:'translateY(0)',opacity:1},{transform:'translateY(-40px)',opacity:0}],{duration:900}).finished.then(()=>pl.remove());renderTray()},700)}
  if(spent()>st.budget)setTimeout(()=>flash(`예산 초과! (${st.budget.toLocaleString()}원)`),700);
  setTimeout(()=>{f.remove();$('bico').animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:250});renderTray()},650);};
 /* ---------- 손님(나) · 미션 카드 ---------- */
@@ -1079,10 +1095,10 @@ $('enter').onclick=()=>openPicker();
 setInterval(()=>{if(!st.on||!st.t0)return;const s=Math.floor((Date.now()-st.t0)/1000);$('hTime').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('hTime').style.color=s>240?'var(--rd)':''},500);
 /* ---------- 계산대: 행사 추천 · 박자 바코드 · 스크래치 ---------- */
 function enterCounter(){$('paybox').classList.remove('scan');$('guide').classList.remove('on');$('cashier').innerHTML='<img src="img/rit_cashier.jpg" alt="리트">';$('total').textContent='0원';$('judg').textContent='';$('after').innerHTML='';$('pay').disabled=!st.items.length||st.paid;$('scanBtn').disabled=true;
- if(spent()>st.budget&&!st.paid){$('upsell').innerHTML=`<div class="bubble" style="border-color:var(--rd)">${ch('rit_shock').replace('<svg','<svg style="width:44px;height:80px"')}<div style="flex:1"><b class="j">리트</b> “예산 ${st.budget.toLocaleString()}원보다 <b style="color:var(--rd)">${(spent()-st.budget).toLocaleString()}원</b> 많아요! 그대로 계산하면 점수가 깎여요.”</div><button class="backbtn" id="goBack" style="background:var(--or)!important;box-shadow:0 4px 0 #b8600f">← 매장에서 빼고 올게요</button></div>`;$('goBack').onclick=()=>{$('shelf').classList.remove('on');view('map');flash('장바구니에서 × 를 눌러 빼 주세요')};return}
+ if(spent()>st.budget&&!st.paid){$('upsell').innerHTML=`<div class="bubble ob" style="border-color:var(--rd)">${ch('rit_shock').replace('<svg','<svg style="width:44px;height:80px"')}<div style="flex:1"><b class="j">리트</b> “예산 ${st.budget.toLocaleString()}원보다 <b style="color:var(--rd)">${(spent()-st.budget).toLocaleString()}원</b> 많아요! 그대로 계산하면 점수가 깎여요.”</div><button class="backbtn" id="goBack" style="background:var(--or)!important;box-shadow:0 4px 0 #b8600f">← 매장에서 빼고 올게요</button></div>`;$('goBack').onclick=()=>{$('shelf').classList.remove('on');view('map');flash('장바구니에서 × 를 눌러 빼 주세요')};return}
  const f=(st.featured||[]).find(id=>!st.items.includes(id)&&st.items.length<5&&spent()+unitPrice(id)<=st.budget);
  $('upsell').innerHTML=f?`<div class="bubble">${ch('rit_happy').replace('<svg','<svg style="width:40px;height:72px"')}${icon(P[f])}<div style="flex:1;min-width:160px"><b class="j">리트</b> “지금 <b>${esc(P[f].name)}</b> ${evLabel(EV[f])} 행사 중인데 같이 드릴까요?”</div><button class="pri" id="upY" data-id="${f}">좋아요</button><button id="upN">괜찮아요</button></div>`:'';}
-$('upsell').onclick=e=>{if(e.target.id==='upY'){const id=e.target.dataset.id;st.items.push(id);if(EV[id]&&EV[id].type==='1+1'&&st.items.length<6)st.items.push(id);SFX.pick();renderTray();$('upsell').innerHTML='<div class="bubble"><b class="j">리트</b> “감사합니다! 담아 드렸어요.”</div>';}else if(e.target.id==='upN'){$('upsell').innerHTML='';}};
+$('upsell').onclick=e=>{if(e.target.id==='upY'){const id=e.target.dataset.id;if(st.items.length>=5){flash('장바구니가 가득 찼어요 (최대 5개)');$('upsell').innerHTML='';return}st.items.push(id);if(EV[id]&&EV[id].type==='1+1'&&st.items.length<5)st.items.push(id);SFX.pick();renderTray();$('upsell').innerHTML='<div class="bubble"><b class="j">리트</b> “감사합니다! 담아 드렸어요.”</div>';}else if(e.target.id==='upN'){$('upsell').innerHTML='';}};
 let hitResolve=null,curX=0,curRaf=0;
 function runCursor(){const bar=$('rhythm'),cur=$('cur');const t0=performance.now();const W=bar.clientWidth-10;const dur=1300;
  return new Promise(res=>{hitResolve=res;const tick=now=>{const k=((now-t0)%dur)/dur;const x=k<.5?k*2:2-k*2;curX=x;cur.style.left=(x*W)+'px';if(now-t0>dur*1.5){res('miss');return}curRaf=requestAnimationFrame(tick)};curRaf=requestAnimationFrame(tick);}).finally(()=>{cancelAnimationFrame(curRaf);hitResolve=null});}
