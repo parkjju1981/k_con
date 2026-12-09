@@ -453,6 +453,17 @@ body[data-v=kitchen] #cust{display:none}
 #bowl{max-width:180px!important}.kitchen .bowlwrap{height:190px!important}.kitchen .hintb{top:-4px!important}
 .mw2 .win{aspect-ratio:.8}.mw2 .ud button{min-height:30px}.mw2 .lcd{font-size:24px}
 #mwGo{width:100%;min-height:40px;font-size:16px}
+
+/* v0.15 일러스트 */
+.start{position:fixed!important;top:0;bottom:0;left:50%;width:min(430px,100%);transform:translateX(-50%);z-index:30;padding:0!important;display:block!important;overflow:hidden!important;background:#fff7ec!important}
+.start[style*="none"]{display:none!important}
+.start>div{height:100%;display:flex;flex-direction:column}
+.start .ch#startCh{flex:1;min-height:0;display:block!important;position:relative}
+.start .ch#startCh img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.start .auth{flex:none;padding:0 16px 22px;margin-top:-56px;position:relative;z-index:1}
+.start .auth h2{text-shadow:0 2px 0 #fff,0 0 12px #fff}
+.cashier{width:118px!important;height:150px!important;right:10px!important;top:10px!important;border-radius:16px;overflow:hidden;box-shadow:0 6px 14px rgba(0,0,0,.2);border:3px solid #fff}
+.cashier img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
 </style></head><body><div class="wrap">
 <div class="hud"><h1 style="display:flex;align-items:center;gap:8px"><span style="background:#fff;border:3px solid #652d90;border-radius:10px;padding:0 10px;font-family:Arial Black,Arial,sans-serif;font-weight:900;font-size:26px;letter-spacing:1px;box-shadow:inset 0 -5px 0 #a6ce39"><span style="color:#652d90">G</span><span style="color:#8cb82b">U</span></span>꿀조합 편의점</h1>
 <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" id="hBudget">예산 -</span><span class="chip" id="hTime">0:00</span><button class="hbtn" id="boardBtn"><svg viewBox="0 0 24 24"><path d="M6 3h12v4a6 6 0 0 1-12 0z" fill="#fff"/><path d="M6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3" stroke="#fff" stroke-width="2" fill="none"/><rect x="10" y="13" width="4" height="4" fill="#fff"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#fff"/></svg>기록 보드</button><button class="todbtn" id="todBtn" aria-label="시간대 바꾸기"></button><button class="todbtn" id="seaBtn" aria-label="계절 바꾸기"></button><button id="snd" aria-pressed="true">소리 켜짐</button></div></div>
@@ -479,10 +490,10 @@ body[data-v=kitchen] #cust{display:none}
  <div class="start" id="startPane"><div><div class="ch" id="startCh"></div>
  <div class="auth" id="loginBox"><h2 style="font-size:30px;margin:6px 0"><span style="color:#652d90">G</span><span style="color:#a6ce39">U</span> 꿀조합 편의점</h2>
   <button class="lg kakao" id="lgKakao"><b>💬</b> 카카오로 시작하기</button><button class="lg google" id="lgGoogle"><b style="color:#4285f4">G</b> Google로 시작하기</button><button class="lg guest" id="lgGuest">게스트로 둘러보기</button>
-  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.14</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
+  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.15</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
  <div class="auth" id="nickBox" hidden><h2 style="font-size:28px;margin:6px 0">이름을 정해 주세요</h2><span class="note">친구와 순위표에 보이는 이름이에요 (2~12글자)</span>
   <input id="nickSet" maxlength="12" placeholder="예) 꿀조합왕"><button class="pri" id="nickOk" style="padding:0 28px">이 이름으로 할게요</button><span class="note err" id="nickErr"></span></div>
- <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">오늘도 영업 시작!</h2><p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><button class="pri" id="start" style="padding:0 28px">영업 시작</button><span class="note">소리가 나요. 오른쪽 위에서 끌 수 있어요</span><button class="lnk" id="lgOut">다른 계정으로 시작하기</button><span class="note" style="opacity:.6">v0.14</span></div>
+ <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">오늘도 영업 시작!</h2><p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><button class="pri" id="start" style="padding:0 28px">영업 시작</button><span class="note">소리가 나요. 오른쪽 위에서 끌 수 있어요</span><button class="lnk" id="lgOut">다른 계정으로 시작하기</button><span class="note" style="opacity:.6">v0.15</span></div>
 </div></div>
 </div>
 <div class="evbar" id="evbar"></div>
@@ -495,7 +506,7 @@ body[data-v=kitchen] #cust{display:none}
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="rt"><div class="res"><div class="stamp" id="stamp">S</div><h2 id="rt">완성!</h2><div style="overflow:hidden;margin-top:8px"><div class="react" id="react"></div><div class="score" id="score">0</div><div id="rname" class="j" style="font-size:20px"></div><div class="dish" id="dish"></div></div><div id="namebox"></div><div id="bars" style="clear:both;margin-top:6px"></div><div class="note" id="rnotes"></div><div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><button class="sharebtn" id="shareRes"><svg viewBox="0 0 24 24"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.8 21l4-2.6c.7.1 1.4.2 2.2.2 5.5 0 10-3.6 10-8S17.5 3 12 3z" fill="#3a1d1d"/></svg>레시피 공유하기</button><button class="pri" id="toBoard">스코어보드 보기 →</button></div><p class="note" id="best"></p></div></div>
 <script>
 {
-const DB=__DB__;const CUSTIMG={};const CH=__CHARS__;let chN=0;const ch=k=>{const n=++chN;return CH[k].replace(/(st(?:rit|met)\w+)/g,'$1_'+n)};
+const DB=__DB__;const CUSTIMG={cus_01:'img/cus_01.jpg'};const CH=__CHARS__;let chN=0;const ch=k=>{const n=++chN;return CH[k].replace(/(st(?:rit|met)\w+)/g,'$1_'+n)};
 __SCORING__
 __FOOD__
 const $=id=>document.getElementById(id);
@@ -764,13 +775,13 @@ $('mcards').onclick=e=>{const b=e.target.closest('.mcard');if(!b)return;const m=
  $('picker').classList.remove('on');SFX.pick();$('steps').innerHTML='';renderTray();
  SFX.door();const o={duration:700,easing:'ease-in-out'};$('dL').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],o);$('dR').animate([{transform:'scaleX(1)'},{transform:'scaleX(0)'}],o);$('shelf').classList.remove('on');view('map');};
 function newRound(){Object.assign(st,{items:[],steps:[],paid:false,used:[],cust:null});rollEvents();$('hBudget').textContent='예산 -';$('cust').innerHTML='<span class="face">?</span><span>입구에서 들어가기를 누르면 미션 카드를 고를 수 있어요</span>';renderTray();}
-$('startCh').innerHTML=ch('rit_happy')+ch('met_happy');
+$('startCh').innerHTML='<img src="img/litmet_main.jpg" alt="리트와 메트">';
 function showStart(){$('startPane').style.display='';view('entrance');stepper('entrance');$('nextbtn').classList.remove('on')}
 $('start').onclick=()=>{ac();st.on=true;$('startPane').style.display='none';newRound();playBgm('store');view('entrance')};
 $('enter').onclick=()=>openPicker();
 setInterval(()=>{if(!st.on||!st.t0)return;const s=Math.floor((Date.now()-st.t0)/1000);$('hTime').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;$('hTime').style.color=s>240?'var(--rd)':''},500);
 /* ---------- 계산대: 행사 추천 · 박자 바코드 · 스크래치 ---------- */
-function enterCounter(){$('paybox').classList.remove('scan');$('guide').classList.remove('on');$('cashier').innerHTML=ch('rit_front');$('total').textContent='0원';$('judg').textContent='';$('after').innerHTML='';$('pay').disabled=!st.items.length||st.paid;$('scanBtn').disabled=true;
+function enterCounter(){$('paybox').classList.remove('scan');$('guide').classList.remove('on');$('cashier').innerHTML='<img src="img/rit_cashier.jpg" alt="리트">';$('total').textContent='0원';$('judg').textContent='';$('after').innerHTML='';$('pay').disabled=!st.items.length||st.paid;$('scanBtn').disabled=true;
  if(spent()>st.budget&&!st.paid){$('upsell').innerHTML=`<div class="bubble" style="border-color:var(--rd)">${ch('rit_shock').replace('<svg','<svg style="width:44px;height:80px"')}<div style="flex:1"><b class="j">리트</b> “예산 ${st.budget.toLocaleString()}원보다 <b style="color:var(--rd)">${(spent()-st.budget).toLocaleString()}원</b> 많아요! 그대로 계산하면 점수가 깎여요.”</div><button class="backbtn" id="goBack" style="background:var(--or)!important;box-shadow:0 4px 0 #b8600f">← 매장에서 빼고 올게요</button></div>`;$('goBack').onclick=()=>{$('shelf').classList.remove('on');view('map');flash('장바구니에서 × 를 눌러 빼 주세요')};return}
  const f=(st.featured||[]).find(id=>!st.items.includes(id)&&st.items.length<5&&spent()+unitPrice(id)<=st.budget);
  $('upsell').innerHTML=f?`<div class="bubble">${ch('rit_happy').replace('<svg','<svg style="width:40px;height:72px"')}${icon(P[f])}<div style="flex:1;min-width:160px"><b class="j">리트</b> “지금 <b>${esc(P[f].name)}</b> ${evLabel(EV[f])} 행사 중인데 같이 드릴까요?”</div><button class="pri" id="upY" data-id="${f}">좋아요</button><button id="upN">괜찮아요</button></div>`:'';}
@@ -788,7 +799,7 @@ $('pay').onclick=async()=>{if(!st.items.length)return;$('pay').disabled=true;$('
   else{reg.classList.remove('beep');void reg.offsetWidth;reg.classList.add('beep');SFX.beep();if(j==='perfect'){per++;$('judg').textContent='퍼펙트!';$('judg').style.color='var(--mi)'}else{$('judg').textContent='좋아요';$('judg').style.color='var(--or)'}}
   scanned.push(id);const c={};scanned.forEach(x=>c[x]=(c[x]||0)+1);$('total').textContent=Object.entries(c).reduce((a,[k,n])=>a+lineCost(k,n),0).toLocaleString()+'원';
   await it.animate([{left:'calc(50% - 32px)'},{left:'110%'}],{duration:300,easing:'ease-in',fill:'forwards'}).finished;it.remove();}
- reg.classList.remove('on');$('scanBtn').disabled=true;$('paybox').classList.remove('scan');$('guide').classList.remove('on');SFX.kaching();$('cashier').innerHTML=ch('rit_happy');st.paid=true;st.scanBonus=Math.min(3,per);
+ reg.classList.remove('on');$('scanBtn').disabled=true;$('paybox').classList.remove('scan');$('guide').classList.remove('on');SFX.kaching();$('cashier').innerHTML='<img src="img/rit_cashier.jpg" alt="리트">';st.paid=true;st.scanBonus=Math.min(3,per);
  $('judg').textContent=per===st.items.length?`전부 퍼펙트! 보너스 +${st.scanBonus}`:`퍼펙트 ${per}개 · 보너스 +${st.scanBonus}`;
  const total=spent();const lucky=total>=4000;
  $('after').innerHTML=(lucky?`<p class="j" style="text-align:center;margin:6px 0">4,000원 이상 구매! 영수증 스크래치를 긁어 보세요</p><div class="scratch" id="scr"><span id="prize"></span><canvas id="scv" width="320" height="120"></canvas></div>`:'')+`<div style="text-align:center;margin-top:10px"><button class="pri" id="toK">조리대로 →</button></div>`;
