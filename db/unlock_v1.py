@@ -1,4 +1,4 @@
-# 상품 해금 표 생성 (v0.31): 기본 = v0.3까지 있던 140개, 새 263개는 레벨·칭호·호감도로 열림
+# 상품 해금 표 생성 (v0.31, v0.33: 레벨 해금 Lv3~35로 천천히): 기본 = v0.3까지 있던 140개, 새 263개는 레벨·칭호·호감도로 열림
 import json,random
 random.seed(31)
 old={p['id'] for p in json.load(open('db/gio_db_v0.3.json'))['products']}
@@ -29,9 +29,9 @@ for t in cand[:28]:
     if got:ttl[t['id']]=got
 lv={}
 rest=sorted(left,key=lambda i:(P[i]['price'],i));random.shuffle(rest)
-L=2
+L=3
 while rest:
-    n=8 if L<=12 else 10
+    n=3 if L<=10 else 4
     lv[str(L)]=rest[:n];rest=rest[n:];L+=1
 json.dump({'base':sorted(old),'lv':lv,'ttl':ttl,'aff':aff},open('src/unlock.json','w'),ensure_ascii=False,separators=(',',':'))
 print('base',len(old),'aff',sum(len(v) for a in aff.values() for v in a.values()),'ttl',len(ttl),sum(map(len,ttl.values())),'lv',len(lv),'max L',L-1)

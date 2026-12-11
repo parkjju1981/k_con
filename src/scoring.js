@@ -31,7 +31,7 @@ s('bitter','fizzy',-1);s('bitter','soup',-2);s('bitter','fruity',-0.3);s('fresh'
 s('fizzy','protein',0.8);s('fizzy','crunchy',1);s('fizzy','fruity',1);s('mild','rich',1);s('mild','carb',1);
 // 재료 이름표(태그) 단위 궁합: 실제로 유명한 조합·상극 (계열보다 우선)
 const TP={};
-function t(a,b,v,m){TP[a+'|'+b]=[v,m];TP[b+'|'+a]=[v,m];}
+function t(a,b,v,m){TP[a+'|'+b]=[v,m,a,b];TP[b+'|'+a]=[v,m,a,b];}
 [['바나나','우유',2.2,'바나나+우유는 찰떡'],['딸기','우유',2.2,'딸기 우유 조합'],['초코','바나나',2.2,'초코바나나!'],['초코','우유',1.6],['요거트','과일',2.2,'요거트+과일은 정석'],['요거트','바나나',2.2,'요거트+바나나 부드러움'],['요거트','딸기',2.2,'딸기 요거트'],['요거트','꿀',2.3,'꿀 요거트'],['요거트','과자',1.8,'요거트에 바삭한 과자'],['요거트','우유',1.4],['요거트','초코',1.4],
 ['바닐라','커피',2.3,'아포가토 느낌'],['바닐라','과일',1.6],['바닐라','초코',1.6],['바닐라','과자',1.8,'아이스크림+과자 꿀조합'],['바닐라','탄산',1.8,'플로트 음료'],['차가운','과자',1.2],['팥','떡',2.2,'팥+떡 빙수 맛'],['팥','우유',1.8,'팥빙수 우유'],['팥','바닐라',1.6],
 ['커피','우유',2.2,'라떼 조합'],['커피','초코',1.6,'모카 조합'],['커피','바닐라',2.3],['커피','빵',1.4],['차','우유',1.8,'밀크티'],['마시멜로','초코',2.2,'초코+마시멜로'],['꿀','버터',2.2,'허니버터'],['버터','빵',1.6],['잼','빵',2],['크림','빵',1.6],['딸기','크림',2,'딸기 크림'],['과일','크림',1.6],
@@ -71,15 +71,15 @@ function dishType(ps){const c=ps.map(p=>p.category),has=k=>c.includes(k),tg=ps.f
  if(['frozen','hot','ready'].some(has)||tg.includes('국물'))return 'hot';
  return 'snack';}
 // 두 재료의 궁합: 태그 궁합표 → 맛 계열 표 → 모르면 '무난'
-function pairOf(a,b){let tv=[],msg=null;
- for(const x of a.tags)for(const y of b.tags){const e=TP[x+'|'+y];if(e){tv.push(e[0]);if(e[1]&&(!msg||Math.abs(e[0])>Math.abs(msg[0])))msg=[e[0],e[1]];}}
+function pairOf(a,b){let tv=[],msg=null,top=null;
+ for(const x of a.tags)for(const y of b.tags){const e=TP[x+'|'+y];if(e){tv.push(e[0]);if(!top||e[0]>top[0])top=e;if(e[1]&&(!msg||Math.abs(e[0])>Math.abs(msg[0])))msg=[e[0],e[1]];}}
  const A=families(a),B=families(b);let fv=[];
  for(const x of A)for(const y of B)fv.push(x===y?0.7:(SYN[x+'|'+y]??0.1));
  let v;
  if(tv.length){const mx=Math.max(...tv),mn=Math.min(...tv);v=mn<-1?mn*0.8+mx*0.2:mx;if(fv.length){const fw=Math.min(...fv);if(fw<=-1.6&&v>0)v=v*0.5+fw*0.5;}}
  else if(fv.length){const best=Math.max(...fv),worst=Math.min(...fv);v=best*0.6+worst*0.4;}
  else v=0.1;
- return {v,msg};}
+ return {v,msg,top};}
 // steps: [{productId, action, value?, ideal?}]
 function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonus}){
  const P=Object.fromEntries(db.products.map(p=>[p.id,p]));
@@ -87,11 +87,12 @@ function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonu
  const notes=[],goods=[];steps=steps||[];
  const type=dishType(ps.length?ps:[{category:'snack',tags:[]}]),T=TYPES[type];
  // 궁합: 재료 쌍마다 계산
- let pair=0,pn=0,clash=0,best=null;
+ let pair=0,pn=0,clash=0,best=null;const gp=[];
  for(let i=0;i<ps.length;i++)for(let j=i+1;j<ps.length;j++){
    if(ps[i].id===ps[j].id){pair+=0.5;pn++;continue;}
    const r=pairOf(ps[i],ps[j]);pair+=r.v;pn++;if(r.v<=-1)clash++;
    if(r.msg&&(!best||r.msg[0]>best[0]))best=r.msg;
+   if(r.top&&r.top[0]>=1.6&&r.v>=1.2)gp.push([r.top[2],r.top[3],r.top[1]||`${r.top[2]}+${r.top[3]}`,ps[i].id,ps[j].id]);
    if(r.v<=-1.2&&r.msg)notes.push(r.msg[1]);}
  if(best&&best[0]>=1.6)goods.push(best[1]);
  const avgPair=pn?pair/pn:0;
@@ -167,7 +168,7 @@ function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonu
  const bonus=bonuses.reduce((a,b)=>a+b[1],0);
  const sum=Math.max(0,Math.round(base*fitc+bonus));
  const grade=sum>=115?'SSS':sum>=105?'SS':sum>=92?'S':sum>=80?'A':sum>=65?'B':sum>=50?'C':'D';
- return {total:sum,base,grade,bonuses,type,typeName:T.n,goods,avgPair:+avgPair.toFixed(2),parts:{taste:+taste.toFixed(1),synergy:+synergy.toFixed(1),rule:+rule.toFixed(1),value:+value.toFixed(1),craft:+craft.toFixed(1),bonus,fit:fitc},price:total,notes};
+ return {total:sum,base,grade,bonuses,goodPairs:gp,type,typeName:T.n,goods,avgPair:+avgPair.toFixed(2),parts:{taste:+taste.toFixed(1),synergy:+synergy.toFixed(1),rule:+rule.toFixed(1),value:+value.toFixed(1),craft:+craft.toFixed(1),bonus,fit:fitc},price:total,notes};
 }
 root.GioScore={score,FAM,SYN,TP,dishType,pairOf};
 if(typeof module!=='undefined')module.exports=root.GioScore;
