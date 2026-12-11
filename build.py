@@ -1,6 +1,6 @@
 import json
 s=open('src/proto.tpl.html').read()
-db=json.load(open('db/gio_db_v0.3.json'))
+db=json.load(open('db/gio_db_v0.4.json'))
 slim={"categories":[{"id":c["id"],"name":c["name"]} for c in db["categories"]],"actions":[{"id":a["id"],"name":a["name"]} for a in db["actions"]],
 "products":[{k:p[k] for k in ["id","name","category","price","tags","allowedActions"]} for p in db["products"]],
 "recipes":[{k:r[k] for k in ["id","name","desc","ingredients"]} for r in db["recipes"]],"customers":db["customers"]}
