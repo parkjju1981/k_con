@@ -10,12 +10,12 @@ open('index.html','w').write(t)
 # 개발자용 일러스트 갤러리 (gallery.html): img/ 폴더의 그림을 이름과 함께 크게 보기
 import os
 prog=json.load(open('src/progress.json'))
-groups=[('메인·계산대·맛 표정',[]),('손님 일러스트',[]),('손님 SD (매장용)',[]),('앨범: 손님 고비',[]),('앨범: 리트·메트',[])]
+groups=[('메인·계산대·맛 표정',[]),('손님 일러스트',[]),('손님 SD (매장용)',[]),('앨범: 손님 특별 주문',[]),('앨범: 리트·메트',[])]
 names={}
 for cid,c in prog['cus'].items():
     names[cid]=c['name']+' · '+c['who']
     names['sd_'+cid+'_f']=c['name']+' SD 앞모습'; names['sd_'+cid+'_b']=c['name']+' SD 뒷모습'
-    for i,g in enumerate(c['g']): names['al_%s_%d'%(cid,i+1)]='%s Lv%d 고비 「%s」 — %s'%(c['name'],(i+1)*3,g['illu'],g['scene'])
+    for i,g in enumerate(c['g']): names['al_%s_%d'%(cid,i+1)]='%s Lv%d 특별 주문 「%s」 — %s'%(c['name'],(i+1)*3,g['illu'],g['scene'])
 for r in prog['rm']: names[r['id']]='리트·메트 「%s」 — 조건: %s'%(r['name'],r['need'])
 allimg=sorted(f for f in os.listdir('img') if f.lower().endswith(('.jpg','.png','.webp')))
 for f in allimg:
