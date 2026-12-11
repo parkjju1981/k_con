@@ -15,6 +15,7 @@ names={}
 for cid,c in prog['cus'].items():
     names[cid]=c['name']+' · '+c['who']
     names['sd_'+cid+'_f']=c['name']+' SD 앞모습'; names['sd_'+cid+'_b']=c['name']+' SD 뒷모습'
+    names['al_%s_0'%cid]='%s 첫 만남 — %s'%(c['name'],c.get('first',{}).get('scene',''))
     for i,g in enumerate(c['g']): names['al_%s_%d'%(cid,i+1)]='%s Lv%d 특별 주문 「%s」 — %s'%(c['name'],(i+1)*3,g['illu'],g['scene'])
 for r in prog['rm']: names[r['id']]='리트·메트 「%s」 — 조건: %s'%(r['name'],r['need'])
 allimg=sorted(f for f in os.listdir('img') if f.lower().endswith(('.jpg','.png','.webp')))
@@ -22,7 +23,7 @@ for f in allimg:
     k=f.rsplit('.',1)[0]
     g=1 if k.startswith('cus_') else 2 if k.startswith('sd_') else 3 if k.startswith('al_') else 4 if k.startswith('rm') else 0
     groups[g][1].append((f,names.get(k,k)))
-want=[('al_%s_%d'%(cid,i),names['al_%s_%d'%(cid,i)]) for cid in prog['cus'] for i in (1,2,3)]+[(r['id'],names[r['id']]) for r in prog['rm']]+[('sd_%s_%s'%(cid,s),names['sd_%s_%s'%(cid,s)]) for cid in prog['cus'] for s in 'fb']
+want=[('al_%s_%d'%(cid,i),names['al_%s_%d'%(cid,i)]) for cid in prog['cus'] for i in (0,1,2,3)]+[(r['id'],names[r['id']]) for r in prog['rm']]+[('sd_%s_%s'%(cid,s),names['sd_%s_%s'%(cid,s)]) for cid in prog['cus'] for s in 'fb']
 have={f.rsplit('.',1)[0] for f in allimg}
 missing=[n for k,n in want if k not in have]
 import html as H
