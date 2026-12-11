@@ -4,7 +4,7 @@ db=json.load(open('db/gio_db_v0.4.json'))
 slim={"categories":[{"id":c["id"],"name":c["name"]} for c in db["categories"]],"actions":[{"id":a["id"],"name":a["name"]} for a in db["actions"]],
 "products":[{k:p[k] for k in ["id","name","category","price","tags","allowedActions"]} for p in db["products"]],
 "recipes":[{k:r[k] for k in ["id","name","desc","ingredients"]} for r in db["recipes"]],"customers":db["customers"]}
-t=s.replace('__DB__',json.dumps(slim,ensure_ascii=False)).replace('__CHARS__',open('src/chars.json').read()).replace('__SCORING__',open('src/scoring.js').read()).replace('__FOOD__',open('src/food.js').read()).replace('__PROG__',open('src/progress.json').read())
+t=s.replace('__DB__',json.dumps(slim,ensure_ascii=False)).replace('__CHARS__',open('src/chars.json').read()).replace('__SCORING__',open('src/scoring.js').read()).replace('__FOOD__',open('src/food.js').read()).replace('__PROG__',open('src/progress.json').read()).replace('__UNL__',open('src/unlock.json').read())
 open('index.html','w').write(t)
 
 # 개발자용 일러스트 갤러리 (gallery.html): img/ 폴더의 그림을 이름과 함께 크게 보기
