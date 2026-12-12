@@ -1,5 +1,5 @@
 // 지오지오컴퍼니 점수 엔진 v0.35 (v0.3 + 샐러드 종류, 건강 궁합, 가성비 완화, 메인 기준 예산)
-const ACTN={pour:'물 붓기',micro:'전자레인지',tear:'찢어 넣기',top:'토핑',mix:'섞기',wait:'기다리기',cut:'자르기',squeeze:'짜 넣기',spread:'바르기',boil:'끓이기',fry:'굽기',ice:'얼음 넣기'};
+const ACTN={place:'담기',pour:'물 붓기',micro:'전자레인지',tear:'찢어 넣기',top:'토핑',mix:'섞기',wait:'기다리기',cut:'자르기',squeeze:'짜 넣기',spread:'바르기',boil:'끓이기',fry:'굽기',ice:'얼음 넣기'};
 function jo(w,a,b){const c=(w||'').trim().slice(-1).charCodeAt(0);if(c>=0xAC00&&c<=0xD7A3)return w+((c-0xAC00)%28?a:b);return w+b}
 // 총점 100 = 맛 30 + 궁합 25 + 규칙 15 + 가성비 15 + 제작난이도 15 (+ 보너스, 손님 만족 배수)
 // v0.3: 요리 종류(라면·밥·뜨거운 요리·빵·디저트·음료·간식)를 먼저 판정해 종류마다 필요한 조리와 기준이 다름
@@ -86,6 +86,16 @@ function pairOf(a,b){let tv=[],msg=null,top=null;
  else v=0.1;
  return {v,msg,top};}
 // steps: [{productId, action, value?, ideal?}]
+
+// v0.36 양(portion): 재료 무게 단위 → 손님마다 좋아하는 양이 다름
+const PW={ramen_cup:1,ramen_bag:1.2,lunchbox:1.3,kimbap_roll:1,kimbap_tri:.7,ready:1,frozen:1,hot:.8,bread:.8,sandwich:.9,protein:.6,cheese:.3,sauce:.1,snack:.5,sweet:.5,icecream:.6,fruit:.5,milk:.3,drink:.2,coffee:.2,water:0};
+const PORT={cus_01:[1,2.4,4,0,'한별','체구가 작아서 다 못 먹겠어요'],cus_05:[.8,2,5,0,'수아','다이어트 중인데 너무 많아요'],cus_07:[1.2,2.8,3,0,'지우&엄마','지우가 반도 못 먹었어요'],cus_09:[1.5,3,3,0,'덕배 할아버지','허허, 양이 너무 많구먼'],cus_03:[1.3,3,3,0,'서진','야근 중이라 조금 무거워요'],cus_11:[1.2,3,3,0,'은호','배가 불러서 남겼어요'],cus_02:[1.8,3.5,3,0,'도윤','점심엔 조금 과해요'],cus_06:[1.5,3.5,2,0,'에밀리','이렇게 많이요? 놀라워요'],cus_04:[2.2,4.5,2,1,'태오','단백질은 많을수록 좋아요'],cus_08:[2.2,5,1,1,'민혁','야식은 푸짐해야죠'],cus_10:[2.6,5,1,1,'하준&유나','둘이 나눠 먹기 딱 좋아요'],cus_12:[2.2,5,1,1,'레오','풍성한 한 상, 좋네요']};
+function portion(ps){return +ps.reduce((a,p)=>a+(PW[p.category]??.6),0).toFixed(1)}
+function portionBonus(ps,customer){const u=portion(ps);if(ps.length<1)return null;const c=customer&&PORT[customer.id]||[1.3,4,2,0,'','양이 너무 많아요'];const [lo,hi,pen,big,nm,msg]=c;const who=nm?nm+': ':'';
+ if(u>hi){const v=-Math.min(10,Math.round((u-hi)*pen*1.5+1));return [`${who}양 많음, ${msg}`,v,u]}
+ if(u<lo)return [`${who}양이 조금 적어요`,big?-4:-2,u];
+ if(big){const v=Math.min(5,2+Math.round((u-lo)*1.2));return [`${who}양이 푸짐해서 좋아요`,v,u]}
+ return [`${who}양이 딱 알맞아요`,u<=(lo+hi)/2+.3?3:2,u]}
 function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonus,spentMain,spentAll}){
  const P=Object.fromEntries(db.products.map(p=>[p.id,p]));
  const ps=items.map(id=>P[id]).filter(Boolean);
@@ -129,7 +139,7 @@ function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonu
  let rule=15;let lastOrder=0,outOfOrder=0;
  const acts=new Set(steps.map(s=>s.action));
  for(const st of steps){const o=ORDER[st.action]||3;if(o+1<lastOrder)outOfOrder++;lastOrder=Math.max(lastOrder,o);
-   const p=P[st.productId];if(p&&p.allowedActions&&!p.allowedActions.includes(st.action)&&!['mix','wait'].includes(st.action)&&!BAD.some(b=>b[0](p,st.action))){rule-=2;notes.push(`${p.name}에는 ‘${ACTN[st.action]||st.action}’ 동작이 어울리지 않아요`);}
+   const p=P[st.productId];if(p&&p.allowedActions&&!p.allowedActions.includes(st.action)&&!['mix','wait','place'].includes(st.action)&&!BAD.some(b=>b[0](p,st.action))){rule-=2;notes.push(`${p.name}에는 ‘${ACTN[st.action]||st.action}’ 동작이 어울리지 않아요`);}
    for(const [f,pen,msg] of BAD)if(p&&f(p,st.action)){rule-=pen;notes.push(msg);}}
  rule-=outOfOrder*2;
  const needs=ps.filter(p=>['ramen_cup','ramen_bag'].includes(p.category)||(p.tags.includes('국물')&&p.allowedActions.includes('pour')));
@@ -167,6 +177,7 @@ function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonu
  if(customer){const want=customer.likes;const hits=want.filter(t=>ps.some(p=>p.tags.includes(t))).length;
    if(hits){bonuses.push([`미션 ${customer.name} 취향 ${hits}개 맞춤`,Math.min(12,hits*4)]);if(ratio<=1&&ratio>=0.4&&!(spentAll>budget))bonuses.push(['미션 예산 알뜰하게',3]);}
    else{fitc=0.85;notes.push(`${customer.name} 손님 취향과 맞지 않아요`);}}
+ {const pb=portionBonus(ps,customer);if(pb)bonuses.push([pb[0],pb[1]]);}
  // v0.35 예산은 메인 요리 기준: 메인이 예산을 넘으면 감점, 곁들임까지 합쳐 넘으면 안내만
  if(budget&&budget<99999){if(total>budget)bonuses.push([`메인 재료가 예산 초과 ${(total-budget).toLocaleString()}원`,-Math.max(3,Math.min(20,Math.round((total-budget)/budget*80)))]);
    else if(spentAll>budget)notes.push(`곁들임까지 합치면 예산을 ${(spentAll-budget).toLocaleString()}원 넘었어요 (점수는 메인 기준)`);}
@@ -176,9 +187,9 @@ function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonu
  const bonus=bonuses.reduce((a,b)=>a+b[1],0);
  const sum=Math.max(0,Math.round(base*fitc+bonus));
  const grade=sum>=115?'SSS':sum>=105?'SS':sum>=92?'S':sum>=80?'A':sum>=65?'B':sum>=50?'C':'D';
- return {total:sum,base,grade,bonuses,goodPairs:gp,type,typeName:T.n,goods,avgPair:+avgPair.toFixed(2),parts:{taste:+taste.toFixed(1),synergy:+synergy.toFixed(1),rule:+rule.toFixed(1),value:+value.toFixed(1),craft:+craft.toFixed(1),bonus,fit:fitc},price:total,notes};
+ return {portion:portion(ps),total:sum,base,grade,bonuses,goodPairs:gp,type,typeName:T.n,goods,avgPair:+avgPair.toFixed(2),parts:{taste:+taste.toFixed(1),synergy:+synergy.toFixed(1),rule:+rule.toFixed(1),value:+value.toFixed(1),craft:+craft.toFixed(1),bonus,fit:fitc},price:total,notes};
 }
 function isBad(p,a){return BAD.some(b=>b[0](p,a));}
-root.GioScore={score,FAM,SYN,TP,dishType,pairOf,isBad};
+root.GioScore={score,FAM,SYN,TP,dishType,pairOf,isBad,portion,PORT};
 if(typeof module!=='undefined')module.exports=root.GioScore;
 })(typeof window!=='undefined'?window:globalThis);
