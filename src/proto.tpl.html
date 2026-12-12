@@ -1767,7 +1767,7 @@ renderTray();
 const SB_URL='https://xnnjxaddnpkstrlbtntp.supabase.co',SB_KEY='sb_publishable_pwbmR7IA30sqBP8xZbFV-g_tdxhFQJf',GAME_URL='https://parkjju1981.github.io/k_con/';
 let sb=null,me_user=null,sbProv={},authTouched=false;
 const lsg=k=>{try{return localStorage.getItem(k)}catch(_){return null}},lss=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(_){}};
-function authShow(w,auto){if(auto&&authTouched)return;if(!auto)authTouched=true;for(const b of ['loginBox','nickBox','readyBox'])$(b).hidden=b!==w;if(w==='readyBox'){const n=lsg('gio-nick');$('hello').textContent=n?`${n}님, 어서 오세요!`:'어서 오세요!';$('lgOut').textContent=me_user?'로그아웃':'로그인하러 가기';renderTtl()}if(w==='nickBox'){$('nickSet').value=lsg('gio-nick')||'';setTimeout(()=>$('nickSet').focus(),50)}}
+function authShow(w,auto){if(auto&&authTouched)return;if(!auto)authTouched=true;for(const b of ['loginBox','nickBox','readyBox'])$(b).hidden=b!==w;if(w==='readyBox'){const n=lsg('gio-nick');$('hello').textContent=n?`${n}님, 어서 오세요!`:'어서 오세요!';$('lgOut').textContent=me_user?'로그아웃':'로그인하러 가기';renderTtl()}if(w==='nickBox'){const md=(me_user&&me_user.user_metadata)||{};$('nickSet').value=lsg('gio-nick')||String(md.nickname||md.name||md.full_name||md.preferred_username||'').trim().slice(0,12);setTimeout(()=>$('nickSet').focus(),50)}}
 function loadSB(){return new Promise((ok,no)=>{if(window.supabase)return ok();const t=document.createElement('script');t.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';t.onload=ok;t.onerror=no;document.head.appendChild(t);setTimeout(no,7000)})}
 async function initAuth(){
  const offline=()=>{$('lgKakao').disabled=$('lgGoogle').disabled=true;$('lgNote').textContent='로그인은 게임 웹 주소에서 쓸 수 있어요. 지금은 게스트로 즐겨 주세요';};
@@ -1782,7 +1782,7 @@ async function loadProfile(){const {data,error}=await sb.from('profiles').select
  if(error){console.warn('profiles',error);$('lgNote').textContent=(error.code==='PGRST205'||error.code==='42P01'?'서버에 profiles 테이블이 안 보여요':'프로필을 불러오지 못했어요')+` [${error.code||''} ${error.message||''}]`.slice(0,140)+' · 게스트로 먼저 즐겨 주세요';me_user=null;authShow('loginBox');return}
  if(data&&data.nickname){lss('gio-nick',data.nickname);lss('gio-guest',null);authShow('readyBox');flushPending()}else authShow('nickBox')}
 async function login(p){if(!sb)return;if(sbProv&&sbProv[p]===false){$('lgNote').textContent=(p==='kakao'?'카카오':'구글')+' 로그인은 준비 중이에요. 곧 열릴 거예요!';return}
- const {error}=await sb.auth.signInWithOAuth({provider:p,options:{redirectTo:location.origin+location.pathname}});if(error)$('lgNote').textContent='로그인을 시작하지 못했어요: '+error.message}
+ const {error}=await sb.auth.signInWithOAuth({provider:p,options:Object.assign({redirectTo:location.origin+location.pathname},p==='kakao'?{scopes:'profile_nickname profile_image'}:{})});if(error)$('lgNote').textContent='로그인을 시작하지 못했어요: '+error.message}
 $('lgKakao').onclick=()=>login('kakao');$('lgGoogle').onclick=()=>login('google');
 $('lgGuest').onclick=()=>{me_user=null;lss('gio-guest','1');lsg('gio-nick')?authShow('readyBox'):authShow('nickBox')};
 $('nickOk').onclick=async()=>{const n=$('nickSet').value.trim();$('nickErr').textContent='';
