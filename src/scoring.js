@@ -1,4 +1,6 @@
-// 지오지오컴퍼니 점수 엔진 v0.3 (v0.31)
+// 지오지오컴퍼니 점수 엔진 v0.35 (v0.3 + 샐러드 종류, 건강 궁합, 가성비 완화, 메인 기준 예산)
+const ACTN={pour:'물 붓기',micro:'전자레인지',tear:'찢어 넣기',top:'토핑',mix:'섞기',wait:'기다리기',cut:'자르기',squeeze:'짜 넣기',spread:'바르기',boil:'끓이기',fry:'굽기',ice:'얼음 넣기'};
+function jo(w,a,b){const c=(w||'').trim().slice(-1).charCodeAt(0);if(c>=0xAC00&&c<=0xD7A3)return w+((c-0xAC00)%28?a:b);return w+b}
 // 총점 100 = 맛 30 + 궁합 25 + 규칙 15 + 가성비 15 + 제작난이도 15 (+ 보너스, 손님 만족 배수)
 // v0.3: 요리 종류(라면·밥·뜨거운 요리·빵·디저트·음료·간식)를 먼저 판정해 종류마다 필요한 조리와 기준이 다름
 //       (디저트·음료는 물·전자레인지 없이도 만점 가능), 재료 이름표(태그) 단위 궁합표 + 맛 계열 궁합표 2단,
@@ -39,6 +41,7 @@ function t(a,b,v,m){TP[a+'|'+b]=[v,m,a,b];TP[b+'|'+a]=[v,m,a,b];}
 ['소시지','떡',1.8,'소떡소떡'],['마요','참치',2.2,'참치마요'],['달걀','밥',2,'달걀밥'],['김','밥',2],['짜장','치즈',1.6],['짜장','달걀',1.8,'짜장에 달걀'],['짜장','매운',1.4],['매운','우유',1.3,'매운맛을 우유로 달래기'],['매운','달걀',1.6],['매운','마요',1.6],['카레','밥',2.2],['카레','치즈',1.8],['카레','돈까스',2.2,'카츠카레'],['돈까스','밥',1.8],
 ['고구마','우유',1.8,'고구마 라떼'],['고구마','치즈',1.8],['옥수수','치즈',2.2,'콘치즈'],['옥수수','마요',1.8],['탄산','치킨',2,'치킨엔 탄산'],['탄산','피자',2],['탄산','튀김',1.6],['레몬','탄산',1.6],['민트','초코',1.4,'민초 (호불호!)'],
 ['어묵','국물',1.8],['우동','튀김',1.8,'튀김 우동'],['토마토','치즈',2,'토마토+치즈'],['햄','치즈',1.8],['햄','달걀',1.8],['참치','밥',1.6],['불고기','치즈',1.6],['만두','국물',1.8],['만두','매운',1.4],['명란','마요',2,'명란마요'],['명란','밥',1.8],['게맛살','마요',2],
+['야채','닭',2.1,'닭가슴살 샐러드는 정석'],['야채','달걀',1.9,'샐러드엔 달걀'],['닭','달걀',1.5,'단백질 듬뿍'],['건강','단백질',1.8,'건강 한 끼'],['건강','달걀',1.6],['야채','단백질',1.8],['야채','과일',1.4,'과일 샐러드 느낌'],['야채','바나나',1.4],['건강','바나나',1.3,'가벼운 건강 간식'],['야채','마요',1.7,'샐러드에 마요'],['야채','새콤',1.6],['야채','참치',1.8,'참치 샐러드'],['야채','햄',1.4],['야채','치즈',1.5],['야채','고구마',1.6],['닭','고구마',1.6,'다이어트 정석'],['단백질','우유',1.3],['바나나','달걀',1.2],['바나나','단백질',1.4,'운동 후 간식'],
 ['커피','국물',-2.6,'커피와 국물은 상극'],['탄산','우유',-2,'탄산과 우유는 배탈 조합'],['요거트','국물',-2.6,'요거트에 국물…'],['요거트','김치',-1.8],['요거트','짜장',-2.2],['민트','매운',-1.6],['민트','국물',-2.2],['초코','김치',-2.2,'초코와 김치…'],['초코','국물',-2.2],['초코','참치',-2.2],['초코','짜장',-2],
 ['딸기','김치',-2.2],['딸기','매운',-1.2],['딸기','참치',-2.2],['바나나','김치',-2.2],['바나나','국물',-2],['커피','김치',-2.2],['커피','매운',-1.4],['과일','짜장',-1.8],['마요','초코',-1.6],['마요','딸기',-1.8],['탄산','국물',-2],['우유','김치',-1.4],['우유','짜장',-1.2],['아이스','국물',-2]
 ].forEach(x=>t(...x));
@@ -50,6 +53,7 @@ const TYPES={
  bake:{n:'빵 요리',heat:'ok',acts:['spread','top','cut','micro','squeeze','tear'],tgt:2,sweetOK:true},
  dessert:{n:'디저트',heat:'none',acts:['top','mix','cut','squeeze','spread','ice','tear'],tgt:2,sweetOK:true},
  drink:{n:'음료',heat:'none',acts:['ice','mix','squeeze','pour'],tgt:2,sweetOK:true},
+ salad:{n:'샐러드 한 끼',heat:'none',acts:['tear','top','mix','squeeze','cut','spread'],tgt:2,sweetOK:false},
  snack:{n:'간식',heat:'ok',acts:['tear','top','mix','squeeze','spread','cut','micro'],tgt:2,sweetOK:true}};
 const ORDER={tear:1,cut:1,pour:2,boil:2,wait:3,micro:4,fry:4,top:5,spread:5,squeeze:5,mix:6,ice:6};
 const BAD=[ // [조건, 감점, 메시지]
@@ -66,6 +70,7 @@ function dishType(ps){const c=ps.map(p=>p.category),has=k=>c.includes(k),tg=ps.f
  if(c.every(x=>['drink','milk','coffee','water'].includes(x)))return 'drink';
  const sw=ps.filter(p=>SWEETC.includes(p.category)||(p.category==='snack'&&p.tags.includes('달콤'))).length;
  if(has('icecream')||tg.includes('요거트')||sw>=Math.ceil(ps.length*0.6))return 'dessert';
+ if(tg.includes('야채')&&ps.some(p=>p.tags.some(x=>['닭','달걀','단백질','참치','햄','고기','소시지','치즈'].includes(x)))&&!['bread','sandwich','frozen','hot','lunchbox','kimbap_tri','kimbap_roll'].some(has)&&!tg.includes('밥')&&!tg.includes('국물'))return 'salad';
  if(tg.includes('밥')||['lunchbox','kimbap_tri','kimbap_roll'].some(has))return 'rice';
  if(has('bread')||has('sandwich'))return 'bake';
  if(['frozen','hot','ready'].some(has)||tg.includes('국물'))return 'hot';
@@ -81,7 +86,7 @@ function pairOf(a,b){let tv=[],msg=null,top=null;
  else v=0.1;
  return {v,msg,top};}
 // steps: [{productId, action, value?, ideal?}]
-function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonus}){
+function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonus,spentMain,spentAll}){
  const P=Object.fromEntries(db.products.map(p=>[p.id,p]));
  const ps=items.map(id=>P[id]).filter(Boolean);
  const notes=[],goods=[];steps=steps||[];
@@ -96,11 +101,11 @@ function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonu
    if(r.v<=-1.2&&r.msg)notes.push(r.msg[1]);}
  if(best&&best[0]>=1.6)goods.push(best[1]);
  const avgPair=pn?pair/pn:0;
- const pairQ=clamp((avgPair+0.4)/2.5,0,1);
+ const pairQ=clamp((avgPair+0.45)/2.5,0,1);
  const cx=ps.length<=1?0.6:ps.length===2?0.82:ps.length===3?0.95:1; // 재료 2개짜리는 간단한 조합
  // 역할 균형: 종류마다 필요한 역할
  const famAll=ps.map(families);const hasF=f=>famAll.some(a=>a.some(x=>f.includes(x)));
- const roles=T.sweetOK&&type!=='bake'?[hasF(['sweet','rich','cold']),hasF(['fruity','sour','fresh','bitter']),hasF(['crunchy','carb','rich']),hasF(['cold','fizzy','sweet'])]
+ const roles=type==='salad'?[hasF(['fresh']),hasF(['protein']),hasF(['rich','sour','salty','sweet','fruity']),hasF(['crunchy','carb','fruity','rich'])]:T.sweetOK&&type!=='bake'?[hasF(['sweet','rich','cold']),hasF(['fruity','sour','fresh','bitter']),hasF(['crunchy','carb','rich']),hasF(['cold','fizzy','sweet'])]
    :[hasF(['carb','soup']),hasF(['protein']),hasF(['spicy','rich','salty','sour','sweet']),hasF(['crunchy','fresh','mild','rich'])];
  const rc=roles.filter(Boolean).length;
  let harmony=ps.length<=1?0.3:clamp(rc/3,0,1);
@@ -119,12 +124,12 @@ function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonu
  if(cq.length){const q=cq.reduce((a,b)=>a+b,0)/cq.length;taste*=0.5+0.5*q;}
  if(clash){taste*=Math.max(0.45,1-clash*0.18);notes.push(`안 어울리는 재료 조합이 ${clash}쌍 있어요`);}
  // 2) 궁합 25
- let synergy=ps.length<2?4:25*Math.pow(pairQ,1.4)*cx;
+ let synergy=ps.length<2?4:25*Math.pow(pairQ,1.25)*cx;
  // 3) 규칙 15
  let rule=15;let lastOrder=0,outOfOrder=0;
  const acts=new Set(steps.map(s=>s.action));
  for(const st of steps){const o=ORDER[st.action]||3;if(o+1<lastOrder)outOfOrder++;lastOrder=Math.max(lastOrder,o);
-   const p=P[st.productId];if(p&&p.allowedActions&&!p.allowedActions.includes(st.action)&&!['mix','wait'].includes(st.action)){rule-=2;notes.push(`${p.name}에는 '${st.action}'을 할 수 없어요`);}
+   const p=P[st.productId];if(p&&p.allowedActions&&!p.allowedActions.includes(st.action)&&!['mix','wait'].includes(st.action)&&!BAD.some(b=>b[0](p,st.action))){rule-=2;notes.push(`${p.name}에는 ‘${ACTN[st.action]||st.action}’ 동작이 어울리지 않아요`);}
    for(const [f,pen,msg] of BAD)if(p&&f(p,st.action)){rule-=pen;notes.push(msg);}}
  rule-=outOfOrder*2;
  const needs=ps.filter(p=>['ramen_cup','ramen_bag'].includes(p.category)||(p.tags.includes('국물')&&p.allowedActions.includes('pour')));
@@ -133,14 +138,14 @@ function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonu
  if(nood.length&&acts.has('pour')&&!acts.has('wait')){rule-=4;notes.push('면이 익을 때까지 기다리지 않았어요');}
  const frozen=ps.filter(p=>p.category==='frozen');
  if(frozen.length&&!acts.has('micro')&&!acts.has('fry')){rule-=6;notes.push('냉동식품을 데우지 않았어요');}
- if(T.heat==='none'&&acts.has('micro')&&!ps.some(p=>p.allowedActions.includes('micro'))){rule-=3;notes.push(`${T.n}는 데우지 않아도 돼요`);}
+ if(T.heat==='none'&&acts.has('micro')&&!ps.some(p=>p.allowedActions.includes('micro'))){rule-=3;notes.push(`${jo(T.n,'은','는')} 데우지 않아도 돼요`);}
  if(ps.length>=2&&!['mix','micro','pour','top','spread','squeeze','ice'].some(a=>acts.has(a)))rule-=2;
  rule=clamp(rule,0,15);
  // 4) 가성비 15
- const total=ps.reduce((a,p)=>a+p.price,0);
+ const total=spentMain!=null?spentMain:ps.reduce((a,p)=>a+p.price,0);
  const ratio=budget?total/budget:0.6;
  let value=ratio>1?0:ratio<0.4?15*(0.6+ratio):ratio<=0.75?15:15*(1-(ratio-0.75)*1.8);
- value*=Math.pow(clamp((taste+synergy)/55,0.15,1),1.5);
+ value*=0.7+0.3*clamp((taste+synergy)/50,0,1); // v0.35: 맛·궁합이 조금 낮아도 가성비가 무너지지 않게
  // 5) 제작난이도 15: 그 요리 종류에 맞는 손질을 했는지 (디저트에 전자레인지는 필요 없음)
  const fit=[...acts].filter(a=>T.acts.includes(a)).length;
  const diff=clamp(0.2+0.55*Math.min(1,fit/T.tgt)+0.25*Math.min(1,steps.length/(ps.length+2)),0,1);
@@ -160,8 +165,11 @@ function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonu
  if(!known&&ps.length>=3&&!clash){if(avgPair>=1.3)bonuses.push(['숨은 꿀조합 발견?!',6]);else if(avgPair>=0.7)bonuses.push(['새로운 조합 도전',3]);}
  let fitc=1;
  if(customer){const want=customer.likes;const hits=want.filter(t=>ps.some(p=>p.tags.includes(t))).length;
-   if(hits){bonuses.push([`미션 ${customer.name} 취향 ${hits}개 맞춤`,Math.min(12,hits*4)]);if(ratio<=1&&ratio>=0.4)bonuses.push(['미션 예산 알뜰하게',3]);}
+   if(hits){bonuses.push([`미션 ${customer.name} 취향 ${hits}개 맞춤`,Math.min(12,hits*4)]);if(ratio<=1&&ratio>=0.4&&!(spentAll>budget))bonuses.push(['미션 예산 알뜰하게',3]);}
    else{fitc=0.85;notes.push(`${customer.name} 손님 취향과 맞지 않아요`);}}
+ // v0.35 예산은 메인 요리 기준: 메인이 예산을 넘으면 감점, 곁들임까지 합쳐 넘으면 안내만
+ if(budget&&budget<99999){if(total>budget)bonuses.push([`메인 재료가 예산 초과 ${(total-budget).toLocaleString()}원`,-Math.max(3,Math.min(20,Math.round((total-budget)/budget*80)))]);
+   else if(spentAll>budget)notes.push(`곁들임까지 합치면 예산을 ${(spentAll-budget).toLocaleString()}원 넘었어요 (점수는 메인 기준)`);}
  if(elapsedSec!=null){if(elapsedSec<=90)bonuses.push(['스피드 조리',3]);else if(elapsedSec<=150)bonuses.push(['빠른 조리',1]);else if(elapsedSec>240)bonuses.push(['너무 오래 걸렸어요',-3]);}
  for(const b of (extraBonus||[]))bonuses.push(b);
  for(const b of cookB)bonuses.push(b);
@@ -170,6 +178,7 @@ function score(db,{items,steps,budget,customer,knownRecipes,elapsedSec,extraBonu
  const grade=sum>=115?'SSS':sum>=105?'SS':sum>=92?'S':sum>=80?'A':sum>=65?'B':sum>=50?'C':'D';
  return {total:sum,base,grade,bonuses,goodPairs:gp,type,typeName:T.n,goods,avgPair:+avgPair.toFixed(2),parts:{taste:+taste.toFixed(1),synergy:+synergy.toFixed(1),rule:+rule.toFixed(1),value:+value.toFixed(1),craft:+craft.toFixed(1),bonus,fit:fitc},price:total,notes};
 }
-root.GioScore={score,FAM,SYN,TP,dishType,pairOf};
+function isBad(p,a){return BAD.some(b=>b[0](p,a));}
+root.GioScore={score,FAM,SYN,TP,dishType,pairOf,isBad};
 if(typeof module!=='undefined')module.exports=root.GioScore;
 })(typeof window!=='undefined'?window:globalThis);
