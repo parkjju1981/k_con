@@ -242,7 +242,7 @@ button.lg:disabled{opacity:.45;cursor:not-allowed}#nickSet{font:22px Jua,sans-se
 @keyframes waveL{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
 @keyframes waveR{from{transform:rotate(12deg)}to{transform:rotate(-14deg)}}
 .cf{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 2.4s linear forwards}
-@keyframes fall{to{transform:translateY(640px) rotate(720deg)}}
+@keyframes fall{0%{opacity:1}75%{opacity:1}to{transform:translateY(105vh) rotate(720deg);opacity:0}}
 .react .armL{transform-origin:72px 132px;animation:waveL .4s ease-in-out infinite alternate}.react .armR{transform-origin:128px 132px;animation:waveR .4s ease-in-out infinite alternate}
 /* 행사 띠 */
 .evbar{display:flex;gap:10px;overflow-x:auto;align-items:stretch;padding:12px;border-radius:20px;margin-top:12px;background:linear-gradient(100deg,#ff5f6d,#ff9a3c 30%,#ffd23f 55%,#3ad29f 80%,#4facfe)}
@@ -1104,9 +1104,40 @@ body[data-v=kitchen] .kitchen>.dev.mwd.act,body[data-v=kitchen] .kitchen>.dev.mi
 .frempty{text-align:center;padding:30px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}.frempty p{font-size:16px;line-height:1.5}
 .avsh .avo{background:#fff8ee!important;color:#3a2a1a!important;box-shadow:none!important;min-height:0!important;height:auto!important;font-family:inherit}.avsh .avo.on{background:#fff1de!important;border-color:#f08a24!important}
 .ndot[hidden]{display:none!important}
+/* v0.40 휴대폰 한 화면 고정 */
+@media (max-width:700px){
+ .wrap{height:100dvh;display:flex;flex-direction:column;overflow:hidden;box-sizing:border-box}
+ .wrap>.stage{flex:1 1 auto;min-height:0!important}
+ #steps{display:none!important}
+ body[data-v=kitchen] .stage{min-height:0!important}
+ body[data-v=kitchen] .kitchen{height:100%;box-sizing:border-box}
+ body[data-v=kitchen] .kitchen>.bowlwrap{flex:1 1 auto!important;height:auto!important;min-height:150px!important;max-height:300px}
+ body[data-v=kitchen] .kitchen>.dev{flex:none}
+}
+@media (max-width:700px){.map.street .sector{height:clamp(190px,calc(100dvh - 520px),274px)!important}}
+@media (max-width:700px){.picker .pevs{display:none!important}.picker{gap:6px!important;padding:8px 0!important}.mcard .art,.picker .mcard .art img{height:clamp(84px,calc(100dvh - 700px),150px)!important}.picker .cpnbox{padding:5px 8px!important;margin-top:0!important}}
+@media (max-width:700px){body[data-v=entrance] .wrap{padding-bottom:8px!important}}
+@media (max-width:700px) and (max-height:800px){.picker{gap:3px!important}.picker .mdots{margin:0!important}.picker .mhrow .hint{display:none}.picker h2{font-size:20px!important;margin:0!important}.mcard .ln{display:none}}
+
+/* v0.40 */
+.wcpn{display:none!important}
+.cpnb{font-family:Jua!important;font-size:15px!important;white-space:nowrap}.cpnb .ndot{position:absolute;top:-3px;right:-3px;margin:0}.cpnb.can{animation:none!important}
+.myav i{display:none!important}
+.qrow{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(340px,92%);margin:12px auto 4px}
+.qrow .qb{position:relative;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin:0!important;padding:8px 2px!important;min-height:64px;border:2px solid #eadfcd!important;border-radius:16px!important;background:#fff!important;color:#5a4a35!important;box-shadow:0 3px 0 #eadfcd!important;font-family:Jua!important;font-size:13px!important;line-height:1.1;animation:none}
+.qrow .qb b{font-size:24px;line-height:1}.qrow .qb small{display:none}
+.qrow .qb .ndot{position:absolute;top:4px;right:6px;margin:0}
+.qrow .qb.tutmini.first{border-color:#1fa59a!important;background:#e3f6f3!important;color:#137a71!important;animation:pulse 1.2s ease-in-out infinite}
+.qrow .qb.tutmini.first:after{font-size:12px}
+#readyBox #start{min-width:200px;min-height:56px;font-size:22px}
+.frme .frc{border-color:#f08a24!important;background:#fff4e6!important}
+.pgrid .prod.unlk .tag{order:3}.pgrid .prod.unlk::before{position:static!important;order:2;top:auto;right:auto;margin:1px 0;line-height:1.3}
+.kitchen .hintb{pointer-events:none}
+body[data-v=kitchen] .kitchen.noheat:not(.showheat) #ktabs{display:none!important}
+body[data-v=kitchen] .kitchen.noheat>.dev.mixd{order:3}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gShd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs></svg><div class="wrap">
 <div class="hud"><h1 style="display:flex;align-items:center;gap:8px"><span style="background:#fff;border:3px solid #652d90;border-radius:10px;padding:0 10px;font-family:Arial Black,Arial,sans-serif;font-weight:900;font-size:26px;letter-spacing:1px;box-shadow:inset 0 -5px 0 #a6ce39"><span style="color:#652d90">G</span><span style="color:#8cb82b">U</span></span>삼분식당</h1>
-<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" id="hBudget">예산 -</span><span class="chip daychip" id="hDay" hidden></span><span class="chip" id="hTime">0:00</span><button class="hbtn cpnb" id="cpnBtn" aria-label="쿠폰함">🎟<b>0</b></button><button class="hbtn" id="boardBtn"><svg viewBox="0 0 24 24"><path d="M6 3h12v4a6 6 0 0 1-12 0z" fill="#fff"/><path d="M6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3" stroke="#fff" stroke-width="2" fill="none"/><rect x="10" y="13" width="4" height="4" fill="#fff"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#fff"/></svg>수첩<i class="ndot" id="hudDot" hidden></i></button><button class="todbtn" id="todBtn" aria-label="시간대 바꾸기"></button><button class="todbtn" id="seaBtn" aria-label="계절 바꾸기"></button><button id="snd" aria-pressed="true">소리 켜짐</button></div></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" id="hBudget">예산 -</span><span class="chip daychip" id="hDay" hidden></span><span class="chip" id="hTime">0:00</span><button class="hbtn cpnb" id="cpnBtn" aria-label="쿠폰함">🎟 쿠폰<i class="ndot" id="cpnDot" hidden></i><b hidden>0</b></button><button class="hbtn" id="boardBtn"><svg viewBox="0 0 24 24"><path d="M6 3h12v4a6 6 0 0 1-12 0z" fill="#fff"/><path d="M6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3" stroke="#fff" stroke-width="2" fill="none"/><rect x="10" y="13" width="4" height="4" fill="#fff"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#fff"/></svg>수첩<i class="ndot" id="hudDot" hidden></i></button><button class="todbtn" id="todBtn" aria-label="시간대 바꾸기"></button><button class="todbtn" id="seaBtn" aria-label="계절 바꾸기"></button><button id="snd" aria-pressed="true">소리 켜짐</button></div></div>
 <div class="cust" id="cust"><span class="face">?</span><span>영업을 시작하면 미션 카드를 고를 수 있어요</span></div>
 <div class="nav" id="nav" aria-label="진행 단계"><div class="stp cur" data-v="entrance">손님</div><div class="stp" data-v="map">매장</div><div class="stp" data-v="counter">계산대</div><div class="stp" data-v="kitchen">조리대</div><div class="stp" data-v="result">결과</div></div><button class="pri nextbtn" id="nextbtn">다 골랐어요 →</button>
 <div class="stage" id="stage">
@@ -1130,10 +1161,10 @@ body[data-v=kitchen] .kitchen>.dev.mwd.act,body[data-v=kitchen] .kitchen>.dev.mi
  <div class="start" id="startPane"><div><div class="ch" id="startCh"></div>
  <div class="auth" id="loginBox"><h2 style="font-size:30px;margin:6px 0"><span style="color:#652d90">G</span><span style="color:#a6ce39">U</span> 삼분식당</h2>
   <button class="lg kakao" id="lgKakao"><b>💬</b> 카카오로 시작하기</button><button class="lg google" id="lgGoogle"><b style="color:#4285f4">G</b> Google로 시작하기</button><button class="lg guest" id="lgGuest">게스트로 둘러보기</button>
-  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.39</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
+  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.40</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
  <div class="auth" id="nickBox" hidden><h2 style="font-size:28px;margin:6px 0">이름을 정해 주세요</h2><span class="note">친구와 순위표에 보이는 이름이에요 (2~12글자)</span>
   <input id="nickSet" maxlength="12" placeholder="예) 꿀조합왕"><button class="pri" id="nickOk" style="padding:0 28px">이 이름으로 할게요</button><span class="note err" id="nickErr"></span></div>
- <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">어서 오세요!</h2><div class="ttlb" id="ttlBadge"></div><p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><p class="greet" id="greet"></p><button class="pri" id="start" style="padding:0 28px">게임 시작</button><button class="daybtn" id="dayBtn">☀️ 하루 영업 <small>손님 3명 연속 · 정산 보상</small></button><button class="tutb nbk" id="noteBtn">수첩 · 도감 · 앨범<i class="ndot" id="rdyDot" hidden></i></button><span class="note">소리가 나요. 오른쪽 위에서 끌 수 있어요</span><button class="tutmini" id="tutBtn">❓ 튜토리얼</button><button class="lnk" id="lgOut">다른 계정으로 시작하기</button><span class="note" style="opacity:.6">v0.39</span></div>
+ <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">어서 오세요!</h2><div class="ttlb" id="ttlBadge"></div><p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><p class="greet" id="greet"></p><button class="pri" id="start" style="padding:0 28px">게임 시작</button><button class="daybtn" id="dayBtn">☀️ 하루 영업 <small>손님 3명 연속 · 정산 보상</small></button><button class="tutb nbk" id="noteBtn">수첩 · 도감 · 앨범<i class="ndot" id="rdyDot" hidden></i></button><div class="qrow" id="qrow"></div><button class="tutmini" id="tutBtn">❓ 튜토리얼</button><button class="lnk" id="lgOut">다른 계정으로 시작하기</button><span class="note" style="opacity:.6">v0.40</span></div>
 </div></div>
 </div>
 <div class="evbar" id="evbar"></div>
@@ -1638,7 +1669,7 @@ function pickSets(){const cid=st.cust?st.cust.id:'free';const r=srand(daySeed('L
  const ev=open.filter(p=>EV[p.id]).sort((a,b)=>(EV[a.id].type==='dc'?1:0)-(EV[b.id].type==='dc'?1:0)).slice(0,8);
  const lk=(st.cust&&st.cust.likes)||[];const likes=lk.length?open.filter(p=>lk.some(t=>p.tags.includes(t))).map(p=>[p,lk.filter(t=>p.tags.includes(t)).length+r()]).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]):open.map(p=>[p,r()]).sort((a,b)=>a[1]-b[1]).slice(0,8).map(x=>x[0]);
  const pg=prog().unl||{};const nw=open.filter(p=>pg[p.id]===2).slice(0,8);
- return {rc,sets:[['rec',rc?`💡 리트·메트 추천: 오늘의 꿀조합 「${rc.name}」 재료`:'💡 리트·메트 추천',rc?rc.ingredients.map(i=>P[i]):[]],['ev','🏷 1+1 · 2+1 · 할인',ev],['like',st.cust?`♥ ${st.cust.name} 손님이 좋아할 상품`:'🎲 오늘의 랜덤 추천',likes],['new','🔓 새로 열린 상품',nw]].filter(x=>x[2].length)}}
+ return {rc,sets:[['rec',rc?`💡 리트·메트 추천: 오늘의 꿀조합 「${rc.name}」 재료`:'💡 리트·메트 추천',rc?rc.ingredients.map(i=>P[i]).filter(p=>p&&isOpen(p.id)):[]],['ev','🏷 1+1 · 2+1 · 할인',ev],['like',st.cust?`♥ ${st.cust.name} 손님이 좋아할 상품`:'🎲 오늘의 랜덤 추천',likes],['new','🔓 새로 열린 상품',nw]].filter(x=>x[2].length)}}
 function refreshPick(){const b=document.querySelector('.sector[data-s="pick"]');if(!b)return;const sv=b.querySelector('svg');if(sv){const pa=b.querySelector('.pkart');pa&&pa.remove();sv.outerHTML=sectorArt(SECT[0])}}
 function pickIds(){try{return pickSets().sets.flatMap(x=>x[2].map(p=>p.id))}catch(_){return []}}
 function prodBtn(p){const PG=prog().unl||{};return `<button class="prod${PG[p.id]===2?' unlk0':''}" data-id="${p.id}" aria-label="${esc(p.name)} ${unitPrice(p.id)}원${EV[p.id]?' '+evLabel(EV[p.id])+' 행사':''}">${EV[p.id]?`<span class="badge ${evClass(EV[p.id])}">${evLabel(EV[p.id])}</span>`:''}${icon(p)}${ktag(p)}<span class="tag">${esc(p.name)}<b>${EV[p.id]&&EV[p.id].type==='dc'?`<s>${p.price.toLocaleString()}</s>`:''}${unitPrice(p.id).toLocaleString()}원</b></span></button>`}
@@ -1960,7 +1991,7 @@ function applyCpn(k){st.cpUsed=st.cpUsed||[];st.cpUsed.push(k);st.cpn=k;
  if(k==='b10')st.budget=Math.round(st.budget*1.1/100)*100;if(k==='b1000')st.budget+=1000;if(k==='b2000')st.budget+=2000;if(k==='b3000')st.budget+=3000;if(k==='pt3')st.scanBonus=(st.scanBonus||0)+3;
  $('hBudget').textContent=`예산 ${st.budget.toLocaleString()}원`;renderWallet();if(CPN[k].w==='b')$('wallet').animate([{transform:'scale(1)'},{transform:'scale(1.12)'},{transform:'scale(1)'}],{duration:500});if(k==='hint')setTimeout(secretHint,300)}
 function useCpn(i){const p=prog();cpnFix(p);const k=p.cpn[i];if(!k||!cpnOk(k))return;p.cpn.splice(i,1);progSave(p);applyCpn(k);toast('cpn','쿠폰 사용!',CPN[k].i+' '+CPN[k].n);try{SFX.kaching&&SFX.kaching()}catch(_){}cpnBadge();cpnSheet()}
-function cpnBadge(){const p=prog();cpnFix(p);const n=p.cpn.length,can=p.cpn.some(k=>cpnOk(k));const b=$('cpnBtn');if(b){b.querySelector('b').textContent=n;b.classList.toggle('can',can)}const w=$('wcpn');if(w){w.hidden=!n;w.querySelector('b').textContent=n;w.classList.toggle('can',p.cpn.some(k=>CPN[k].w==='b'&&cpnOk(k)))}}
+function cpnBadge(){const p=prog();cpnFix(p);const n=p.cpn.length,can=p.cpn.some(k=>cpnOk(k));const b=$('cpnBtn');if(b){b.querySelector('b').textContent=n;b.classList.toggle('can',can);const dt=$('cpnDot');if(dt)dt.hidden=!can}const w=$('wcpn');if(w){w.hidden=!n;w.querySelector('b').textContent=n;w.classList.toggle('can',p.cpn.some(k=>CPN[k].w==='b'&&cpnOk(k)))}}
 const ADMAX=3;function adLeft(p){const d=new Date().toDateString();p.ad=p.ad||{};if(p.ad.d!==d){p.ad.d=d;p.ad.n=0}return ADMAX-p.ad.n}
 function scr2On(p){return (p.buf&&p.buf.scr2||0)>Date.now()}
 function cpnSheet(){let d=$('cpns');if(!d){d=document.createElement('div');d.id='cpns';d.className='cpns';document.body.appendChild(d);d.onclick=e=>{if(e.target===d||e.target.closest('[data-cx]')){d.classList.remove('on');return}const u=e.target.closest('[data-cu]');if(u){useCpn(+u.dataset.cu);return}if(e.target.closest('[data-ad]')){watchAd();return}if(e.target.closest('[data-noad]')){const p=prog();p.noAds=p.noAds?0:1;progSave(p);cpnSheet();toast('cpn',p.noAds?'광고 제거 (테스트)':'광고 제거 해제','보상은 광고 없이 바로 받아요');}}}
@@ -5338,7 +5369,7 @@ function avList(){const p=prog();const L=AVB.map(([k,n,src,t])=>({k,n:n||((PD.cu
 function avTotal(){return AVB.length+PD.rm.length+Object.keys(PD.cus).length*9}
 function avOf(k){k=k||prog().av||'rit';if(k.startsWith('al:')){const key=k.slice(3);const d=albData(key)||{img:'img/al_'+key+'.jpg'};return {src:d.img,t:'al'}}const b=AVB.find(x=>x[0]===k)||AVB[0];return {src:b[2],t:b[3]}}
 function avHtml(k,cls){const a=avOf(k);return `<span class="av ${cls||''} av-${a.t}"><img src="${a.src}" alt="" onerror="this.style.visibility='hidden'"></span>`}
-function avRender(){const h=$('hello');if(!h)return;let el=$('myAv');if(!el){h.insertAdjacentHTML('beforebegin','<button class="myav" id="myAv" aria-label="프로필 그림 바꾸기"></button>');el=$('myAv');el.onclick=avSheet}el.innerHTML=avHtml(null,'big')+'<i>바꾸기</i>';
+function avRender(){const h=$('hello');if(!h)return;let el=$('myAv');if(!el){h.insertAdjacentHTML('beforebegin','<button class="myav" id="myAv" aria-label="프로필 그림 바꾸기"></button>');el=$('myAv');el.onclick=avSheet}el.innerHTML=avHtml(null,'big');
  const nb=$('nickBox');if(nb&&!$('nickAv')){nb.querySelector('h2').insertAdjacentHTML('afterend','<button class="myav" id="nickAv" aria-label="프로필 그림 고르기"></button>');$('nickAv').onclick=avSheet}if($('nickAv'))$('nickAv').innerHTML=avHtml(null,'big')+'<i>그림 고르기</i>'}
 function avSheet(){const L=avList(),cur=prog().av||'rit';const d=document.createElement('div');d.className='unlp avsh';
  d.innerHTML=`<div class="ubox"><div class="ut">🖼 프로필 그림</div><p class="note" style="margin:0 0 8px">앨범 일러스트를 모으면 고를 수 있는 그림이 늘어나요 (${L.length} / ${avTotal()})</p><div class="avg">${L.map(a=>`<button class="avo${a.k===cur?' on':''}" data-av="${esc(a.k)}" title="${esc(a.n)}">${avHtml(a.k)}<small>${esc(a.n)}</small></button>`).join('')}</div><button class="pri" data-avx>다 골랐어요</button></div>`;
@@ -5362,15 +5393,16 @@ async function frLoad(){FR.err='';if(!sb||!me_user)return;try{
  const dot=$('frDot');if(dot)dot.hidden=!FR.inb.length}catch(e){console.warn('friends',e);FR.err=(e&&(e.code==='PGRST202'||e.code==='42883'||/function|column/.test(e.message||'')))?'친구 서버를 준비하고 있어요. 조금만 기다려 주세요!':'친구 목록을 불러오지 못했어요'}}
 async function frInvite(){const code=lsg('gio-invite');if(!code||!sb||!me_user)return;lss('gio-invite',null);try{const r=await sb.rpc('send_friend_request',{code});if(!r.error)flash('👥 '+(FMSG[r.data]||r.data))}catch(_){}}
 function frCard(p,extra){return `<div class="frc">${avHtml(p.avatar,'mid')}<div class="fri"><b>${esc(p.nickname||'?')}</b><span>Lv${p.level||1}${p.title?' · 🏅 '+esc(p.title):''}</span>${p.best&&p.best.name?`<small>최고 요리: ${esc(p.best.name)} ${esc(p.best.grade||'')} ${p.best.total||''}점</small>`:''}</div>${extra||''}</div>`}
+function frMe(){const p=prog();let best=null;try{const b=JSON.parse(lsg('gio-best')||'null');if(b)best={name:b.name,total:b.total,grade:b.grade}}catch(_){}return `<h4>나</h4><div class="frme">${frCard({nickname:lsg('gio-nick')||'나',avatar:p.av||'rit',level:lvInfo(p.xp).L,title:p.eq?ttlName(p.eq):null,best},'<button class="frx" data-frav aria-label="프로필 그림 바꾸기">🖼</button>')}</div><h4>친구</h4>`}
 function frDraw(){const d=$('frSheet');if(!d)return;const t=FR.tab;let body='';
  if(!me_user){body=`<div class="frempty"><p>로그인하면 친구를 맺고<br><b>레시피 도전</b>과 <b>주간 순위</b>를 함께할 수 있어요</p><button class="lg kakao" data-frlogin="kakao"><b>💬</b> 카카오로 시작하기</button><button class="lg google" data-frlogin="google"><b style="color:#4285f4">G</b> Google로 시작하기</button></div>`}
  else if(FR.err)body=`<div class="frempty"><p>${esc(FR.err)}</p></div>`;
- else if(t==='list')body=FR.list.length?`<p class="note">친구 ${FR.list.length} / ${FMAX}명</p>${FR.list.map(p=>frCard(p,`<button class="frx" data-frdel="${p.id}" aria-label="친구 끊기">⋯</button>`)).join('')}<p class="note" style="margin-top:10px">🍳 친구 레시피 도전 · ⚔️ 요리 대결 · 🏆 주간 순위는 곧 열려요</p>`:`<div class="frempty"><p>아직 친구가 없어요.<br>‘추가’ 탭에서 친구 코드를 나눠 보세요!</p></div>`;
+ else if(t==='list')body=frMe()+(FR.list.length?`<p class="note">친구 ${FR.list.length} / ${FMAX}명</p>${FR.list.map(p=>frCard(p,`<button class="frx" data-frdel="${p.id}" aria-label="친구 끊기">⋯</button>`)).join('')}<p class="note" style="margin-top:10px">🍳 친구 레시피 도전 · ⚔️ 요리 대결 · 🏆 주간 순위는 곧 열려요</p>`:`<div class="frempty"><p>아직 친구가 없어요.<br>‘추가’ 탭에서 친구 코드를 나눠 보세요!</p></div>`);
  else if(t==='add')body=`<div class="frcode"><small>내 친구 코드</small><b>${esc(FR.code||'…')}</b><div class="frbtns"><button data-frcopy>📋 코드 복사</button><button class="kk" data-frshare>💬 카톡으로 초대하기</button></div></div><div class="frin"><input id="frIn" maxlength="9" placeholder="친구 코드 입력 (예: GU-7K3QX)"><button class="pri" data-frsend>요청 보내기</button></div><p class="note">초대 링크를 받은 친구가 로그인하면 자동으로 친구 요청이 와요</p>`;
  else body=(FR.inb.length?`<h4>받은 요청</h4>${FR.inb.map(x=>frCard(x.p,`<div class="frab"><button class="ok" data-fracc="${x.req}">수락</button><button data-frdec="${x.req}">거절</button></div>`)).join('')}`:'<p class="note">받은 요청이 없어요</p>')+(FR.outb.length?`<h4>보낸 요청</h4>${FR.outb.map(x=>frCard(x.p,`<div class="frab"><button data-frdel="${x.p.id}">취소</button></div>`)).join('')}`:'');
  d.innerHTML=`<div class="frbox"><div class="frh"><button data-frx aria-label="닫기">✕</button><b>👥 친구</b></div>${me_user&&!FR.err?`<div class="frtabs">${[['list','친구'],['add','추가'],['req','요청'+(FR.inb.length?` (${FR.inb.length})`:'')]].map(([k,n])=>`<button class="${t===k?'on':''}" data-frt="${k}">${n}</button>`).join('')}</div>`:''}<div class="frbody">${body}</div></div>`}
 async function openFriends(){let d=$('frSheet');if(!d){d=document.createElement('div');d.id='frSheet';d.className='frsheet';document.body.appendChild(d);
- d.onclick=async e=>{const T=e.target;if(T===d||T.closest('[data-frx]')){d.classList.remove('on');return}const tb=T.closest('[data-frt]');if(tb){FR.tab=tb.dataset.frt;frDraw();return}
+ d.onclick=async e=>{const T=e.target;if(T===d||T.closest('[data-frx]')){d.classList.remove('on');return}if(T.closest('[data-frav]')){avSheet();return}const tb=T.closest('[data-frt]');if(tb){FR.tab=tb.dataset.frt;frDraw();return}
   const lg=T.closest('[data-frlogin]');if(lg){d.classList.remove('on');login(lg.dataset.frlogin);return}
   const url=`${location.origin}${location.pathname}?invite=${encodeURIComponent(FR.code||'')}`,msg=`GU 삼분식당에서 같이 꿀조합 요리 대결해요! 내 친구 코드: ${FR.code}`;
   if(T.closest('[data-frcopy]')){try{await navigator.clipboard.writeText(FR.code);flash('코드를 복사했어요')}catch(_){flash(FR.code)}return}
@@ -5382,6 +5414,16 @@ async function openFriends(){let d=$('frSheet');if(!d){d=document.createElement(
   const dl=T.closest('[data-frdel]');if(dl){if(T.closest('.frx')&&!T.classList.contains('sure')){T.classList.add('sure');T.textContent='끊기';return}await call('remove_friend',{fid:dl.dataset.frdel});return}}}
  d.classList.add('on');frDraw();if(me_user){await frLoad();frDraw()}}
 {const _sl=syncLoad;syncLoad=async function(){await _sl();try{await profPush();await frInvite();await frLoad()}catch(_){}}}
+
+/* v0.40 첫 화면 정리: 작은 아이콘 줄 */
+function qrowBuild(){const q=$('qrow');if(!q||q.dataset.ok)return;q.dataset.ok=1;const L=[['dayBtn','☀️','하루 영업'],['noteBtn','📒','수첩'],['friendBtn','👥','친구'],['tutBtn','❓','튜토리얼']];
+ for(const [id,e,n] of L){const b=$(id);if(!b)continue;const dot=b.querySelector('.ndot');b.innerHTML=`<b>${e}</b><span>${n}</span>`;if(dot)b.appendChild(dot);b.classList.add('qb');q.appendChild(b)}}
+setTimeout(qrowBuild,0);
+
+/* v0.40 '다 골랐어요'는 오늘의 행사 띠 위로 */
+function nbPos(){const n=$('nextbtn');if(!n)return;n.style.bottom='';if(st.view!=='map'||innerWidth>700)return;const ev=document.querySelector('#evbar, .evbar');if(!ev||!ev.offsetParent)return;const r=ev.getBoundingClientRect();if(r.height<10)return;n.style.setProperty('bottom',Math.max(92,innerHeight-r.top+8)+'px','important')}
+{const _v=view;view=function(v){const r=_v.apply(this,arguments);setTimeout(nbPos,60);return r}}
+addEventListener('resize',()=>setTimeout(nbPos,60));
 
 initAuth();
 
