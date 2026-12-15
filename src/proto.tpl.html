@@ -1135,6 +1135,19 @@ body[data-v=kitchen] .kitchen>.dev.mwd.act,body[data-v=kitchen] .kitchen>.dev.mi
 .kitchen .hintb{pointer-events:none}
 body[data-v=kitchen] .kitchen.noheat:not(.showheat) #ktabs{display:none!important}
 body[data-v=kitchen] .kitchen.noheat>.dev.mixd{order:3}
+
+/* v0.41 계산대: 앱 안 브라우저 높이(660px 안팎)에서도 삑 버튼이 보이게 */
+@media (max-width:700px){body[data-v=counter] .stage{min-height:0!important}body[data-v=counter] .counter{height:100%;box-sizing:border-box;overflow:hidden!important;gap:6px!important;padding-top:6px!important;padding-bottom:8px!important}body[data-v=counter] .counter .reg3.reg4{aspect-ratio:auto!important;flex:1 1 0;min-height:100px;max-height:330px}body[data-v=counter] .counter>:not(.reg4){flex:none}body[data-v=counter] .counter .scantip{margin:0 auto!important;font-size:13px}body[data-v=counter] .judg{min-height:0}body[data-v=counter] .counter .paybox{min-height:0!important}body[data-v=counter] .counter #scanBtn{width:150px!important;height:64px!important;min-height:64px!important;padding:0!important;font-size:30px!important}body[data-v=counter] .counter .reg3.reg4{background-position:center 25%!important}}
+
+/* v0.41 진열대: 다 골랐어요는 작게, 상품 목록은 그 아래까지 스크롤되게 */
+@media (max-width:700px){body[data-v=map] .shelfview.on~* .nextbtn,body.shelfon .nextbtn{min-height:44px!important;font-size:16px!important;padding:0 16px!important}body.shelfon #cases{padding-bottom:64px!important}}
+
+@media (max-width:700px){.wrap{padding-top:calc(6px + env(safe-area-inset-top))!important}}
+@media (max-width:700px) and (max-height:680px){.picker .cpnbox .hint{display:none}.picker .mcard .art,.picker .mcard .art img{height:clamp(70px,calc(100dvh - 560px),110px)!important}.picker .mcard{padding-top:6px!important;padding-bottom:6px!important}.picker .mhrow{margin:0!important}}
+@media (max-width:700px){.picker .cpnbox{flex-wrap:nowrap!important;overflow-x:auto;justify-content:flex-start!important}.picker .cpnbox>*{flex:none}}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (max-width:700px) and (max-height:780px){body[data-v=kitchen] .stage .kitchen>.bowlwrap{height:clamp(110px,calc(100dvh - 506px),262px)!important;min-height:0!important}body[data-v=kitchen] .stage .kitchen>.dev.act{zoom:.85}body[data-v=kitchen] .stage .kitchen{padding-bottom:8px!important}body[data-v=kitchen] .stage .kitchen>.bowlwrap{flex:none!important}.shelfview .shead .me,.shelfview #meBack{transform:scale(.8);transform-origin:top right}}
+@media (max-width:700px) and (max-height:640px){body[data-v=kitchen] .stage .kitchen>.dev.act{zoom:.72}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gShd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".38" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient></defs></svg><div class="wrap">
 <div class="hud"><h1 style="display:flex;align-items:center;gap:8px"><span style="background:#fff;border:3px solid #652d90;border-radius:10px;padding:0 10px;font-family:Arial Black,Arial,sans-serif;font-weight:900;font-size:26px;letter-spacing:1px;box-shadow:inset 0 -5px 0 #a6ce39"><span style="color:#652d90">G</span><span style="color:#8cb82b">U</span></span>삼분식당</h1>
 <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" id="hBudget">예산 -</span><span class="chip daychip" id="hDay" hidden></span><span class="chip" id="hTime">0:00</span><button class="hbtn cpnb" id="cpnBtn" aria-label="쿠폰함">🎟 쿠폰<i class="ndot" id="cpnDot" hidden></i><b hidden>0</b></button><button class="hbtn" id="boardBtn"><svg viewBox="0 0 24 24"><path d="M6 3h12v4a6 6 0 0 1-12 0z" fill="#fff"/><path d="M6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3" stroke="#fff" stroke-width="2" fill="none"/><rect x="10" y="13" width="4" height="4" fill="#fff"/><rect x="7" y="17" width="10" height="4" rx="1" fill="#fff"/></svg>수첩<i class="ndot" id="hudDot" hidden></i></button><button class="todbtn" id="todBtn" aria-label="시간대 바꾸기"></button><button class="todbtn" id="seaBtn" aria-label="계절 바꾸기"></button><button id="snd" aria-pressed="true">소리 켜짐</button></div></div>
@@ -1161,10 +1174,10 @@ body[data-v=kitchen] .kitchen.noheat>.dev.mixd{order:3}
  <div class="start" id="startPane"><div><div class="ch" id="startCh"></div>
  <div class="auth" id="loginBox"><h2 style="font-size:30px;margin:6px 0"><span style="color:#652d90">G</span><span style="color:#a6ce39">U</span> 삼분식당</h2>
   <button class="lg kakao" id="lgKakao"><b>💬</b> 카카오로 시작하기</button><button class="lg google" id="lgGoogle"><b style="color:#4285f4">G</b> Google로 시작하기</button><button class="lg guest" id="lgGuest">게스트로 둘러보기</button>
-  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.40</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
+  <p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><span class="note" style="opacity:.6">v0.41</span><span class="note" id="lgNote">로그인하면 내 레시피가 저장되고, 친구와 나눌 수 있어요</span></div>
  <div class="auth" id="nickBox" hidden><h2 style="font-size:28px;margin:6px 0">이름을 정해 주세요</h2><span class="note">친구와 순위표에 보이는 이름이에요 (2~12글자)</span>
   <input id="nickSet" maxlength="12" placeholder="예) 꿀조합왕"><button class="pri" id="nickOk" style="padding:0 28px">이 이름으로 할게요</button><span class="note err" id="nickErr"></span></div>
- <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">어서 오세요!</h2><div class="ttlb" id="ttlBadge"></div><p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><p class="greet" id="greet"></p><button class="pri" id="start" style="padding:0 28px">게임 시작</button><button class="daybtn" id="dayBtn">☀️ 하루 영업 <small>손님 3명 연속 · 정산 보상</small></button><button class="tutb nbk" id="noteBtn">수첩 · 도감 · 앨범<i class="ndot" id="rdyDot" hidden></i></button><div class="qrow" id="qrow"></div><button class="tutmini" id="tutBtn">❓ 튜토리얼</button><button class="lnk" id="lgOut">다른 계정으로 시작하기</button><span class="note" style="opacity:.6">v0.40</span></div>
+ <div class="auth" id="readyBox" hidden><h2 style="font-size:30px;margin:6px 0" id="hello">어서 오세요!</h2><div class="ttlb" id="ttlBadge"></div><p class="tagl">편의점 재료로 <b>꿀조합 요리</b>를 만들어 봐요!</p><p class="greet" id="greet"></p><button class="pri" id="start" style="padding:0 28px">게임 시작</button><button class="daybtn" id="dayBtn">☀️ 하루 영업 <small>손님 3명 연속 · 정산 보상</small></button><button class="tutb nbk" id="noteBtn">수첩 · 도감 · 앨범<i class="ndot" id="rdyDot" hidden></i></button><div class="qrow" id="qrow"></div><button class="tutmini" id="tutBtn">❓ 튜토리얼</button><button class="lnk" id="lgOut">다른 계정으로 시작하기</button><span class="note" style="opacity:.6">v0.41</span></div>
 </div></div>
 </div>
 <div class="evbar" id="evbar"></div>
@@ -2341,6 +2354,9 @@ setTimeout(qrowBuild,0);
 function nbPos(){const n=$('nextbtn');if(!n)return;n.style.bottom='';if(st.view!=='map'||innerWidth>700)return;const ev=document.querySelector('#evbar, .evbar');if(!ev||!ev.offsetParent)return;const r=ev.getBoundingClientRect();if(r.height<10)return;n.style.setProperty('bottom',Math.max(92,innerHeight-r.top+8)+'px','important')}
 {const _v=view;view=function(v){const r=_v.apply(this,arguments);setTimeout(nbPos,60);return r}}
 addEventListener('resize',()=>setTimeout(nbPos,60));
+
+/* v0.41 진열대 열림 표시 */
+setInterval(()=>{const sh=$('shelf');document.body.classList.toggle('shelfon',!!(sh&&sh.classList.contains('on')))},300);
 
 initAuth();
 
