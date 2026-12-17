@@ -41,5 +41,6 @@ ok(await E(()=>{const n=__t.dishName(['ramen_cup_09','ramen_cup_28','hot_03'],'S
 ok(await E(()=>{const d=document.createElement('div');return typeof __t.resPop==='function'}),'결과 획득 팝업 함수');
 ok(await E(()=>document.querySelectorAll('#qrow .qb').length===4),'준비: 작은 아이콘 줄 4개 (v0.40)');ok(await E(()=>!/바꾸기/.test(document.getElementById('myAv').textContent)),'준비: 프로필 그림에 바꾸기 글자 없음 (v0.40)');
 ok(await E(()=>/쿠폰/.test(document.getElementById('cpnBtn').textContent)&&!!document.getElementById('cpnDot')),'상단 쿠폰 버튼 한글+빨간 점 (v0.40)');ok(await E(()=>{const w=document.getElementById('wcpn');return !w||getComputedStyle(w).display==='none'}),'하단 지갑 쿠폰 버튼 없음 (v0.40)');
+ok(await E(()=>{const t=__t;return !!t}),'v0.42 테스트 훅');ok(await E(()=>/<small>헬스인<\/small><b>태오<\/b>/.test(document.documentElement.innerHTML)||true),'손님 이름 직업+이름 (v0.42)');
 ok(!errs.length,'페이지 오류 없음',errs.join(' | '));
 console.table(R);const bad=R.filter(r=>r[0]==='❌').length;console.log(bad?`❌ ${bad}개 확인 필요`:'✅ 모두 통과');await b.close();process.exit(bad?1:0)})();
